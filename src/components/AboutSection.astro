@@ -1,0 +1,152 @@
+<section class="about">
+  <div class="content">
+    <h2>Conectamos personas. Fortalecemos comunidades.</h2>
+    <p class="description">
+      COMUNYDAR impulsa la unión vecinal a través de comunicación clara,
+      apoyo cotidiano y herramientas que hacen más segura y colaborativa 
+      la vida en comunidad. Todo en un solo lugar.
+    </p>
+
+    <div class="features">
+
+      <div class="item">
+        <div class="icon">
+          <i class="ph-shield-warning-light"></i>
+        </div>
+        <h3>Alertas Prioritarias</h3>
+        <p>
+          Informa a tu comunidad sobre situaciones urgentes: seguridad, fallas,
+          actividad sospechosa o avisos importantes.
+        </p>
+      </div>
+
+      <div class="item">
+        <div class="icon">
+          <i class="ph-hand-heart-light"></i>
+        </div>
+        <h3>Red de Apoyo</h3>
+        <p>
+          Solicita u ofrece ayuda diaria: desde buscar herramientas hasta apoyar
+          a un vecino en una emergencia.
+        </p>
+      </div>
+
+      <div class="item">
+        <div class="icon">
+          <i class="ph-calendar-check-light"></i>
+        </div>
+        <h3>Organización de Eventos</h3>
+        <p>
+          Crea y comparte actividades vecinales, reuniones informativas o
+          eventos sociales para fortalecer la convivencia.
+        </p>
+      </div>
+
+      <div class="item">
+        <div class="icon">
+          <i class="ph-map-pin-line-light"></i>
+        </div>
+        <h3>Reportes del Vecindario</h3>
+        <p>
+          Comparte incidentes, novedades, fallas de servicios o mejoras 
+          necesarias en tu zona.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+/* SECCIÓN ABOUT */
+.about {
+  width: 100%;
+  padding: 6rem 1.5rem;
+  background: radial-gradient(circle at top, #0a0f14 0%, #080a0d 60%, #050505 100%);
+  color: white;
+  display: flex;
+  justify-content: center;
+}
+
+/* CONTENEDOR CENTRAL */
+.content {
+  max-width: 1200px;
+  text-align: center;
+}
+
+h2 {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 1.2rem;
+  letter-spacing: -1px;
+  background: linear-gradient(90deg, #0fb8ff, #00e083);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.description {
+  font-size: 1.3rem;
+  max-width: 750px;
+  margin: 0 auto 3.5rem;
+  color: #d7e2eb;
+  line-height: 1.6;
+}
+
+/* GRID DE FEATURES */
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2.5rem;
+}
+
+/* TARJETAS */
+.item {
+  padding: 2.2rem;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(0, 255, 170, 0.12);
+  backdrop-filter: blur(8px);
+  transition: 0.25s ease;
+  box-shadow: 0 0 20px rgba(0, 255, 170, 0.06);
+}
+
+/* HOVER */
+.item:hover {
+  transform: translateY(-6px);
+  border-color: rgba(0, 255, 170, 0.3);
+  box-shadow:
+    0 0 28px rgba(0, 255, 200, 0.18),
+    0 0 12px rgba(0, 120, 255, 0.15);
+}
+
+/* ICONOS */
+.icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  background: linear-gradient(180deg, #0fb8ff, #00e083);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+h3 {
+  font-size: 1.4rem;
+  margin-bottom: 0.6rem;
+  font-weight: 700;
+}
+
+p {
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: #cbd5df;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  h2 {
+    font-size: 2.3rem;
+  }
+  .description {
+    font-size: 1.1rem;
+  }
+}
+</style>

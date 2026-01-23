@@ -1,0 +1,389 @@
+---
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/footer.astro";
+
+const lastUpdated = "22 de enero de 2026";
+const appName = "COMUNYDAR";
+const operator = "NeoTec Business Solutions";
+const contactEmail = "eltulioalvarez@gmail.com";
+---
+
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Política de Privacidad — {appName}</title>
+    <meta
+      name="description"
+      content={`Política de Privacidad de ${appName}. Información sobre datos recopilados (incluyendo verificación de identidad), uso, terceros (Supabase), seguridad, y derechos del usuario.`}
+    />
+
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        min-height: 100vh;
+        background: #000;
+        color: white;
+        font-family: sans-serif;
+      }
+      * { box-sizing: border-box; }
+    </style>
+  </head>
+
+  <body>
+    <Navbar />
+
+    <main class="pp">
+      <header class="pp-hero">
+        <div class="pp-hero-inner">
+          <h1>Política de Privacidad — {appName}</h1>
+
+          <p class="pp-sub">
+            {appName} es desarrollada y operada por <strong>{operator}</strong>. Esta política describe qué
+            información recopilamos, por qué la necesitamos y cómo la protegemos para mantener una comunidad
+            real, verificada y segura.
+          </p>
+
+          <div class="pp-meta">
+            <span><strong>Última actualización:</strong> {lastUpdated}</span>
+            <span class="dot">•</span>
+            <a class="pp-link" href={`mailto:${contactEmail}`}>{contactEmail}</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="pp-card">
+        <h2>1. Quiénes somos</h2>
+        <ul>
+          <li><strong>Desarrollador/Operador:</strong> {operator}</li>
+          <li><strong>Aplicación:</strong> {appName}</li>
+          <li><strong>Contacto:</strong> <a href={`mailto:${contactEmail}`}>{contactEmail}</a></li>
+        </ul>
+      </section>
+
+      <section class="pp-card">
+        <h2>2. Finalidad principal de {appName}</h2>
+        <p>
+          {appName} existe para fortalecer la seguridad y el bienestar vecinal: mantener unidos a los vecinos,
+          facilitar reportes comunitarios, coordinar apoyo ante incidentes, conectar con proveedores técnicos y
+          profesionales confiables, y habilitar compra/venta/donación/trueques con enfoque en seguridad para
+          reducir estafas y robos.
+        </p>
+        <p class="pp-note">
+          Por diseño, priorizamos la autenticidad de las cuentas y la prevención de abuso, suplantación de identidad
+          y fraude.
+        </p>
+      </section>
+
+      <section class="pp-card">
+        <h2>3. Información que recopilamos</h2>
+        <p>Dependiendo de tu uso de la aplicación, podemos recopilar:</p>
+
+        <h3 class="pp-h3">3.1 Datos de cuenta y perfil</h3>
+        <ul>
+          <li><strong>Correo electrónico</strong> y datos necesarios para crear y administrar la cuenta.</li>
+          <li><strong>Nombre de usuario (nickname)</strong> y datos básicos de perfil.</li>
+        </ul>
+
+        <h3 class="pp-h3">3.2 Datos reales y verificación de identidad (enfoque de seguridad)</h3>
+        <p>
+          Para reducir cuentas falsas y elevar la seguridad de la comunidad, {appName} puede solicitar
+          información y documentos para verificación:
+        </p>
+        <ul>
+          <li><strong>Nombre real</strong> y datos de identificación.</li>
+          <li><strong>Dirección</strong> y datos de residencia.</li>
+          <li><strong>Identificación oficial</strong> (documento).</li>
+          <li><strong>Comprobante de domicilio</strong> (documento).</li>
+        </ul>
+        <p class="pp-note">
+          Estos datos se usan para verificación, prevención de fraude y seguridad comunitaria. No se usan para venta
+          de información ni publicidad invasiva.
+        </p>
+
+        <h3 class="pp-h3">3.3 Contenido generado por el usuario</h3>
+        <ul>
+          <li><strong>Publicaciones</strong> del feed, reportes comunitarios, y contenido de interés vecinal.</li>
+          <li><strong>Comentarios</strong>, reacciones (likes) y actividades de interacción.</li>
+          <li><strong>Imágenes/fotos</strong> que el usuario decida subir (incluyendo evidencias dentro de la comunidad, cuando aplique).</li>
+          <li><strong>Marketplace</strong>: publicaciones, descripciones, fotos, ofertas o acuerdos relacionados con compras/ventas/donaciones/trueques.</li>
+          <li><strong>Eventos</strong>: información de eventos creados/gestionados y confirmaciones de asistencia (RSVP), cuando esa función exista.</li>
+        </ul>
+
+        <h3 class="pp-h3">3.4 Información técnica básica</h3>
+        <ul>
+          <li>Datos mínimos necesarios para funcionamiento y seguridad (por ejemplo: identificadores técnicos, fecha/hora de actividad, registros de errores/diagnóstico).</li>
+          <li>Datos relacionados con autenticación y sesiones seguras mediante Supabase.</li>
+        </ul>
+      </section>
+
+      <section class="pp-card">
+        <h2>4. Cómo usamos la información</h2>
+        <ul>
+          <li><strong>Operación del servicio:</strong> crear y administrar tu cuenta, perfil y acceso.</li>
+          <li><strong>Interacción comunitaria:</strong> feed, marketplace, eventos y funciones vecinales.</li>
+          <li><strong>Verificación y confianza:</strong> validar identidad y residencia para reducir suplantación, cuentas falsas y fraude.</li>
+          <li><strong>Seguridad y prevención de abuso:</strong> detectar actividades sospechosas, spam, phishing, estafas y comportamientos que pongan en riesgo a la comunidad.</li>
+          <li><strong>Mantenimiento y mejora:</strong> diagnóstico de fallos, estabilidad, rendimiento y mejoras continuas.</li>
+        </ul>
+      </section>
+
+      <section class="pp-card">
+        <h2>5. Con quién compartimos la información</h2>
+
+        <h3 class="pp-h3">5.1 Supabase (tercero tecnológico)</h3>
+        <p>
+          Usamos <strong>Supabase</strong> como proveedor de backend (Backend as a Service) con base de datos
+          tipo <strong>PostgreSQL</strong> para almacenar y procesar la información necesaria para operar {appName}.
+          Esto puede incluir el alojamiento de datos y archivos, autenticación y servicios asociados.
+        </p>
+
+        <h3 class="pp-h3">5.2 Autoridades y cumplimiento legal</h3>
+        <p>
+          <strong>No vendemos</strong> tu información personal. Sin embargo, podremos compartir información con
+          <strong>autoridades competentes</strong> únicamente cuando exista una <strong>solicitud legal válida</strong>
+          o cuando sea requerido por ley, orden judicial, investigación formal o procedimiento aplicable.
+        </p>
+
+        <h3 class="pp-h3">5.3 Proveedores de servicios</h3>
+        <p>
+          Podríamos usar proveedores de infraestructura/hosting/analítica técnica estrictamente necesaria para operar
+          el servicio y mejorar estabilidad. En esos casos, se limita el acceso a lo mínimo indispensable.
+        </p>
+      </section>
+
+      <section class="pp-card">
+        <h2>6. Seguridad de la información</h2>
+        <p>
+          Implementamos medidas razonables, técnicas y organizativas para proteger la información, incluyendo:
+        </p>
+        <ul>
+          <li><strong>Transmisión segura</strong> mediante HTTPS/TLS.</li>
+          <li><strong>Control de acceso</strong> y buenas prácticas de permisos.</li>
+          <li><strong>Autenticación</strong> y sesiones seguras mediante Supabase.</li>
+          <li><strong>Monitoreo y mitigación</strong> de abusos (spam, intentos de fraude, suplantación).</li>
+        </ul>
+        <p class="pp-note">
+          Importante: aunque buscamos “blindar” la plataforma con prácticas robustas y proveedores confiables, ningún
+          sistema puede garantizar seguridad absoluta ante todo riesgo. Operamos bajo un enfoque de mejora continua.
+        </p>
+      </section>
+
+      <section class="pp-card">
+        <h2>7. Almacenamiento y retención</h2>
+        <p>
+          Conservamos la información mientras tu cuenta esté activa o mientras sea necesaria para operar {appName},
+          cumplir obligaciones legales y mantener la integridad y seguridad de la comunidad.
+        </p>
+        <p class="pp-note">
+          En algunos casos, podríamos conservar ciertos registros mínimos por un periodo razonable si es necesario
+          para prevención de fraude, resolución de disputas o cumplimiento legal.
+        </p>
+      </section>
+
+      <section class="pp-card">
+        <h2>8. Derechos del usuario</h2>
+        <p>Puedes solicitar:</p>
+        <ul>
+          <li>Acceso, corrección o actualización de tu información.</li>
+          <li>Eliminación de tu cuenta y/o datos asociados (cuando sea aplicable).</li>
+        </ul>
+        <p>
+          Para ejercer estos derechos, escríbenos a <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
+        </p>
+      </section>
+
+      <section class="pp-card">
+        <h2>9. Privacidad de menores</h2>
+        <p>
+          {appName} no está dirigida a menores de edad. Si crees que un menor nos proporcionó datos personales,
+          contáctanos para revisarlo y, en su caso, eliminarlo conforme corresponda.
+        </p>
+      </section>
+
+      <section class="pp-card">
+        <h2>10. Cambios a esta política</h2>
+        <p>
+          Podemos actualizar esta Política de Privacidad ocasionalmente. Publicaremos la versión vigente en esta
+          página e indicaremos la fecha de última actualización.
+        </p>
+      </section>
+
+      <div class="pp-actions">
+        <a class="pp-btn" href="/">Volver al inicio</a>
+        <a class="pp-btn ghost" href={`mailto:${contactEmail}`}>Contactar</a>
+      </div>
+    </main>
+
+    <Footer />
+
+    <style>
+      .pp {
+        min-height: 100vh;
+      }
+
+      .pp-hero {
+        position: relative;
+        overflow: hidden;
+        padding: 4.25rem 1.5rem 2.25rem;
+      }
+
+      .pp-hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(circle at 20% 10%, rgba(120, 90, 255, 0.22), transparent 60%),
+          radial-gradient(circle at 80% 80%, rgba(0, 190, 255, 0.20), transparent 65%);
+        filter: blur(110px);
+        opacity: 0.95;
+      }
+
+      .pp-hero-inner {
+        position: relative;
+        z-index: 2;
+        max-width: 980px;
+        margin: 0 auto;
+        margin-top: 20px;
+      }
+
+      .pp-kicker {
+        margin: 0 0 0.75rem;
+        display: inline-flex;
+        align-items: center;
+        padding: 0.35rem 0.75rem;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        color: rgba(215, 231, 255, 0.9);
+        font-size: 0.92rem;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2rem, 3.2vw, 2.65rem);
+        line-height: 1.15;
+        font-weight: 800;
+        background: linear-gradient(90deg, #6ed2ff, #67ffa1);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .pp-sub {
+        margin-top: 0.9rem;
+        opacity: 0.84;
+        max-width: 78ch;
+        font-size: 1.05rem;
+      }
+
+      .pp-meta {
+        margin-top: 1.2rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        align-items: center;
+        opacity: 0.88;
+        font-size: 0.98rem;
+      }
+
+      .pp-meta .dot { opacity: 0.5; }
+
+      .pp-link {
+        color: #7ddfff;
+        text-decoration: none;
+      }
+      .pp-link:hover { text-decoration: underline; }
+
+      .pp-card {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 1.25rem 1.5rem;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.10);
+        border-radius: 18px;
+        backdrop-filter: blur(12px);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22);
+      }
+
+      .pp-card + .pp-card { margin-top: 1rem; }
+
+      h2 {
+        margin: 0 0 0.75rem;
+        font-size: 1.25rem;
+        color: #8bc3ff;
+        font-weight: 800;
+      }
+
+      .pp-h3 {
+        margin: 1rem 0 0.35rem;
+        font-size: 1.05rem;
+        font-weight: 800;
+        color: rgba(215, 231, 255, 0.95);
+        opacity: 0.95;
+      }
+
+      p {
+        margin: 0.5rem 0 0.75rem;
+        opacity: 0.92;
+      }
+
+      ul {
+        margin: 0.25rem 0 0;
+        padding-left: 1.2rem;
+      }
+
+      li {
+        margin: 0.35rem 0;
+        opacity: 0.92;
+      }
+
+      a { color: #d7e7ff; }
+
+      .pp-note {
+        opacity: 0.72;
+      }
+
+      .pp-actions {
+        max-width: 980px;
+        margin: 2rem auto 3rem;
+        padding: 0 1.5rem;
+        display: flex;
+        gap: 0.8rem;
+        justify-content: flex-start;
+      }
+
+      .pp-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.8rem 1.1rem;
+        border-radius: 999px;
+        text-decoration: none;
+        font-weight: 800;
+        background: linear-gradient(135deg, #6effc3, #6ecfff);
+        color: #08131c;
+        transition: 0.25s;
+      }
+
+      .pp-btn:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.08);
+      }
+
+      .pp-btn.ghost {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        color: #e5e7f7;
+      }
+
+      @media (max-width: 768px) {
+        .pp-actions { flex-direction: column; }
+        .pp-btn { width: 100%; }
+      }
+    </style>
+  </body>
+</html>

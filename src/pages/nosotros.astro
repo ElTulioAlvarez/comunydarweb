@@ -1,0 +1,527 @@
+---
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/footer.astro";
+
+const { title = "Nosotros – COMUNYDAR" } = Astro.props;
+Astro.response.headers.set("Content-Type", "text/html; charset=utf-8");
+---
+
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>{title}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  </head>
+
+  <body>
+
+    <!-- NAVBAR GLOBAL -->
+    <Navbar />
+
+    <section id="nosotros" class="about-wrapper">
+
+      <!-- HERO -->
+      <section class="about-hero">
+        <div class="about-hero-inner">
+          <h1>
+            <span class="highlight-main">Personas conectadas,</span>
+            <span class="highlight-sub">comunidades más fuertes.</span>
+          </h1>
+
+          <p class="hero-text">
+            COMUNYDAR nace para que los vecinos dejen de sentirse extraños
+            y comiencen a sentirse red. Una plataforma pensada para compartir
+            alertas, ayuda y momentos importantes de tu colonia, fraccionamiento
+            o edificio, todo en un solo lugar.
+          </p>
+        </div>
+      </section>
+
+      <!-- HISTORIA -->
+      <section class="about-section history">
+        <div class="section-header">
+          <h2>Nuestra historia</h2>
+          <p>
+            COMUNYDAR surge de una pregunta simple:
+            <strong>¿por qué es más fácil hablar con alguien en otra ciudad que con tu propio vecino?</strong>
+            A partir de ahí, transformamos una idea en una herramienta real
+            para las comunidades.
+          </p>
+        </div>
+
+        <div class="timeline">
+
+          <div class="timeline-item">
+            <span class="dot"></span>
+            <div class="content">
+              <h3>La idea</h3>
+              <p>
+                Observamos cómo los grupos informales de mensajería se saturaban
+                de cadenas y ruido. Era evidente que hacía falta un espacio
+                ordenado y seguro para la vida vecinal.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <span class="dot"></span>
+            <div class="content">
+              <h3>Primer prototipo</h3>
+              <p>
+                Diseñamos una app centrada en comunicación clara,
+                alertas oportunas y apoyo comunitario. Probamos COMUNYDAR en
+                comunidades reales para validar cada detalle.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <span class="dot"></span>
+            <div class="content">
+              <h3>Comunidad en crecimiento</h3>
+              <p>
+                Hoy seguimos evolucionando la plataforma junto con quienes la
+                usan, construyendo nuevas funciones para que cada comunidad
+                sea más segura, cercana e informada.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- MISIÓN / VISIÓN -->
+      <section class="about-section mission-vision">
+        <div class="mv-card">
+          <h2>Misión</h2>
+          <p>
+            Facilitar la comunicación y el apoyo entre vecinos mediante una
+            plataforma digital sencilla, segura e intuitiva que ponga a las
+            personas al centro de cada decisión.
+          </p>
+        </div>
+
+        <div class="mv-card">
+          <h2>Visión</h2>
+          <p>
+            Convertirnos en el estándar de referencia para la vida comunitaria
+            digital en Latinoamérica, ayudando a que cada barrio, fraccionamiento
+            y edificio se sienta más unido y protegido.
+          </p>
+        </div>
+      </section>
+
+      <!-- VALORES -->
+      <section class="about-section values">
+        <div class="section-header">
+          <h2>Valores que nos guían</h2>
+          <p>
+            Todo lo que hacemos se sostiene sobre principios claros. Cada nueva
+            función parte de estos valores.
+          </p>
+        </div>
+
+        <div class="values-grid">
+          <article class="value-card">
+            <h3>Seguridad</h3>
+            <p>
+              Protección de datos y confianza total. Sin publicidad invasiva
+              ni venta de información.
+            </p>
+          </article>
+
+          <article class="value-card">
+            <h3>Transparencia</h3>
+            <p>
+              Comunicación clara y controles visibles para que cada comunidad
+              gestione su propio espacio digital.
+            </p>
+          </article>
+
+          <article class="value-card">
+            <h3>Comunidad</h3>
+            <p>
+              Pensamos en la vida diaria: avisos, ayudas, reportes y actividades
+              que fortalecen el tejido social.
+            </p>
+          </article>
+
+          <article class="value-card">
+            <h3>Innovación útil</h3>
+            <p>
+              Tecnología que resuelve problemas reales: menos ruido,
+              más organización.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- DIFERENCIAL -->
+      <section class="about-section unique">
+        <div class="section-header">
+          <h2>¿Qué hace diferente a COMUNYDAR?</h2>
+          <p>
+            No somos una red social más. Somos una herramienta diseñada
+            específicamente para la vida vecinal.
+          </p>
+        </div>
+
+        <div class="unique-grid">
+          <div class="unique-item">
+            <h3>Enfoque 100% vecinal</h3>
+            <p>
+              Todo está pensado para colonias, fraccionamientos y edificios:
+              alertas, avisos y espacios de apoyo mutuo.
+            </p>
+          </div>
+          <div class="unique-item">
+            <h3>Información organizada</h3>
+            <p>
+              Canales y filtros por tema que evitan el caos de los chats
+              genéricos.
+            </p>
+          </div>
+          <div class="unique-item">
+            <h3>Diseño accesible</h3>
+            <p>
+              Interfaz clara y moderna para todas las edades sin perder estilo.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA FINAL -->
+      <section class="about-section cta">
+        <div class="cta-card">
+          <h2>Construyamos juntos la comunidad del futuro</h2>
+          <p>
+            COMUNYDAR está listo para apoyar a tu comunidad con avisos,
+            seguridad, apoyo mutuo y organización.
+          </p>
+
+          <a href="/#descargar" class="cta-btn">Quiero llevar COMUNYDAR a mi comunidad</a>
+        </div>
+      </section>
+
+    </section>
+
+    <!-- FOOTER GLOBAL -->
+    <Footer />
+
+  </body>
+</html>
+
+<style>
+  .about-wrapper {
+    width: 100%;
+    background:
+      radial-gradient(circle at 0% 0%, rgba(0, 255, 180, 0.13), transparent 55%),
+      radial-gradient(circle at 100% 0%, rgba(0, 160, 255, 0.13), transparent 55%),
+      radial-gradient(circle at 50% 100%, rgba(0, 255, 150, 0.12), transparent 55%);
+    background-color: #05070a;
+    color: #e5f3ff;
+    padding-top: 5.5rem; /* para despegar del navbar fijo */
+  }
+
+  .about-section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 3.5rem 1.5rem;
+  }
+
+  /* HERO */
+  .about-hero {
+    padding: 4.5rem 1.5rem 1.5rem;
+    display: flex;
+    justify-content: center;
+  }
+
+  .about-hero-inner {
+    max-width: 1000px;
+    width: 100%;
+    padding: 2.5rem 2rem;
+    border-radius: 32px;
+    background: radial-gradient(circle at 0% 0%, rgba(0,255,200,0.18), transparent 60%),
+                radial-gradient(circle at 100% 100%, rgba(0,160,255,0.18), transparent 60%),
+                rgba(8, 16, 24, 0.82);
+    backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(148, 255, 230, 0.24);
+    box-shadow:
+      0 0 30px rgba(0, 0, 0, 0.7),
+      0 0 60px rgba(0, 255, 200, 0.25);
+    text-align: center;
+  }
+
+  .about-hero h1 {
+    font-size: clamp(2.2rem, 4vw, 3rem);
+    margin: 0 0 1rem;
+    line-height: 1.2;
+  }
+
+  .highlight-main {
+    display: block;
+    font-weight: 700;
+  }
+
+  .highlight-sub {
+    display: block;
+    font-weight: 500;
+    background: linear-gradient(90deg, #4fdfff, #00e083);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero-text {
+    font-size: 1.05rem;
+    max-width: 720px;
+    margin: 0 auto;
+    color: #d7e7ff;
+    line-height: 1.6;
+  }
+
+  /* HEADERS GENERALES */
+  .section-header {
+    max-width: 720px;
+    margin: 0 auto 2.5rem;
+    text-align: center;
+  }
+
+  .section-header h2 {
+    font-size: 2rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .section-header p {
+    font-size: 1rem;
+    color: #c2d6f7;
+  }
+
+  /* HISTORIA / TIMELINE */
+  .history {
+    padding-top: 2rem;
+  }
+
+  .timeline {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+    padding-left: 1.5rem;
+  }
+
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 0.5rem;
+    top: 0.3rem;
+    bottom: 0.3rem;
+    width: 2px;
+    background: linear-gradient(to bottom, #00e083, #00c8ff);
+    opacity: 0.55;
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 1.8rem;
+    display: flex;
+    gap: 1rem;
+  }
+
+  .timeline-item:last-child {
+    margin-bottom: 0;
+  }
+
+  .timeline .dot {
+    position: absolute;
+    left: -0.15rem;
+    top: 0.3rem;
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: #00eaff;
+    box-shadow: 0 0 12px rgba(0, 255, 200, 0.8);
+  }
+
+  .timeline .content {
+    margin-left: 1.2rem;
+    padding: 0.9rem 1rem;
+    border-radius: 12px;
+    background: rgba(12, 20, 32, 0.9);
+    border: 1px solid rgba(120, 220, 220, 0.25);
+  }
+
+  .timeline .content h3 {
+    margin: 0 0 0.4rem;
+    font-size: 1.1rem;
+  }
+
+  .timeline .content p {
+    margin: 0;
+    font-size: 0.96rem;
+    color: #d1e3ff;
+  }
+
+  /* MISIÓN / VISIÓN */
+  .mission-vision {
+    display: grid;
+    gap: 1.8rem;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+
+  .mv-card {
+    padding: 1.7rem 1.6rem;
+    border-radius: 20px;
+    background: rgba(8, 18, 28, 0.92);
+    border: 1px solid rgba(120, 230, 220, 0.28);
+    box-shadow: 0 0 24px rgba(0, 0, 0, 0.6);
+  }
+
+  .mv-card h2 {
+    margin: 0 0 0.8rem;
+    font-size: 1.5rem;
+  }
+
+  .mv-card p {
+    margin: 0;
+    font-size: 0.98rem;
+    color: #d6e6ff;
+    line-height: 1.6;
+  }
+
+  /* VALORES */
+  .values-grid {
+    display: grid;
+    gap: 1.4rem;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+
+  .value-card {
+    padding: 1.4rem 1.3rem;
+    border-radius: 18px;
+    background: radial-gradient(circle at 0% 0%, rgba(0,255,200,0.15), transparent 60%),
+                rgba(10, 20, 32, 0.88);
+    border: 1px solid rgba(95, 210, 210, 0.3);
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+  }
+
+  .value-card h3 {
+    margin: 0 0 0.6rem;
+    font-size: 1.15rem;
+  }
+
+  .value-card p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: #d3e4ff;
+  }
+
+  .value-card:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 10px 26px rgba(0, 0, 0, 0.8),
+      0 0 16px rgba(0, 255, 200, 0.35);
+  }
+
+  /* DIFERENCIAL */
+  .unique-grid {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+
+  .unique-item {
+    padding: 1.5rem 1.4rem;
+    border-radius: 18px;
+    background: rgba(9, 18, 30, 0.9);
+    border: 1px solid rgba(120, 210, 255, 0.28);
+  }
+
+  .unique-item h3 {
+    margin: 0 0 0.7rem;
+    font-size: 1.2rem;
+  }
+
+  .unique-item p {
+    margin: 0;
+    font-size: 0.96rem;
+    color: #d2e5ff;
+  }
+
+  /* CTA FINAL */
+  .cta {
+    padding-bottom: 4.5rem;
+  }
+
+  .cta-card {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 2rem 1.8rem;
+    border-radius: 28px;
+    background: radial-gradient(circle at 20% 0%, rgba(0,255,200,0.22), transparent 60%),
+                radial-gradient(circle at 80% 100%, rgba(0,160,255,0.22), transparent 60%),
+                rgba(6, 14, 24, 0.95);
+    border: 1px solid rgba(150, 255, 220, 0.35);
+    box-shadow:
+      0 16px 40px rgba(0, 0, 0, 0.85),
+      0 0 40px rgba(0, 255, 210, 0.28);
+  }
+
+  .cta-card h2 {
+    margin: 0 0 0.9rem;
+    font-size: 1.9rem;
+  }
+
+  .cta-card p {
+    margin: 0 0 1.4rem;
+    font-size: 1rem;
+    color: #d8ebff;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    padding: 0.85rem 1.8rem;
+    border-radius: 999px;
+    border: none;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.98rem;
+    cursor: pointer;
+    background: linear-gradient(135deg, #00e083, #00eaff);
+    color: #041013;
+    box-shadow:
+      0 0 18px rgba(0, 255, 200, 0.7),
+      0 0 32px rgba(0, 190, 255, 0.7);
+    transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.18s ease;
+  }
+
+  .cta-btn:hover {
+    transform: translateY(-2px) scale(1.02);
+    filter: brightness(1.05);
+    box-shadow:
+      0 0 24px rgba(0, 255, 200, 0.9),
+      0 0 40px rgba(0, 190, 255, 0.9);
+  }
+
+  /* RESPONSIVE AJUSTES */
+  @media (max-width: 768px) {
+    .about-hero-inner {
+      padding: 2rem 1.4rem;
+    }
+
+    .timeline {
+      padding-left: 1.2rem;
+    }
+
+    .timeline::before {
+      left: 0.35rem;
+    }
+
+    .timeline .dot {
+      left: -0.3rem;
+    }
+
+    .cta-card h2 {
+      font-size: 1.6rem;
+    }
+  }
+</style>

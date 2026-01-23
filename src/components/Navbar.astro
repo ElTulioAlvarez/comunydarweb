@@ -1,0 +1,259 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/logo.png";
+
+const links = [
+  { label: "Inicio", href: "/" },
+  { label: "Nosotros", href: "/nosotros" },
+  { label: "Descargar", href: "/descargar" },
+  { label: "Ayuda", href: "#ayuda" },
+];
+---
+<nav class="navbar">
+  <div class="nav-container">
+
+    <!-- LOGO + TEXTO -->
+    <div class="brand">
+      <Image src={logo} alt="Logo COMUNYDAR" class="brand-logo" />
+      <span class="brand-text">COMUNYDAR</span>
+    </div>
+
+    <!-- LINKS DESKTOP -->
+    <ul class="nav-links desktop">
+      {links.map((l) => (
+        <li><a href={l.href}>{l.label}</a></li>
+      ))}
+    </ul>
+
+    <!-- BOTÓN MÓVIL -->
+    <button id="menuBtn" class="menu-btn" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- SIDEBAR FUERA DEL NAV (CORRECTO) -->
+<div id="sidebar" class="sidebar">
+  <ul>
+    {links.map((l) => (
+      <li><a href={l.href} class="sidebar-link">{l.label}</a></li>
+    ))}
+  </ul>
+</div>
+
+<!-- OVERLAY FUERA DEL NAV (PARA RECIBIR CLICS) -->
+<div id="overlay" class="overlay"></div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const btn = document.getElementById("menuBtn");
+    const sidebar = document.getElementById("sidebar");
+    const overlay = document.getElementById("overlay");
+
+    if (!btn || !sidebar || !overlay) return;
+
+    const closeMenu = () => {
+      btn.classList.remove("open");
+      sidebar.classList.remove("open");
+      overlay.classList.remove("show");
+    };
+
+    btn.onclick = () => {
+      btn.classList.toggle("open");
+      sidebar.classList.toggle("open");
+      overlay.classList.toggle("show");
+    };
+
+    document.querySelectorAll(".sidebar-link").forEach((link) => {
+      link.addEventListener("click", closeMenu);
+    });
+
+    overlay.onclick = closeMenu;
+  });
+</script>
+
+<style>
+/* =========================================== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100; /* NAV DEBAJO DEL OVERLAY */
+  background: rgba(15, 15, 18, 0.55);
+  backdrop-filter: blur(14px) saturate(180%);
+  border-bottom: 1px solid rgba(140, 255, 220, 0.08);
+}
+
+.nav-container {
+  max-width: 1250px;
+  margin: auto;
+  padding: 0.9rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-logo {
+  width: 50px;
+  height: 50px;
+  filter: drop-shadow(0 0 14px rgba(0, 255, 180, 0.35));
+}
+
+.brand-text {
+  font-size: 1.7rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, #4fdfff, #00e083);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* DESKTOP LINKS */
+.nav-links {
+  display: flex;
+  gap: 2.4rem;
+  list-style: none;
+}
+
+.nav-links a {
+  color: #e9faff;
+  opacity: 0.85;
+  position: relative;
+  transition: 0.25s;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: #00eaff;
+  transition: width 0.25s ease;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* ===========================================
+   BOTÓN MÓVIL
+=========================================== */
+.menu-btn {
+  display: none;
+  width: 32px;
+  height: 32px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+}
+
+.menu-btn span {
+  width: 100%;
+  height: 3px;
+  background: #e8faff;
+  border-radius: 5px;
+  transition: 0.3s ease;
+}
+
+.menu-btn.open span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.menu-btn.open span:nth-child(2) {
+  opacity: 0;
+}
+.menu-btn.open span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* ===========================================
+   SIDEBAR
+=========================================== */
+.sidebar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 260px;
+  height: 100vh;
+  padding: 2rem 1.5rem;
+
+  background: rgba(10, 20, 25, 0.78);
+  backdrop-filter: blur(22px);
+  border-left: 1px solid rgba(0, 255, 200, 0.15);
+
+  transform: translateX(100%);
+  opacity: 0;
+  pointer-events: none;
+
+  transition: transform 0.35s ease, opacity 0.3s ease;
+  z-index: 200; /* Encima del nav */
+}
+
+.sidebar.open {
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sidebar a {
+  color: #e8ffff;
+  font-size: 1.3rem;
+  opacity: 0.85;
+  transition: 0.25s;
+}
+
+.sidebar a:hover {
+  color: #7afcff;
+  transform: translateX(5px);
+}
+
+/* ===========================================
+   OVERLAY
+=========================================== */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(6px);
+
+  opacity: 0;
+  pointer-events: none;
+
+  transition: 0.3s;
+  z-index: 150; /* SOBRE EL NAV, PERO DEBAJO DEL SIDEBAR */
+}
+
+.overlay.show {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ===========================================
+   RESPONSIVE
+=========================================== */
+@media (max-width: 768px) {
+  .desktop {
+    display: none;
+  }
+  .menu-btn {
+    display: flex;
+  }
+}
+
+@media (min-width: 769px) {
+  .sidebar,
+  .overlay {
+    display: none !important;
+  }
+}
+</style>

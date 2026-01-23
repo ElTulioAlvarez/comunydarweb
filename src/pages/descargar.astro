@@ -1,0 +1,312 @@
+---
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/footer.astro";
+
+const { title = "Descargar – COMUNYDAR" } = Astro.props;
+Astro.response.headers.set("Content-Type", "text/html; charset=utf-8");
+---
+
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>{title}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  </head>
+
+  <body>
+
+    <!-- NAVBAR GLOBAL -->
+    <Navbar />
+
+    <section id="descargar" class="download-wrapper">
+
+      <!-- HERO -->
+      <section class="download-hero">
+        <div class="hero-inner">
+          <h1>Descarga COMUNYDAR</h1>
+          <p>
+            Conéctate con tu comunidad, recibe alertas en tiempo real y mantente
+            informado. La seguridad y cercanía comienzan aquí.
+          </p>
+        </div>
+      </section>
+
+      <!-- BOTONES DE DESCARGA -->
+      <section class="download-section">
+        <h2>Elige tu plataforma</h2>
+
+        <div class="download-buttons">
+
+          <a href="#" class="store-button android">
+            <i class="ph ph-android-logo"></i>
+            <div>
+              <span class="small">Disponible en</span>
+              <span class="big">Google Play</span>
+            </div>
+          </a>
+
+          <a href="#" class="store-button ios">
+            <i class="ph ph-apple-logo"></i>
+            <div>
+              <span class="small">Descargar en</span>
+              <span class="big">App Store</span>
+            </div>
+          </a>
+
+        </div>
+
+       
+
+      </section>
+
+      <!-- REQUISITOS / COMPATIBILIDAD -->
+      <section class="download-section specs">
+        <h2>Requisitos del sistema</h2>
+
+        <div class="specs-grid">
+
+          <div class="spec-card">
+            <i class="ph ph-device-mobile"></i>
+            <h3>Android</h3>
+            <p>Versión 8.0 o superior</p>
+          </div>
+
+          <div class="spec-card">
+            <i class="ph ph-apple-logo"></i>
+            <h3>iOS</h3>
+            <p>Versión 13 o superior</p>
+          </div>
+
+          <div class="spec-card">
+            <i class="ph ph-wifi-high"></i>
+            <h3>Conectividad</h3>
+            <p>Wi-Fi o datos móviles (mínimo 3G)</p>
+          </div>
+
+          <div class="spec-card">
+            <i class="ph ph-shield-check"></i>
+            <h3>Seguridad</h3>
+            <p>Encriptación de extremo a extremo</p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- CTA FINAL -->
+      <section class="download-section cta-final">
+        <div class="cta-card">
+          <h2>Instala COMUNYDAR hoy</h2>
+          <p>
+            Únete a miles de vecinos que ya están construyendo comunidades
+            más fuertes, informadas y seguras.
+          </p>
+          <a href="#" class="cta-btn">Comenzar ahora</a>
+        </div>
+      </section>
+
+    </section>
+
+    <!-- FOOTER GLOBAL -->
+    <Footer />
+
+  </body>
+</html>
+
+<style>
+.download-wrapper {
+  width: 100%;
+  padding-top: 6rem;
+
+  background:
+    radial-gradient(circle at 0% 0%, rgba(0, 255, 180, 0.14), transparent 55%),
+    radial-gradient(circle at 100% 0%, rgba(0, 160, 255, 0.14), transparent 55%),
+    rgba(5, 7, 14, 1);
+
+  color: #e6f4ff;
+}
+
+/* =========================
+   HERO
+========================= */
+.download-hero {
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  padding: 3rem 1.5rem;
+}
+
+.hero-inner {
+  max-width: 900px;
+  padding: 2rem 2rem;
+  border-radius: 28px;
+
+  background: radial-gradient(circle at 20% 0%, rgba(0,255,200,0.18), transparent 60%),
+              radial-gradient(circle at 80% 100%, rgba(0,160,255,0.18), transparent 60%),
+              rgba(8, 16, 24, 0.82);
+
+  border: 1px solid rgba(150, 255, 230, 0.25);
+  backdrop-filter: blur(20px);
+
+  box-shadow:
+    0 0 40px rgba(0, 0, 0, 0.7),
+    0 0 60px rgba(0, 255, 220, 0.25);
+}
+
+.hero-inner h1 {
+  font-size: 2.4rem;
+  margin-bottom: 1rem;
+}
+
+.hero-inner p {
+  font-size: 1.1rem;
+  color: #cfe6ff;
+}
+
+/* =========================
+   BOTONES DE DESCARGA
+========================= */
+.download-section {
+  padding: 3rem 1.5rem;
+  text-align: center;
+}
+
+.download-section h2 {
+  font-size: 1.9rem;
+  margin-bottom: 2rem;
+}
+
+.download-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.store-button {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+
+  padding: 0.8rem 1.6rem;
+  border-radius: 12px;
+
+  text-decoration: none;
+  color: white;
+  font-weight: 600;
+
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(15, 25, 32, 0.75);
+  backdrop-filter: blur(12px);
+
+  transition: 0.25s;
+}
+
+.store-button:hover {
+  background: rgba(20, 35, 40, 0.9);
+  transform: translateY(-3px);
+}
+
+.store-button i {
+  font-size: 2rem;
+}
+
+.store-button .small {
+  display: block;
+  font-size: 0.75rem;
+  opacity: 0.75;
+}
+
+.store-button .big {
+  display: block;
+  font-size: 1.2rem;
+}
+
+/* Colores específicos */
+.android {
+  border-color: rgba(0, 255, 160, 0.4);
+}
+
+.ios {
+  border-color: rgba(120, 160, 255, 0.4);
+}
+
+/* QR */
+.qr-box {
+  margin-top: 2.5rem;
+}
+
+.qr-box img {
+  width: 180px;
+  filter: drop-shadow(0 0 18px rgba(0, 255, 200, 0.5));
+}
+
+/* =========================
+   REQUISITOS
+========================= */
+.specs-grid {
+  max-width: 900px;
+  margin: 2rem auto 0;
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.spec-card {
+  padding: 1.4rem;
+  border-radius: 16px;
+  background: rgba(10, 18, 30, 0.88);
+  border: 1px solid rgba(100, 210, 255, 0.25);
+}
+
+.spec-card i {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  color: #74faff;
+}
+
+.spec-card h3 {
+  margin: 0 0 0.4rem;
+}
+
+/* =========================
+   CTA FINAL
+========================= */
+.cta-card {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 2rem 1.6rem;
+  border-radius: 28px;
+
+  background: radial-gradient(circle at 20% 0%, rgba(0,255,200,0.2), transparent 60%),
+              radial-gradient(circle at 80% 100%, rgba(0,160,255,0.22), transparent 60%),
+              rgba(8, 16, 24, 0.92);
+
+  border: 1px solid rgba(150, 255, 230, 0.3);
+  box-shadow:
+    0 0 40px rgba(0, 0, 0, 0.8),
+    0 0 40px rgba(0, 255, 200, 0.4);
+
+  text-align: center;
+}
+
+.cta-btn {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.9rem 1.8rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #00e083, #00d4ff);
+  color: #041013;
+  font-weight: 700;
+  text-decoration: none;
+
+  transition: 0.25s;
+  box-shadow:
+    0 0 20px rgba(0, 255, 200, 0.7),
+    0 0 30px rgba(0, 190, 255, 0.7);
+}
+
+.cta-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  filter: brightness(1.1);
+}
+</style>
