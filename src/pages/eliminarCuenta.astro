@@ -1,0 +1,346 @@
+---
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/footer.astro";
+
+const lastUpdated = "22 de enero de 2026";
+const appName = "COMUNYDAR";
+const operator = "NeoTec Business Solutions";
+const contactEmail = "eltulioalvarez@gmail.com";
+
+// URL pública que pondrás en Google Play Console (recomendada)
+const pageUrl = "https://comunydar.vercel.app/eliminar-cuenta";
+
+// Qué se elimina (ajústalo si tu app cambia)
+const deletedData = [
+  "Cuenta y credenciales asociadas (correo, identificadores internos).",
+  "Perfil (nickname, rol, línea de comunidad, avatar).",
+  "Publicaciones, comentarios y reacciones realizadas por el usuario.",
+  "Contenido de Marketplace (anuncios, fotos, ofertas relacionadas).",
+  "Eventos creados y confirmaciones de asistencia (RSVP), cuando aplique.",
+  "Archivos subidos por el usuario (imágenes/fotos) vinculados a su cuenta, cuando aplique.",
+];
+
+// Qué podría conservarse (mínimo) por seguridad/cumplimiento
+const retainedData = [
+  "Registros técnicos mínimos (logs) necesarios para seguridad, prevención de fraude, auditoría y cumplimiento legal, por un periodo limitado y razonable.",
+  "Información que debamos conservar por obligación legal o por requerimiento de autoridades competentes (cuando exista una solicitud válida).",
+];
+
+// Tiempo de retención sugerido para logs (ajústalo a tu criterio real)
+const retentionPeriod = "hasta 90 días";
+---
+
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Eliminar cuenta — {appName}</title>
+    <meta
+      name="description"
+      content={`Página para solicitar la eliminación de cuenta y datos asociados en ${appName}. Instrucciones, datos eliminados y datos retenidos.`}
+    />
+
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        min-height: 100vh;
+        background: #000;
+        color: white;
+        font-family: sans-serif;
+      }
+      * { box-sizing: border-box; }
+    </style>
+  </head>
+
+  <body>
+    <Navbar />
+
+    <main class="del">
+      <header class="del-hero">
+        <div class="del-hero-inner">
+          <p class="del-kicker">Eliminación de cuenta</p>
+
+          <h1>Solicitar eliminación de cuenta — {appName}</h1>
+
+          <p class="del-sub">
+            Esta página explica cómo solicitar la eliminación de tu cuenta y datos asociados en <strong>{appName}</strong>.
+            {appName} es desarrollada y operada por <strong>{operator}</strong>.
+          </p>
+
+          <div class="del-meta">
+            <span><strong>Última actualización:</strong> {lastUpdated}</span>
+            <span class="dot">•</span>
+            <a class="del-link" href={pageUrl} target="_blank" rel="noreferrer">{pageUrl}</a>
+            <span class="dot">•</span>
+            <a class="del-link" href={`mailto:${contactEmail}`}>{contactEmail}</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="del-card">
+        <h2>1. Método para solicitar la eliminación</h2>
+        <p>
+          Para solicitar la eliminación de tu cuenta, envía un correo a:
+          <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+        </p>
+
+        <h3 class="del-h3">Asunto del correo</h3>
+        <p class="del-inline">
+          <code>Eliminar cuenta {appName}</code>
+        </p>
+
+        <h3 class="del-h3">Incluye en el mensaje</h3>
+        <ul>
+          <li><strong>Correo</strong> con el que registraste tu cuenta.</li>
+          <li><strong>Nombre</strong> (el que registraste para verificación).</li>
+          <li><strong>Comunidad</strong> (colonia/condominio/edificio) para ubicar la cuenta con precisión.</li>
+          <li><strong>Motivo</strong> (opcional) — nos ayuda a mejorar, no es requisito.</li>
+        </ul>
+
+        <p class="del-note">
+          Para proteger a la comunidad, podríamos solicitar confirmación adicional si detectamos inconsistencias
+          o si la solicitud no proviene del correo registrado.
+        </p>
+
+        <div class="del-actions">
+          <a class="del-btn" href={`mailto:${contactEmail}?subject=${encodeURIComponent(`Eliminar cuenta ${appName}`)}`}>
+            Enviar correo de solicitud
+          </a>
+        </div>
+      </section>
+
+      <section class="del-card">
+        <h2>2. Qué datos se eliminan</h2>
+        <p>Al aprobarse la solicitud, eliminamos o desvinculamos, según aplique:</p>
+        <ul>
+          {deletedData.map((item) => <li>{item}</li>)}
+        </ul>
+        <p class="del-note">
+          En publicaciones/comentarios donde sea necesario preservar coherencia del feed o auditoría comunitaria,
+          podremos anonimizar referencias (por ejemplo: mostrar “Usuario eliminado”) en lugar de mantener datos identificables.
+        </p>
+      </section>
+
+      <section class="del-card">
+        <h2>3. Qué datos podrían conservarse y por cuánto tiempo</h2>
+        <p>
+          Para seguridad, prevención de fraude y cumplimiento legal, podemos conservar información mínima como:
+        </p>
+        <ul>
+          {retainedData.map((item) => <li>{item}</li>)}
+        </ul>
+
+        <p class="del-note">
+          Periodo típico de retención para registros técnicos mínimos: <strong>{retentionPeriod}</strong>, salvo que
+          exista una obligación legal que requiera un periodo distinto.
+        </p>
+      </section>
+
+      <section class="del-card">
+        <h2>4. Tiempos estimados</h2>
+        <p>
+          Procesamos solicitudes en un plazo razonable. Si necesitamos verificación adicional, te lo indicaremos por correo.
+        </p>
+        <p class="del-note">
+          Si tu cuenta está involucrada en reportes activos por seguridad o investigación interna, podríamos retrasar o
+          limitar ciertos borrados para preservar evidencia mínima (sin divulgarla a terceros).
+        </p>
+      </section>
+
+      <section class="del-card">
+        <h2>5. Enlaces relacionados</h2>
+        <ul>
+          <li><a href="/privacidad">Política de Privacidad</a></li>
+          <li><a href="/condiciones">Términos y Condiciones (Condiciones de uso)</a></li>
+        </ul>
+      </section>
+
+      <div class="del-actions bottom">
+        <a class="del-btn" href="/">Volver al inicio</a>
+        <a class="del-btn ghost" href={`mailto:${contactEmail}`}>Contactar</a>
+      </div>
+    </main>
+
+    <Footer />
+
+    <style>
+      .del { min-height: 100vh; }
+
+      .del-hero {
+        position: relative;
+        overflow: hidden;
+        padding: 4.25rem 1.5rem 2.25rem;
+      }
+
+      .del-hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(circle at 20% 10%, rgba(120, 90, 255, 0.22), transparent 60%),
+          radial-gradient(circle at 80% 80%, rgba(0, 190, 255, 0.20), transparent 65%);
+        filter: blur(110px);
+        opacity: 0.95;
+      }
+
+      .del-hero-inner {
+        position: relative;
+        z-index: 2;
+        max-width: 980px;
+        margin: 0 auto;
+        margin-top: 30px;
+      }
+
+      .del-kicker {
+        margin: 0 0 0.75rem;
+        display: inline-flex;
+        align-items: center;
+        padding: 0.35rem 0.75rem;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        color: rgba(215, 231, 255, 0.9);
+        font-size: 0.92rem;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2rem, 3.2vw, 2.65rem);
+        line-height: 1.15;
+        font-weight: 800;
+        background: linear-gradient(90deg, #6ed2ff, #67ffa1);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .del-sub {
+        margin-top: 0.9rem;
+        opacity: 0.84;
+        max-width: 85ch;
+        font-size: 1.05rem;
+      }
+
+      .del-meta {
+        margin-top: 1.2rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        align-items: center;
+        opacity: 0.88;
+        font-size: 0.98rem;
+      }
+
+      .del-meta .dot { opacity: 0.5; }
+
+      .del-link {
+        color: #7ddfff;
+        text-decoration: none;
+        word-break: break-word;
+      }
+      .del-link:hover { text-decoration: underline; }
+
+      .del-card {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 1.25rem 1.5rem;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.10);
+        border-radius: 18px;
+        backdrop-filter: blur(12px);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22);
+      }
+
+      .del-card + .del-card { margin-top: 1rem; }
+
+      h2 {
+        margin: 0 0 0.75rem;
+        font-size: 1.25rem;
+        color: #8bc3ff;
+        font-weight: 800;
+      }
+
+      .del-h3 {
+        margin: 1rem 0 0.35rem;
+        font-size: 1.05rem;
+        font-weight: 800;
+        color: rgba(215, 231, 255, 0.95);
+        opacity: 0.95;
+      }
+
+      p {
+        margin: 0.5rem 0 0.75rem;
+        opacity: 0.92;
+      }
+
+      ul {
+        margin: 0.25rem 0 0;
+        padding-left: 1.2rem;
+      }
+
+      li {
+        margin: 0.35rem 0;
+        opacity: 0.92;
+      }
+
+      a { color: #d7e7ff; }
+
+      .del-note { opacity: 0.72; }
+
+      .del-inline code {
+        display: inline-block;
+        padding: 0.35rem 0.55rem;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        color: rgba(215, 231, 255, 0.95);
+      }
+
+      .del-actions {
+        margin-top: 1rem;
+        display: flex;
+        gap: 0.8rem;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+      }
+
+      .del-actions.bottom {
+        max-width: 980px;
+        margin: 2rem auto 3rem;
+        padding: 0 1.5rem;
+      }
+
+      .del-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.8rem 1.1rem;
+        border-radius: 999px;
+        text-decoration: none;
+        font-weight: 800;
+        background: linear-gradient(135deg, #6effc3, #6ecfff);
+        color: #08131c;
+        transition: 0.25s;
+      }
+
+      .del-btn:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.08);
+      }
+
+      .del-btn.ghost {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        color: #e5e7f7;
+      }
+
+      @media (max-width: 768px) {
+        .del-actions { flex-direction: column; }
+        .del-btn { width: 100%; }
+      }
+    </style>
+  </body>
+</html>
