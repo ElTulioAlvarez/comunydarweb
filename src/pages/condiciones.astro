@@ -1,0 +1,480 @@
+---
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/footer.astro";
+
+const lastUpdated = "22 de enero de 2026";
+const appName = "COMUNYDAR";
+const operator = "NeoTec Business Solutions";
+const contactEmail = "eltulioalvarez@gmail.com";
+---
+
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Términos y Condiciones — {appName}</title>
+    <meta
+      name="description"
+      content={`Términos y Condiciones de uso de ${appName}. Reglas de acceso, verificación, roles, moderación, marketplace, emergencias y responsabilidades.`}
+    />
+
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        min-height: 100vh;
+        background: #000;
+        color: white;
+        font-family: sans-serif;
+      }
+      * { box-sizing: border-box; }
+    </style>
+  </head>
+
+  <body>
+    <Navbar />
+
+    <main class="tc">
+      <header class="tc-hero">
+        <div class="tc-hero-inner">
+          <p class="tc-kicker">Términos y Condiciones</p>
+
+          <h1>Términos y Condiciones — {appName}</h1>
+
+          <p class="tc-sub">
+            Estos Términos y Condiciones regulan el acceso y uso de <strong>{appName}</strong>, desarrollada y operada por
+            <strong>{operator}</strong>. {appName} es una plataforma de <strong>seguridad vecinal</strong> y bienestar comunitario;
+            no es una red social de ocio. Al usar la aplicación, aceptas estas condiciones.
+          </p>
+
+          <div class="tc-meta">
+            <span><strong>Última actualización:</strong> {lastUpdated}</span>
+            <span class="dot">•</span>
+            <a class="tc-link" href={`mailto:${contactEmail}`}>{contactEmail}</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="tc-card">
+        <h2>1. Quiénes somos</h2>
+        <ul>
+          <li><strong>Operador:</strong> {operator}</li>
+          <li><strong>Aplicación:</strong> {appName}</li>
+          <li><strong>Contacto:</strong> <a href={`mailto:${contactEmail}`}>{contactEmail}</a></li>
+        </ul>
+        <p class="tc-note">
+          Estos términos aplican a la app móvil y a cualquier interfaz web relacionada con {appName}.
+        </p>
+      </section>
+
+      <section class="tc-card">
+        <h2>2. Objeto de la plataforma</h2>
+        <p>
+          {appName} existe para fortalecer la seguridad y el bienestar vecinal mediante comunicación verificable entre vecinos,
+          administradores de comunidades y prestadores de servicios. Su uso se limita a fines comunitarios, incluyendo:
+          avisos, eventos, emergencias, servicios y marketplace (compraventa, trueques y donaciones).
+        </p>
+        <p class="tc-note">
+          Si tu intención es “postear por postear”, hay miles de opciones. Aquí venimos a reducir riesgos, no a coleccionar likes.
+        </p>
+      </section>
+
+      <section class="tc-card">
+        <h2>3. Elegibilidad y registro (cuentas reales)</h2>
+
+        <h3 class="tc-h3">3.1 Requisitos</h3>
+        <ul>
+          <li>Ser <strong>persona real</strong> y proporcionar información <strong>veraz</strong>.</li>
+          <li>Ser <strong>mayor de edad</strong>.</li>
+          <li>Aceptar el proceso de <strong>verificación</strong> de identidad y residencia cuando sea requerido.</li>
+        </ul>
+
+        <h3 class="tc-h3">3.2 Datos para verificación</h3>
+        <p>
+          Para proteger a la comunidad y reducir fraude, {appName} puede solicitar: <strong>nombre real</strong>, <strong>dirección</strong>,
+          <strong>identificación oficial</strong> y <strong>comprobante de domicilio</strong>.
+        </p>
+        <p class="tc-note">
+          Si la información es falsa, incompleta o inconsistente, podremos negar el registro, suspender o eliminar la cuenta.
+          Para detalle del tratamiento de datos, consulta la Política de Privacidad.
+        </p>
+      </section>
+
+      <section class="tc-card">
+        <h2>4. Acceso por comunidad y validación</h2>
+        <p>
+          El acceso a una comunidad puede depender de la aprobación de un <strong>Administrador de comunidad</strong> (por ejemplo:
+          colonia, condominio, edificio o residencial). El Administrador puede:
+        </p>
+        <ul>
+          <li><strong>Aprobar o negar</strong> solicitudes de acceso.</li>
+          <li>Solicitar verificación adicional cuando sea necesario para seguridad.</li>
+          <li>Elevar cuentas a rol “Servicios” bajo criterios de validación.</li>
+        </ul>
+        <p class="tc-note">
+          Esta lógica existe por una razón: la seguridad comunitaria se rompe en el momento en que cualquiera entra “porque sí”.
+        </p>
+      </section>
+
+      <section class="tc-card">
+        <h2>5. Roles y permisos</h2>
+
+        <h3 class="tc-h3">5.1 Usuario</h3>
+        <ul>
+          <li>Puede ver y publicar contenido comunitario permitido.</li>
+          <li>Puede interactuar con publicaciones (comentarios/reacciones) según reglas.</li>
+        </ul>
+
+        <h3 class="tc-h3">5.2 Servicios (usuario elevado)</h3>
+        <ul>
+          <li>Rol para <strong>profesionales, técnicos, oficios, comercios</strong> y proveedores.</li>
+          <li>Requiere <strong>validación previa</strong> para habilitar publicaciones de oferta de servicios o venta recurrente.</li>
+          <li>Puede perder el rol si hay abuso, quejas consistentes o falsedad.</li>
+        </ul>
+
+        <h3 class="tc-h3">5.3 Administrador de comunidad</h3>
+        <ul>
+          <li>Gestiona el acceso de usuarios a su comunidad.</li>
+          <li>Aplica criterios de validación y orden comunitario.</li>
+          <li>Puede reportar incidencias y solicitar revisión por parte del Operador.</li>
+        </ul>
+      </section>
+
+      <section class="tc-card">
+        <h2>6. Contenido permitido</h2>
+        <p>Se permite publicar únicamente contenido alineado al propósito de la plataforma:</p>
+        <ul>
+          <li><strong>Avisos:</strong> seguridad, mantenimiento, alertas, incidentes comunitarios.</li>
+          <li><strong>Eventos:</strong> actividades vecinales, juntas, campañas, reuniones.</li>
+          <li><strong>Emergencias:</strong> alertas reales y relevantes dentro del entorno local.</li>
+          <li><strong>Servicios:</strong> oferta o solicitud de servicios (preferentemente verificados).</li>
+          <li><strong>Marketplace:</strong> compra/venta/trueque/donación bajo reglas antifraude.</li>
+        </ul>
+      </section>
+
+      <section class="tc-card">
+        <h2>7. Conducta y contenido prohibido</h2>
+        <p>
+          Para mantener un entorno seguro, está prohibido (incluye intentos, no solo resultados):
+        </p>
+        <ul>
+          <li><strong>Suplantación</strong>, cuentas falsas, bots o información de registro falsa.</li>
+          <li><strong>Acoso</strong>, amenazas, violencia, discurso de odio o intimidación.</li>
+          <li><strong>Doxing</strong>: publicar datos sensibles de terceros (dirección, teléfono, placas, etc.) sin consentimiento.</li>
+          <li><strong>Difamación</strong> o acusaciones sin sustento con intención de linchamiento digital.</li>
+          <li><strong>Desinformación</strong> deliberada o pánico intencional.</li>
+          <li><strong>Spam</strong>, phishing, estafas, enlaces maliciosos o esquemas fraudulentos.</li>
+          <li><strong>Venta/promoción</strong> de actividades ilegales o peligrosas.</li>
+          <li>Contenido sexual explícito o explotación, especialmente relacionado con menores.</li>
+        </ul>
+        <p class="tc-note">
+          Regla simple: si pone en riesgo a la comunidad, se va. Y si eres reincidente, tú también.
+        </p>
+      </section>
+
+      <section class="tc-card">
+        <h2>8. Emergencias y seguridad pública</h2>
+        <p>
+          {appName} puede ayudar a alertar a vecinos, pero <strong>no sustituye</strong> a servicios de emergencia.
+          En situaciones graves (asalto, incendio, violencia, riesgo médico), debes contactar a las autoridades
+          y servicios oficiales correspondientes.
+        </p>
+        <p class="tc-note">
+          Las falsas alarmas o abuso del módulo de emergencias pueden derivar en suspensión inmediata.
+        </p>
+      </section>
+
+      <section class="tc-card">
+        <h2>9. Marketplace (compraventa, trueques, donaciones)</h2>
+
+        <h3 class="tc-h3">9.1 Enfoque antifraude</h3>
+        <p>
+          El Marketplace existe para facilitar intercambios dentro de comunidades verificadas, reduciendo
+          el riesgo de estafas. Aun así, las transacciones se realizan entre usuarios.
+        </p>
+
+        <h3 class="tc-h3">9.2 Responsabilidades del ofertante</h3>
+        <ul>
+          <li>Describir con honestidad el producto/servicio (estado, precio, condiciones).</li>
+          <li>No ocultar defectos relevantes.</li>
+          <li>No hacer spam ni publicaciones engañosas.</li>
+        </ul>
+
+        <h3 class="tc-h3">9.3 Responsabilidades del interesado</h3>
+        <ul>
+          <li>Actuar con respeto y buena fe.</li>
+          <li>No extorsionar, manipular o intentar defraudar.</li>
+        </ul>
+
+        <h3 class="tc-h3">9.4 Limitación clave</h3>
+        <p>
+          {appName} <strong>no es intermediario de pagos</strong> y no garantiza la entrega, calidad o cumplimiento.
+          Sí provee herramientas de reporte y moderación cuando aplique.
+        </p>
+
+        <h3 class="tc-h3">9.5 Prohibido en Marketplace</h3>
+        <ul>
+          <li>Productos/servicios ilegales o peligrosos.</li>
+          <li>Publicaciones con intención de estafa o “demasiado bueno para ser verdad”.</li>
+          <li>Solicitar anticipos con presión, amenaza o manipulación.</li>
+        </ul>
+      </section>
+
+      <section class="tc-card">
+        <h2>10. Moderación, reportes y sanciones</h2>
+        <p>
+          {appName} puede aplicar medidas para proteger a la comunidad:
+        </p>
+        <ul>
+          <li>Eliminar o limitar alcance de contenido.</li>
+          <li>Restringir funciones (publicar, comentar, marketplace).</li>
+          <li>Suspensión temporal.</li>
+          <li>Eliminación definitiva de cuenta.</li>
+        </ul>
+        <p class="tc-note">
+          Las decisiones pueden ser automatizadas, administrativas o mixtas. Si existe riesgo, priorizamos seguridad.
+        </p>
+      </section>
+
+      <section class="tc-card">
+        <h2>11. Propiedad intelectual y licencia del contenido</h2>
+        <p>
+          Tú conservas la titularidad del contenido que publiques. Sin embargo, al publicar en {appName},
+          otorgas una licencia no exclusiva, mundial y libre de regalías para alojar, mostrar, reproducir
+          y distribuir dicho contenido dentro de la plataforma, únicamente para operar y mejorar el servicio.
+        </p>
+        <p class="tc-note">
+          Esto no significa que “nos adueñemos” de tus fotos; significa que técnicamente podemos mostrarlas en el feed.
+        </p>
+      </section>
+
+      <section class="tc-card">
+        <h2>12. Disponibilidad del servicio y cambios</h2>
+        <p>
+          {appName} se ofrece “tal cual” y puede presentar interrupciones, mantenimiento o cambios funcionales.
+          Podremos modificar, suspender o descontinuar partes del servicio para mejorar seguridad, estabilidad
+          o cumplimiento.
+        </p>
+      </section>
+
+      <section class="tc-card">
+        <h2>13. Limitación de responsabilidad</h2>
+        <p>
+          En la medida permitida por la ley aplicable, {operator} no será responsable por:
+        </p>
+        <ul>
+          <li>Pérdidas derivadas de acuerdos entre usuarios (marketplace/servicios).</li>
+          <li>Contenido publicado por terceros.</li>
+          <li>Daños indirectos, incidentales o consecuenciales.</li>
+          <li>Interrupciones del servicio fuera de control razonable.</li>
+        </ul>
+        <p class="tc-note">
+          Sí nos tomamos en serio la moderación y prevención de abuso, pero no podemos garantizar el comportamiento de todos.
+        </p>
+      </section>
+
+      <section class="tc-card">
+        <h2>14. Terminación</h2>
+        <p>
+          Puedes dejar de usar {appName} en cualquier momento. {appName} puede suspender o terminar tu acceso si:
+        </p>
+        <ul>
+          <li>Violas estos Términos.</li>
+          <li>Hay indicios razonables de fraude, suplantación o riesgo comunitario.</li>
+          <li>Se requiere por cumplimiento legal.</li>
+        </ul>
+      </section>
+
+      <section class="tc-card">
+        <h2>15. Cambios a estos términos</h2>
+        <p>
+          Podemos actualizar estos Términos ocasionalmente. La versión vigente se publicará en esta página,
+          indicando la fecha de última actualización.
+        </p>
+      </section>
+
+      <section class="tc-card">
+        <h2>16. Contacto</h2>
+        <p>
+          Si tienes preguntas, reportes o solicitudes relacionadas con estos términos, contáctanos en:
+          <a href={`mailto:${contactEmail}`}>{contactEmail}</a>.
+        </p>
+      </section>
+
+      <div class="tc-actions">
+        <a class="tc-btn" href="/">Volver al inicio</a>
+        <a class="tc-btn ghost" href={`mailto:${contactEmail}`}>Contactar</a>
+      </div>
+    </main>
+
+    <Footer />
+
+    <style>
+      .tc {
+        min-height: 100vh;
+      }
+
+      .tc-hero {
+        position: relative;
+        overflow: hidden;
+        padding: 4.25rem 1.5rem 2.25rem;
+      }
+
+      .tc-hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(circle at 20% 10%, rgba(120, 90, 255, 0.22), transparent 60%),
+          radial-gradient(circle at 80% 80%, rgba(0, 190, 255, 0.20), transparent 65%);
+        filter: blur(110px);
+        opacity: 0.95;
+      }
+
+      .tc-hero-inner {
+        position: relative;
+        z-index: 2;
+        max-width: 980px;
+        margin: 0 auto;
+        margin-top: 30px;
+      }
+
+      .tc-kicker {
+        margin: 0 0 0.75rem;
+        display: inline-flex;
+        align-items: center;
+        padding: 0.35rem 0.75rem;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        color: rgba(215, 231, 255, 0.9);
+        font-size: 0.92rem;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2rem, 3.2vw, 2.65rem);
+        line-height: 1.15;
+        font-weight: 800;
+        background: linear-gradient(90deg, #6ed2ff, #67ffa1);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .tc-sub {
+        margin-top: 0.9rem;
+        opacity: 0.84;
+        max-width: 85ch;
+        font-size: 1.05rem;
+      }
+
+      .tc-meta {
+        margin-top: 1.2rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        align-items: center;
+        opacity: 0.88;
+        font-size: 0.98rem;
+      }
+
+      .tc-meta .dot { opacity: 0.5; }
+
+      .tc-link {
+        color: #7ddfff;
+        text-decoration: none;
+      }
+      .tc-link:hover { text-decoration: underline; }
+
+      .tc-card {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 1.25rem 1.5rem;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.10);
+        border-radius: 18px;
+        backdrop-filter: blur(12px);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22);
+      }
+
+      .tc-card + .tc-card { margin-top: 1rem; }
+
+      h2 {
+        margin: 0 0 0.75rem;
+        font-size: 1.25rem;
+        color: #8bc3ff;
+        font-weight: 800;
+      }
+
+      .tc-h3 {
+        margin: 1rem 0 0.35rem;
+        font-size: 1.05rem;
+        font-weight: 800;
+        color: rgba(215, 231, 255, 0.95);
+        opacity: 0.95;
+      }
+
+      p {
+        margin: 0.5rem 0 0.75rem;
+        opacity: 0.92;
+      }
+
+      ul {
+        margin: 0.25rem 0 0;
+        padding-left: 1.2rem;
+      }
+
+      li {
+        margin: 0.35rem 0;
+        opacity: 0.92;
+      }
+
+      a { color: #d7e7ff; }
+
+      .tc-note {
+        opacity: 0.72;
+      }
+
+      .tc-actions {
+        max-width: 980px;
+        margin: 2rem auto 3rem;
+        padding: 0 1.5rem;
+        display: flex;
+        gap: 0.8rem;
+        justify-content: flex-start;
+      }
+
+      .tc-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.8rem 1.1rem;
+        border-radius: 999px;
+        text-decoration: none;
+        font-weight: 800;
+        background: linear-gradient(135deg, #6effc3, #6ecfff);
+        color: #08131c;
+        transition: 0.25s;
+      }
+
+      .tc-btn:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.08);
+      }
+
+      .tc-btn.ghost {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        color: #e5e7f7;
+      }
+
+      @media (max-width: 768px) {
+        .tc-actions { flex-direction: column; }
+        .tc-btn { width: 100%; }
+      }
+    </style>
+  </body>
+</html>
