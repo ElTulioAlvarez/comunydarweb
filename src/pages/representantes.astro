@@ -1,0 +1,241 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/footer.astro";
+
+const title = "Representantes — COMUNYDAR";
+const contactEmail = "eltulioalvarez@gmail.com";
+
+const perks = [
+  {
+    title: "Impacto social real",
+    desc: "Si te interesa una labor con sentido social, aquí conviertes comunidades aisladas en redes vivas.",
+    icon: "ph-heart",
+  },
+  {
+    title: "Modelo sustentable",
+    desc: "La app es económica para rentar y facilita crecer por región. Escala sin volverte loco (bueno, no tanto).",
+    icon: "ph-rocket",
+  },
+  {
+    title: "Acompañamiento",
+    desc: "Te damos guía para implementación, onboarding y operación con administraciones internas.",
+    icon: "ph-compass",
+  },
+];
+---
+
+<BaseLayout title={title}>
+  <Navbar />
+
+  <main class="wrap">
+    <header class="hero">
+      <div class="inner">
+        <p class="kicker">Convocatoria</p>
+        <h1>Representantes / Asociados</h1>
+        <p class="sub">
+          Estamos buscando personas que quieran impulsar {"COMUNYDAR"} en el interior de la República y en Sudamérica.
+          La idea es simple: <strong>construir comunidades más seguras y unidas</strong> con un modelo que también sea
+          <strong>sustentable económicamente</strong>.
+        </p>
+      </div>
+    </header>
+
+    <section class="grid">
+      {perks.map((p) => (
+        <article class="card">
+          <div class="head">
+            <i class={`ph ${p.icon}`}></i>
+            <h2>{p.title}</h2>
+          </div>
+          <p>{p.desc}</p>
+        </article>
+      ))}
+    </section>
+
+    <section class="card big">
+      <h2>Perfil ideal</h2>
+      <ul class="list">
+        <li>Conocimiento de su ciudad/estado y redes comunitarias (vecinos, condominios, clubes, empresas, escuelas).</li>
+        <li>Habilidad de organización y comunicación (no necesitas ser “vendedor”, necesitas ser confiable).</li>
+        <li>Interés genuino en seguridad comunitaria, convivencia y proyectos de mejora.</li>
+        <li>Capacidad de acompañar a una administración interna en el arranque.</li>
+      </ul>
+
+      <h3>¿Qué sigue?</h3>
+      <p class="muted">
+        Para mantener la conversación seria (y evitar el “mándame info” infinito), escribe con estos datos:
+      </p>
+      <ul class="list">
+        <li>Ciudad/país y zona de cobertura.</li>
+        <li>Experiencia previa (comunidad, empresa, club, administración, proyectos sociales, etc.).</li>
+        <li>Por qué te interesa el proyecto.</li>
+      </ul>
+
+      <div class="actions">
+        <a class="btn" href={`mailto:${contactEmail}?subject=${encodeURIComponent("Representante / Asociado — COMUNYDAR")}`}>
+          Enviar correo
+        </a>
+        <a class="btn ghost" href="/promocion">Ver la página de promoción</a>
+      </div>
+
+      <p class="note">
+        Nota: la información de inversión y rendimientos se define caso por caso. Aquí no vendemos humo; primero alineamos visión.
+      </p>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .wrap {
+    padding-top: 6rem;
+    background: radial-gradient(circle at top, #0a0f14 0%, #080a0d 55%, #050505 100%);
+    min-height: 100vh;
+  }
+
+  .hero {
+    padding: 4.5rem 1.5rem 2.25rem;
+    display: flex;
+    justify-content: center;
+  }
+
+  .inner {
+    max-width: 980px;
+    text-align: center;
+  }
+
+  .kicker {
+    display: inline-block;
+    padding: 0.4rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid rgba(0, 255, 170, 0.18);
+    background: rgba(0, 255, 170, 0.06);
+    color: #bfffe9;
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+  }
+
+  h1 {
+    margin: 0 0 1rem;
+    font-size: 2.9rem;
+    letter-spacing: -0.5px;
+    background: linear-gradient(90deg, #0fb8ff, #00e083);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .sub {
+    margin: 0 auto;
+    max-width: 900px;
+    font-size: 1.2rem;
+    line-height: 1.7;
+    color: #d7e2eb;
+  }
+
+  .grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .card {
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(0, 255, 170, 0.12);
+    box-shadow: 0 0 20px rgba(0, 255, 170, 0.06);
+    padding: 1.4rem;
+  }
+
+  .head {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .head i {
+    font-size: 1.8rem;
+    background: linear-gradient(180deg, #0fb8ff, #00e083);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1.2rem;
+  }
+
+  p {
+    margin: 0.5rem 0 0;
+    color: #cbd5df;
+    line-height: 1.6;
+  }
+
+  .big {
+    max-width: 1100px;
+    margin: 1.25rem auto 3.5rem;
+    padding: 2rem 1.75rem;
+  }
+
+  .list {
+    margin: 0.75rem 0 1.25rem;
+    padding-left: 1.2rem;
+    color: #cbd5df;
+    line-height: 1.7;
+  }
+
+  .muted {
+    color: #a9b6c4;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.2rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.9rem 1.1rem;
+    border-radius: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    color: #041014;
+    background: linear-gradient(90deg, #0fb8ff, #00e083);
+    border: 1px solid rgba(0, 255, 170, 0.2);
+    box-shadow: 0 0 18px rgba(0, 255, 200, 0.15);
+    transition: 0.2s ease;
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 26px rgba(0, 255, 200, 0.22);
+  }
+
+  .btn.ghost {
+    background: rgba(255, 255, 255, 0.04);
+    color: #e9faff;
+  }
+
+  .note {
+    margin-top: 1.2rem;
+    padding: 0.95rem 1.1rem;
+    border-radius: 14px;
+    border: 1px solid rgba(0, 255, 170, 0.12);
+    background: rgba(0, 255, 170, 0.06);
+    color: #bfffe9;
+  }
+
+  @media (max-width: 768px) {
+    h1 { font-size: 2.2rem; }
+  }
+</style>

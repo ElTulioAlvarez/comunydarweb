@@ -1,0 +1,354 @@
+---
+const appName = "COMUNYDAR";
+const contactEmail = "eltulioalvarez@gmail.com";
+
+const stories = [
+  {
+    title: "Donación",
+    text:
+      "Te sobran cosas útiles (silla, herramientas, libros). Las publicas y un vecino las aprovecha. Menos basura, más comunidad.",
+    icon: "ph-hand-heart",
+  },
+  {
+    title: "Trueque",
+    text:
+      "Cambias lo que tienes por lo que necesitas: " +
+      "una lámpara por una bicicleta infantil, una clase de Excel por ayuda con plomería. Ganar-ganar.",
+    icon: "ph-arrows-left-right",
+  },
+  {
+    title: "Compra / Venta",
+    text:
+      "Publica artículos dentro de tu propia comunidad. " +
+      "Menos riesgo, más confianza: la idea es que negocies con gente verificable, no con fantasmas.",
+    icon: "ph-shopping-cart",
+  },
+  {
+    title: "Servicios generales",
+    text:
+      "Encuentra pintor, mecánico, plomero o electricista recomendado por vecinos. " +
+      "Servicios cercanos, con reputación comunitaria.",
+    icon: "ph-wrench",
+  },
+  {
+    title: "Servicios profesionales",
+    text:
+      "Abogados, doctores, ingenieros, asesores, profesores… " +
+      "contacto directo con miembros o profesionales recomendados por quienes ya trabajaron con ellos.",
+    icon: "ph-briefcase",
+  },
+  {
+    title: "Eventos, propuestas e iniciativas",
+    text:
+      "Organiza actividades, hábitos de buen vivir y propuestas internas. " +
+      "Desde juntas vecinales hasta campañas comunitarias y proyectos que incluso puedan generar recursos.",
+    icon: "ph-calendar-check",
+  },
+];
+---
+
+<section class="promo">
+  <div class="container">
+    <header class="section-head">
+      <p class="kicker">Una app con sentido social</p>
+      <h2>
+        {appName} es la aplicación que vincula y organiza
+        <span class="grad">para vivir mejor</span>
+      </h2>
+      <p class="sub">
+        Una comunidad fuerte no es “muchos viviendo cerca”: es gente conectada. {appName} busca tres cosas:
+        <strong> mejor seguridad</strong>, <strong> menos soledad en la ciudad</strong> y
+        <strong> apoyo mutuo real</strong>. Y sí: también aprovechar la fuerza del grupo para conseguir
+        beneficios en bienes y servicios.
+      </p>
+    </header>
+
+    <div class="pillars">
+      <div class="pillar">
+        <i class="ph ph-shield-check"></i>
+        <div>
+          <h3>Seguridad y confianza</h3>
+          <p>Comunicación ordenada y con cuentas reales: menos ruido, menos riesgo, más claridad.</p>
+        </div>
+      </div>
+
+      <div class="pillar">
+        <i class="ph ph-users-three"></i>
+        <div>
+          <h3>Vínculo humano</h3>
+          <p>La ciudad aísla; la comunidad acompaña. Aquí recuperas el “vecino que sí responde”.</p>
+        </div>
+      </div>
+
+      <div class="pillar">
+        <i class="ph ph-handshake"></i>
+        <div>
+          <h3>Intercambio y colaboración</h3>
+          <p>Compra/venta, trueque, donación, servicios y convenios… con contexto comunitario.</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="block">
+      <h3 class="block-title">Ejemplos rápidos de lo que puedes hacer</h3>
+
+      <div class="grid">
+        {stories.map((s) => (
+          <article class="card">
+            <div class="card-head">
+              <i class={`ph ${s.icon}`}></i>
+              <h4>{s.title}</h4>
+            </div>
+            <p>{s.text}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="block">
+      <h3 class="block-title">Cómo integrar tu comunidad</h3>
+
+      <ol class="steps">
+        <li><strong>Define tu comunidad</strong> (colonia, condominio, edificio, club, empresa, escuela…).</li>
+        <li><strong>Asigna administración interna</strong>: quien modera, valida accesos y cuida la convivencia.</li>
+        <li><strong>Invita miembros</strong> y establece reglas claras (uso, respeto, marketplace y seguridad).</li>
+        <li><strong>Activa módulos</strong>: intercambios, servicios, eventos y convenios según necesidades reales.</li>
+        <li><strong>Lanza y ajusta</strong>: el primer mes es calibración. La comunidad manda; la app se adapta.</li>
+      </ol>
+
+      <div class="cta">
+        <div>
+          <h4>¿Quieres información o integrar tu comunidad?</h4>
+          <p>Escríbenos y te ayudamos a aterrizar el arranque, roles y módulos. Sin humo.</p>
+        </div>
+
+        <a
+          class="cta-btn"
+          href={`mailto:${contactEmail}?subject=${encodeURIComponent("Información COMUNYDAR")}`}
+        >
+          Solicitar información
+        </a>
+      </div>
+    </section>
+  </div>
+</section>
+
+<style>
+  .promo {
+    padding: 6.5rem 1.5rem 5.5rem;
+    background: radial-gradient(circle at top, #0a0f14 0%, #07090c 60%, #050505 100%);
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-head {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+
+  .kicker {
+    display: inline-block;
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #bfffe8;
+    border: 1px solid rgba(0, 255, 170, 0.18);
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  h2 {
+    margin: 0.9rem 0 0.8rem;
+    font-size: 3rem;
+    line-height: 1.1;
+    font-weight: 900;
+    letter-spacing: -1px;
+  }
+
+  .grad {
+    margin-left: 0.35rem;
+    background: linear-gradient(90deg, #0fb8ff, #00e083);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .sub {
+    max-width: 880px;
+    margin: 0 auto;
+    font-size: 1.25rem;
+    color: #d7e2eb;
+    line-height: 1.6;
+  }
+
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+    margin: 2.5rem 0 3rem;
+  }
+
+  .pillar {
+    display: flex;
+    gap: 0.95rem;
+    padding: 1.2rem 1.2rem;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(0, 255, 170, 0.12);
+    box-shadow: 0 0 20px rgba(0, 255, 170, 0.06);
+  }
+
+  .pillar i {
+    font-size: 1.8rem;
+    color: #7afcff;
+    text-shadow: 0 0 12px rgba(0, 255, 200, 0.2);
+    margin-top: 0.1rem;
+  }
+
+  .pillar h3 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 800;
+  }
+
+  .pillar p {
+    margin: 0.25rem 0 0;
+    color: #cbd5df;
+    line-height: 1.5;
+  }
+
+  .block {
+    margin-top: 3rem;
+  }
+
+  .block-title {
+    text-align: center;
+    font-size: 1.7rem;
+    font-weight: 900;
+    margin: 0 0 1.3rem;
+    background: linear-gradient(90deg, #4fdfff, #00e083);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.2rem;
+  }
+
+  .card {
+    padding: 1.35rem;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(0, 255, 170, 0.12);
+    transition: 0.25s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(0, 255, 170, 0.28);
+    box-shadow: 0 0 28px rgba(0, 255, 200, 0.15);
+  }
+
+  .card-head {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .card-head i {
+    font-size: 1.55rem;
+    color: #00ffaa;
+  }
+
+  .card-head h4 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 900;
+  }
+
+  .card p {
+    margin: 0;
+    color: #cbd5df;
+    line-height: 1.55;
+  }
+
+  .steps {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 1.4rem 1.5rem;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(0, 255, 170, 0.12);
+  }
+
+  .steps li {
+    margin: 0.65rem 0;
+    color: #d7e2eb;
+    line-height: 1.55;
+  }
+
+  .cta {
+    margin: 1.2rem auto 0;
+    max-width: 900px;
+    padding: 1.2rem 1.2rem;
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(15, 25, 30, 0.65), rgba(10, 15, 20, 0.65));
+    border: 1px solid rgba(0, 255, 200, 0.16);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .cta h4 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 900;
+  }
+
+  .cta p {
+    margin: 0.25rem 0 0;
+    color: #cbd5df;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    padding: 0.85rem 1.2rem;
+    border-radius: 14px;
+    font-weight: 900;
+    color: #031316;
+    background: linear-gradient(90deg, #4fdfff, #00e083);
+    text-decoration: none;
+    box-shadow: 0 0 25px rgba(0, 255, 200, 0.18);
+    white-space: nowrap;
+  }
+
+  .cta-btn:hover {
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 768px) {
+    h2 {
+      font-size: 2.2rem;
+    }
+
+    .sub {
+      font-size: 1.08rem;
+    }
+
+    .cta {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .cta-btn {
+      width: 100%;
+      text-align: center;
+    }
+  }
+</style>

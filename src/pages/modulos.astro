@@ -1,0 +1,270 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/footer.astro";
+
+const title = "Módulos — COMUNYDAR";
+
+const modules = [
+  {
+    title: "Intercambios",
+    items: [
+      {
+        name: "Compra / Venta",
+        desc: "Publica artículos o servicios dentro de tu comunidad con un enfoque de confianza y proximidad.",
+      },
+      {
+        name: "Donación",
+        desc: "Comparte lo que ya no usas con quien sí lo necesita. Utilidad real, cero drama.",
+      },
+      {
+        name: "Trueque",
+        desc: "Intercambia bienes o servicios sin dinero. Ideal para resolver necesidades rápido.",
+      },
+    ],
+    icon: "ph-arrows-left-right",
+  },
+  {
+    title: "Servicios generales",
+    items: [
+      {
+        name: "Técnicos y oficios",
+        desc: "Mecánico, pintor, plomero, eléctrico… miembros o recomendados por miembros.",
+      },
+      {
+        name: "Directorio cercano",
+        desc: "Alimentos, lavandería, reparaciones y más, priorizando cercanía y referencias.",
+      },
+    ],
+    icon: "ph-wrench",
+  },
+  {
+    title: "Servicios profesionales",
+    items: [
+      {
+        name: "Profesionales verificados",
+        desc: "Abogados, médicos, ingenieros, asesores, profesores… por contacto directo o recomendación.",
+      },
+      {
+        name: "Historial comunitario",
+        desc: "La comunidad crea reputación: quién sí cumple, quién no, y por qué.",
+      },
+    ],
+    icon: "ph-briefcase",
+  },
+  {
+    title: "Convenios y promociones",
+    items: [
+      {
+        name: "Beneficios grupales",
+        desc: "Negociación coordinada con la administración interna para obtener precios preferenciales.",
+      },
+      {
+        name: "Economía de comunidad",
+        desc: "La fuerza del grupo se traduce en poder de compra real.",
+      },
+    ],
+    icon: "ph-percent",
+  },
+  {
+    title: "Eventos, propuestas e iniciativas",
+    items: [
+      {
+        name: "Eventos",
+        desc: "De productos, de servicios o sociales: convivir también es seguridad.",
+      },
+      {
+        name: "Propuestas e iniciativas",
+        desc: "Ideas de los propios miembros, de COMUNYDAR o de la administración interna.",
+      },
+      {
+        name: "Proyectos que generan recursos",
+        desc: "Venta de desechos, artículos que ya no se usan y otras ideas sustentables.",
+      },
+    ],
+    icon: "ph-calendar-check",
+  },
+];
+---
+
+<BaseLayout title={title}>
+  <Navbar />
+
+  <main class="wrap">
+    <header class="hero">
+      <div class="inner">
+        <p class="kicker">Módulo de bienvenida</p>
+        <h1>¿Qué necesitas? Estos son los módulos a tu servicio</h1>
+        <p class="sub">
+          {"Si tienes una sugerencia, envíala; y si tu consejo/administración interna la aprueba, con gusto la implementamos."}
+        </p>
+      </div>
+    </header>
+
+    <section class="grid">
+      {modules.map((m) => (
+        <article class="card">
+          <div class="card-head">
+            <i class={`ph ${m.icon}`}></i>
+            <h2>{m.title}</h2>
+          </div>
+
+          <div class="items">
+            {m.items.map((it) => (
+              <div class="item">
+                <h3>{it.name}</h3>
+                <p>{it.desc}</p>
+              </div>
+            ))}
+          </div>
+        </article>
+      ))}
+    </section>
+
+    <section class="cta">
+      <div class="cta-card">
+        <h2>COMUNYDAR siempre está abierta a iniciar actividades</h2>
+        <p>
+          La meta es simple: generar beneficios de vida y, cuando aplique, beneficios económicos para la comunidad.
+          Tú pones la realidad del día a día; nosotros ponemos la plataforma para que esa realidad se ordene y funcione.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .wrap {
+    padding-top: 6rem;
+    background: radial-gradient(circle at top, #0a0f14 0%, #080a0d 55%, #050505 100%);
+    min-height: 100vh;
+  }
+
+  .hero {
+    padding: 4.5rem 1.5rem 2.5rem;
+    display: flex;
+    justify-content: center;
+  }
+
+  .inner {
+    max-width: 1050px;
+    text-align: center;
+  }
+
+  .kicker {
+    display: inline-flex;
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid rgba(0, 255, 170, 0.18);
+    background: rgba(0, 255, 170, 0.06);
+    color: #9fffe3;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    margin-bottom: 1.1rem;
+  }
+
+  h1 {
+    font-size: 2.6rem;
+    margin: 0;
+    line-height: 1.1;
+    background: linear-gradient(90deg, #0fb8ff, #00e083);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .sub {
+    margin: 1.1rem auto 0;
+    max-width: 900px;
+    font-size: 1.15rem;
+    line-height: 1.7;
+    color: #d7e2eb;
+  }
+
+  .grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem 4rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.6rem;
+  }
+
+  .card {
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(0, 255, 170, 0.12);
+    box-shadow: 0 0 22px rgba(0, 255, 170, 0.06);
+    overflow: hidden;
+  }
+
+  .card-head {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 1.4rem 1.4rem 1.1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .card-head i {
+    font-size: 1.9rem;
+    background: linear-gradient(180deg, #0fb8ff, #00e083);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .card-head h2 {
+    font-size: 1.35rem;
+    margin: 0;
+    font-weight: 800;
+  }
+
+  .items {
+    padding: 1.2rem 1.4rem 1.5rem;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .item h3 {
+    margin: 0 0 0.25rem;
+    font-size: 1.05rem;
+    color: #eafff9;
+  }
+
+  .item p {
+    margin: 0;
+    color: #cbd5df;
+    line-height: 1.55;
+  }
+
+  .cta {
+    padding: 0 1.5rem 5.5rem;
+    display: flex;
+    justify-content: center;
+  }
+
+  .cta-card {
+    max-width: 1200px;
+    padding: 2.2rem;
+    border-radius: 24px;
+    background: rgba(10, 15, 20, 0.55);
+    border: 1px solid rgba(0, 255, 200, 0.12);
+    box-shadow: 0 0 28px rgba(0, 255, 200, 0.09);
+  }
+
+  .cta-card h2 {
+    margin: 0 0 0.7rem;
+    font-size: 1.7rem;
+  }
+
+  .cta-card p {
+    margin: 0;
+    color: #d7e2eb;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 768px) {
+    h1 { font-size: 2rem; }
+  }
+</style>

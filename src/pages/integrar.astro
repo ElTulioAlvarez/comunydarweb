@@ -1,0 +1,237 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/footer.astro";
+
+const title = "Integrar tu comunidad — COMUNYDAR";
+const contactEmail = "eltulioalvarez@gmail.com";
+
+const steps = [
+  {
+    title: "Define la comunidad",
+    desc: "No importa la razón de ser: vecinos, estudios, clubes sociales/deportivos o empresas. La clave es un grupo con identidad y reglas.",
+  },
+  {
+    title: "Nombra administración interna",
+    desc: "Un administrador o consejo que aprueba accesos, modera y canaliza propuestas.",
+  },
+  {
+    title: "Alinea reglas",
+    desc: "Política de convivencia, uso de marketplace, reportes, emergencias, y cómo se gestionan conflictos.",
+  },
+  {
+    title: "Arranca con lo esencial",
+    desc: "Primero: seguridad + apoyo + directorio. Después: intercambios, convenios y eventos.",
+  },
+  {
+    title: "Activa hábitos y proyectos",
+    desc: "Eventos y propuestas que mejoren convivencia y, cuando aplique, generen recursos sustentables para la comunidad.",
+  },
+  {
+    title: "Mejora continua",
+    desc: "Recolecta sugerencias, mide participación y evoluciona módulos según el uso real.",
+  },
+];
+---
+
+<BaseLayout title={title}>
+  <Navbar />
+
+  <main class="wrap">
+    <header class="hero">
+      <div class="inner">
+        <p class="kicker">Implementación</p>
+        <h1>Cómo integrar tu comunidad a COMUNYDAR</h1>
+        <p class="sub">
+          Esto no se trata de “instalar una app”. Se trata de ordenar la comunicación, reducir riesgo y construir hábitos comunitarios.
+        </p>
+      </div>
+    </header>
+
+    <section class="steps">
+      {steps.map((s, idx) => (
+        <article class="step">
+          <div class="n">{String(idx + 1).padStart(2, "0")}</div>
+          <div class="content">
+            <h2>{s.title}</h2>
+            <p>{s.desc}</p>
+          </div>
+        </article>
+      ))}
+    </section>
+
+    <section class="cta">
+      <div class="cta-card">
+        <h2>Déjanos tus datos o solicita información</h2>
+        <p>
+          Podemos ayudarte a aterrizar el arranque: estructura de administración, reglas, onboarding y activación de módulos.
+        </p>
+        <div class="actions">
+          <a class="btn" href={`mailto:${contactEmail}?subject=${encodeURIComponent("Integrar comunidad — COMUNYDAR")}`}>
+            Escribir al equipo
+          </a>
+          <a class="btn ghost" href="/modulos">Ver módulos</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .wrap {
+    padding-top: 6rem;
+    background: radial-gradient(circle at top, #0a0f14 0%, #080a0d 55%, #050505 100%);
+    min-height: 100vh;
+  }
+
+  .hero {
+    padding: 4.5rem 1.5rem 2.25rem;
+    display: flex;
+    justify-content: center;
+  }
+
+  .inner {
+    max-width: 980px;
+    text-align: center;
+  }
+
+  .kicker {
+    display: inline-block;
+    padding: 0.4rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid rgba(0, 255, 170, 0.18);
+    background: rgba(0, 255, 170, 0.06);
+    color: #bfffe9;
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+  }
+
+  h1 {
+    margin: 0 0 1rem;
+    font-size: 2.9rem;
+    letter-spacing: -0.5px;
+    background: linear-gradient(90deg, #0fb8ff, #00e083);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .sub {
+    margin: 0 auto;
+    max-width: 860px;
+    color: #d7e2eb;
+    font-size: 1.15rem;
+    line-height: 1.7;
+  }
+
+  .steps {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1.5rem 2.5rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem;
+  }
+
+  .step {
+    display: flex;
+    gap: 1rem;
+    padding: 1.4rem 1.3rem;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(0, 255, 170, 0.12);
+    box-shadow: 0 0 20px rgba(0, 255, 170, 0.06);
+  }
+
+  .n {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    color: #aef6ff;
+    background: rgba(0, 120, 255, 0.14);
+    border: 1px solid rgba(0, 120, 255, 0.25);
+    flex: 0 0 auto;
+  }
+
+  .content h2 {
+    margin: 0 0 0.35rem;
+    font-size: 1.25rem;
+  }
+
+  .content p {
+    margin: 0;
+    color: #cbd5df;
+    line-height: 1.6;
+  }
+
+  .cta {
+    padding: 0 1.5rem 4.5rem;
+    display: flex;
+    justify-content: center;
+  }
+
+  .cta-card {
+    max-width: 980px;
+    width: 100%;
+    padding: 2rem;
+    border-radius: 22px;
+    background: rgba(10, 15, 20, 0.55);
+    backdrop-filter: blur(18px) saturate(180%);
+    border: 1px solid rgba(0, 255, 200, 0.12);
+    text-align: center;
+  }
+
+  .cta-card h2 {
+    margin: 0 0 0.7rem;
+    font-size: 1.8rem;
+  }
+
+  .cta-card p {
+    margin: 0 auto 1.2rem;
+    max-width: 760px;
+    color: #d7e2eb;
+    line-height: 1.7;
+  }
+
+  .actions {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.85rem 1.1rem;
+    border-radius: 14px;
+    background: linear-gradient(90deg, rgba(15, 184, 255, 0.85), rgba(0, 224, 131, 0.85));
+    color: #071013;
+    font-weight: 800;
+    text-decoration: none;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 0 24px rgba(0, 255, 170, 0.12);
+  }
+
+  .btn.ghost {
+    background: rgba(255, 255, 255, 0.06);
+    color: #e8ffff;
+    border: 1px solid rgba(0, 255, 200, 0.18);
+  }
+
+  @media (max-width: 900px) {
+    .steps {
+      grid-template-columns: 1fr;
+    }
+
+    h1 {
+      font-size: 2.25rem;
+    }
+  }
+</style>
