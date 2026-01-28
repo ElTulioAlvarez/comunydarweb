@@ -2,7 +2,9 @@
 import { Image } from "astro:assets";
 import logo from "../assets/logo.png";
 
-const links = [
+const pathname = Astro.url.pathname;
+
+const primaryLinks = [
   { label: "Inicio", href: "/" },
   { label: "Promoción", href: "/promocion" },
   { label: "Módulos", href: "/modulos" },
@@ -10,256 +12,605 @@ const links = [
   { label: "Integrar tu comunidad", href: "/integrar" },
   { label: "Representantes", href: "/representantes" },
   { label: "Nosotros", href: "/nosotros" },
-  { label: "Descargar", href: "/descargar" },
-  { label: "Política de Privacidad", href: "/privacidad"},
-  { label: "Condiciones de Uso", href: "/condiciones"}
 ];
----
-<nav class="navbar">
-  <div class="nav-container">
 
-    <!-- LOGO + TEXTO -->
-    <div class="brand">
-      <Image src={logo} alt="Logo COMUNYDAR" class="brand-logo" />
-      <span class="brand-text">COMUNYDAR</span>
+const secondaryLinks = [
+  { label: "Política de Privacidad", href: "/privacidad" },
+  { label: "Condiciones de Uso", href: "/condiciones" },
+];
+
+const cta = { label: "Descargar", href: "/descargar" };
+
+const isActive = (href: string) => {
+  if (href === "/") return pathname === "/";
+  return pathname === href || pathname.startsWith(href + "/");
+};
+---
+
+<header class="nav-wrap">
+  <nav class="nav" aria-label="Navegación principal">
+    <div class="nav__inner">
+      <!-- Brand -->
+      <a class="brand" href="/" aria-label="Ir a inicio">
+        <span class="brand__logo">
+          <Image src={logo} alt="Logo COMUNYDAR" class="brand__img" />
+        </span>
+        <span class="brand__text">COMUNYDAR</span>
+      </a>
+
+      <!-- Desktop links -->
+      <div class="desktop">
+        <ul class="links" role="list">
+          {primaryLinks.map((l) => (
+            <li>
+              <a
+                class={"link " + (isActive(l.href) ? "is-active" : "")}
+                href={l.href}
+              >
+                {l.label}
+              </a>
+            </li>
+          ))}
+
+          <!-- “Más” dropdown (desktop) -->
+          <li class="more">
+            <details class="more__details">
+              <summary class={"more__summary " + (secondaryLinks.some(x => isActive(x.href)) ? "is-active" : "")}>
+                Más
+                <span class="chev" aria-hidden="true">▾</span>
+              </summary>
+
+              <div class="more__menu" role="menu" aria-label="Más opciones">
+                {secondaryLinks.map((l) => (
+                  <a
+                    role="menuitem"
+                    class={"more__item " + (isActive(l.href) ? "is-active" : "")}
+                    href={l.href}
+                  >
+                    {l.label}
+                  </a>
+                ))}
+              </div>
+            </details>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Actions -->
+      <div class="actions">
+        <a class={"cta desktop " + (isActive(cta.href) ? "is-active" : "")} href={cta.href}>
+          {cta.label}
+        </a>
+
+        <button
+          class="menu-btn"
+          id="menuBtn"
+          type="button"
+          aria-label="Abrir menú"
+          aria-controls="drawer"
+          aria-expanded="false"
+        >
+          <span class="menu-ico" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile drawer -->
+  <div id="overlay" class="overlay" hidden></div>
+
+  <aside id="drawer" class="drawer" aria-hidden="true">
+    <div class="drawer__top">
+      <div class="drawer__brand">
+        <span class="drawer__logo">
+          <Image src={logo} alt="" class="drawer__img" />
+        </span>
+        <span class="drawer__title">COMUNYDAR</span>
+      </div>
+
+      <button id="closeBtn" class="drawer__close" type="button" aria-label="Cerrar menú">
+        <span aria-hidden="true">✕</span>
+      </button>
     </div>
 
-    <!-- LINKS DESKTOP -->
-    <ul class="nav-links desktop">
-      {links.map((l) => (
-        <li><a href={l.href}>{l.label}</a></li>
-      ))}
-    </ul>
+    <div class="drawer__content">
+      <div class="drawer__section">
+        <p class="drawer__label">Navegación</p>
+        <ul class="drawer__list" role="list">
+          {primaryLinks.map((l) => (
+            <li>
+              <a class={"drawer__link " + (isActive(l.href) ? "is-active" : "")} href={l.href}>
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
 
-    <!-- BOTÓN MÓVIL -->
-    <button id="menuBtn" class="menu-btn" aria-label="Abrir menú">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</nav>
+      <div class="drawer__section">
+        <p class="drawer__label">Legal</p>
+        <ul class="drawer__list" role="list">
+          {secondaryLinks.map((l) => (
+            <li>
+              <a class={"drawer__link " + (isActive(l.href) ? "is-active" : "")} href={l.href}>
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
 
-<!-- SIDEBAR FUERA DEL NAV (CORRECTO) -->
-<div id="sidebar" class="sidebar">
-  <ul>
-    {links.map((l) => (
-      <li><a href={l.href} class="sidebar-link">{l.label}</a></li>
-    ))}
-  </ul>
-</div>
-
-<!-- OVERLAY FUERA DEL NAV (PARA RECIBIR CLICS) -->
-<div id="overlay" class="overlay"></div>
+      <a class={"cta cta--full " + (isActive(cta.href) ? "is-active" : "")} href={cta.href}>
+        {cta.label}
+      </a>
+    </div>
+  </aside>
+</header>
 
 <script>
   document.addEventListener("DOMContentLoaded", () => {
     const btn = document.getElementById("menuBtn");
-    const sidebar = document.getElementById("sidebar");
+    const closeBtn = document.getElementById("closeBtn");
+    const drawer = document.getElementById("drawer");
     const overlay = document.getElementById("overlay");
 
-    if (!btn || !sidebar || !overlay) return;
+    if (!btn || !drawer || !overlay || !closeBtn) return;
 
-    const closeMenu = () => {
-      btn.classList.remove("open");
-      sidebar.classList.remove("open");
-      overlay.classList.remove("show");
+    const html = document.documentElement;
+
+    const setOpen = (open) => {
+      btn.setAttribute("aria-expanded", String(open));
+      drawer.setAttribute("aria-hidden", String(!open));
+
+      overlay.hidden = !open;
+      drawer.classList.toggle("open", open);
+      overlay.classList.toggle("show", open);
+
+      // scroll lock
+      html.classList.toggle("no-scroll", open);
+
+      // focus
+      if (open) closeBtn.focus();
+      else btn.focus();
     };
 
-    btn.onclick = () => {
-      btn.classList.toggle("open");
-      sidebar.classList.toggle("open");
-      overlay.classList.toggle("show");
-    };
+    const close = () => setOpen(false);
+    const open = () => setOpen(true);
 
-    document.querySelectorAll(".sidebar-link").forEach((link) => {
-      link.addEventListener("click", closeMenu);
+    btn.addEventListener("click", () => {
+      const expanded = btn.getAttribute("aria-expanded") === "true";
+      setOpen(!expanded);
     });
 
-    overlay.onclick = closeMenu;
+    closeBtn.addEventListener("click", close);
+    overlay.addEventListener("click", close);
+
+    // cerrar al navegar
+    drawer.querySelectorAll("a").forEach((a) => a.addEventListener("click", close));
+
+    // Escape
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") close();
+    });
   });
 </script>
 
 <style>
-/* =========================================== */
-.navbar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 100; /* NAV DEBAJO DEL OVERLAY */
-  background: rgba(15, 15, 18, 0.55);
-  backdrop-filter: blur(14px) saturate(180%);
-  border-bottom: 1px solid rgba(140, 255, 220, 0.08);
-}
+  :global(html.no-scroll) { overflow: hidden; }
 
-.nav-container {
-  max-width: 1250px;
-  margin: auto;
-  padding: 0.9rem 1.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.brand-logo {
-  width: 50px;
-  height: 50px;
-  filter: drop-shadow(0 0 14px rgba(0, 255, 180, 0.35));
-}
-
-.brand-text {
-  font-size: 1.7rem;
-  font-weight: 700;
-  background: linear-gradient(90deg, #4fdfff, #00e083);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* DESKTOP LINKS */
-.nav-links {
-  display: flex;
-  gap: 2.4rem;
-  list-style: none;
-}
-
-.nav-links a {
-  color: #e9faff;
-  opacity: 0.85;
-  position: relative;
-  transition: 0.25s;
-}
-
-.nav-links a::after {
-  content: "";
-  position: absolute;
-  bottom: -4px;
-  left: 0;
-  width: 0%;
-  height: 2px;
-  background: #00eaff;
-  transition: width 0.25s ease;
-}
-
-.nav-links a:hover::after {
-  width: 100%;
-}
-
-/* ===========================================
-   BOTÓN MÓVIL
-=========================================== */
-.menu-btn {
-  display: none;
-  width: 32px;
-  height: 32px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  flex-direction: column;
-  justify-content: center;
-  gap: 5px;
-}
-
-.menu-btn span {
-  width: 100%;
-  height: 3px;
-  background: #e8faff;
-  border-radius: 5px;
-  transition: 0.3s ease;
-}
-
-.menu-btn.open span:nth-child(1) {
-  transform: translateY(8px) rotate(45deg);
-}
-.menu-btn.open span:nth-child(2) {
-  opacity: 0;
-}
-.menu-btn.open span:nth-child(3) {
-  transform: translateY(-8px) rotate(-45deg);
-}
-
-/* ===========================================
-   SIDEBAR
-=========================================== */
-.sidebar {
-  position: fixed;
-  top: 0;
-  right: 0;
-  width: 260px;
-  height: 100vh;
-  padding: 2rem 1.5rem;
-
-  background: rgba(10, 20, 25, 0.78);
-  backdrop-filter: blur(22px);
-  border-left: 1px solid rgba(0, 255, 200, 0.15);
-
-  transform: translateX(100%);
-  opacity: 0;
-  pointer-events: none;
-
-  transition: transform 0.35s ease, opacity 0.3s ease;
-  z-index: 200; /* Encima del nav */
-}
-
-.sidebar.open {
-  transform: translateX(0);
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.sidebar a {
-  color: #e8ffff;
-  font-size: 1.3rem;
-  opacity: 0.85;
-  transition: 0.25s;
-}
-
-.sidebar a:hover {
-  color: #7afcff;
-  transform: translateX(5px);
-}
-
-/* ===========================================
-   OVERLAY
-=========================================== */
-.overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.45);
-  backdrop-filter: blur(6px);
-
-  opacity: 0;
-  pointer-events: none;
-
-  transition: 0.3s;
-  z-index: 150; /* SOBRE EL NAV, PERO DEBAJO DEL SIDEBAR */
-}
-
-.overlay.show {
-  opacity: 1;
-  pointer-events: all;
-}
-
-/* ===========================================
-   RESPONSIVE
-=========================================== */
-@media (max-width: 768px) {
-  .desktop {
-    display: none;
+  /* ============ TOKENS ============ */
+  .nav-wrap{
+    position: sticky;
+    top: 0;
+    z-index: 999;
   }
-  .menu-btn {
+
+  .nav{
+    /* “glass” + borde premium */
+    background: rgba(9, 12, 16, 0.58);
+    backdrop-filter: blur(16px) saturate(175%);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .nav::before{
+    content:"";
+    position:absolute;
+    inset: 0 0 auto 0;
+    height: 1px;
+    background: linear-gradient(90deg,
+      rgba(79,223,255,0.0),
+      rgba(79,223,255,0.55),
+      rgba(0,224,131,0.55),
+      rgba(79,223,255,0.0)
+    );
+    opacity: 0.75;
+    pointer-events:none;
+  }
+
+  .nav{
+    position: relative;
+  }
+
+  .nav__inner{
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 0.85rem 1.2rem;
     display: flex;
+    align-items: center;
+    gap: 1rem;
+    justify-content: space-between;
   }
-}
 
-@media (min-width: 769px) {
-  .sidebar,
-  .overlay {
-    display: none !important;
+  /* Brand */
+  .brand{
+    display:flex;
+    align-items:center;
+    gap: 0.75rem;
+    text-decoration:none;
+    min-width: fit-content;
   }
-}
+
+  .brand__logo{
+    width: 44px;
+    height: 44px;
+    display:grid;
+    place-items:center;
+    border-radius: 14px;
+    background:
+      radial-gradient(120% 120% at 30% 20%, rgba(79,223,255,0.20), rgba(0,224,131,0.06)),
+      rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.10);
+    box-shadow: 0 10px 28px rgba(0,0,0,0.35);
+  }
+
+  .brand__img{
+    width: 32px;
+    height: 32px;
+    filter: drop-shadow(0 0 12px rgba(0, 255, 180, 0.35));
+  }
+
+  .brand__text{
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    font-size: clamp(1.12rem, 1.4vw, 1.55rem);
+    background: linear-gradient(90deg, #4fdfff, #00e083);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1;
+  }
+
+  /* Desktop links */
+  .desktop{ display: none; }
+
+  .links{
+    display:flex;
+    align-items:center;
+    gap: 1.05rem;
+    list-style:none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .link{
+    color: rgba(233,250,255,0.88);
+    text-decoration:none;
+    font-size: 0.98rem;
+    padding: 0.52rem 0.65rem;
+    border-radius: 12px;
+    transition: transform 160ms ease, background 160ms ease, color 160ms ease;
+    position: relative;
+    white-space: nowrap;
+  }
+
+  .link:hover{
+    background: rgba(255,255,255,0.05);
+    transform: translateY(-1px);
+    color: rgba(233,250,255,0.98);
+  }
+
+  .link.is-active{
+    background: linear-gradient(90deg, rgba(79,223,255,0.16), rgba(0,224,131,0.10));
+    border: 1px solid rgba(79,223,255,0.18);
+    color: rgba(233,250,255,1);
+  }
+
+  /* Más dropdown */
+  .more{ position: relative; }
+  .more__details{ position: relative; }
+  .more__summary{
+    list-style:none;
+    cursor:pointer;
+    user-select:none;
+    color: rgba(233,250,255,0.88);
+    font-size: 0.98rem;
+    padding: 0.52rem 0.70rem;
+    border-radius: 12px;
+    transition: background 160ms ease, transform 160ms ease, color 160ms ease;
+    display:flex;
+    align-items:center;
+    gap: 0.35rem;
+    white-space: nowrap;
+  }
+
+  .more__summary::-webkit-details-marker{ display:none; }
+
+  .more__summary:hover{
+    background: rgba(255,255,255,0.05);
+    transform: translateY(-1px);
+    color: rgba(233,250,255,0.98);
+  }
+
+  .more__summary.is-active{
+    background: linear-gradient(90deg, rgba(79,223,255,0.16), rgba(0,224,131,0.10));
+    border: 1px solid rgba(79,223,255,0.18);
+    color: rgba(233,250,255,1);
+  }
+
+  .chev{
+    opacity: 0.85;
+    transform: translateY(-1px);
+  }
+
+  .more__menu{
+    position:absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    min-width: 240px;
+    padding: 0.55rem;
+    border-radius: 16px;
+    background: rgba(10, 14, 18, 0.88);
+    backdrop-filter: blur(16px) saturate(175%);
+    border: 1px solid rgba(255,255,255,0.10);
+    box-shadow: 0 18px 48px rgba(0,0,0,0.55);
+    display:flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  details:not([open]) .more__menu{ display:none; }
+
+  .more__item{
+    text-decoration:none;
+    color: rgba(233,250,255,0.88);
+    padding: 0.62rem 0.7rem;
+    border-radius: 12px;
+    transition: background 160ms ease, transform 160ms ease;
+  }
+
+  .more__item:hover{
+    background: rgba(255,255,255,0.06);
+    transform: translateX(2px);
+  }
+
+  .more__item.is-active{
+    background: linear-gradient(90deg, rgba(79,223,255,0.16), rgba(0,224,131,0.10));
+    border: 1px solid rgba(79,223,255,0.18);
+  }
+
+  /* Actions */
+  .actions{
+    display:flex;
+    align-items:center;
+    gap: 0.65rem;
+    min-width: fit-content;
+  }
+
+  .cta{
+    text-decoration:none;
+    color: rgba(8, 12, 16, 0.95);
+    font-weight: 800;
+    padding: 0.62rem 0.95rem;
+    border-radius: 14px;
+    background: linear-gradient(90deg, rgba(79,223,255,0.95), rgba(0,224,131,0.92));
+    box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+    transition: transform 160ms ease, filter 160ms ease;
+    white-space: nowrap;
+  }
+
+  .cta:hover{
+    transform: translateY(-1px);
+    filter: brightness(1.05);
+  }
+
+  .cta.is-active{
+    outline: 2px solid rgba(79,223,255,0.35);
+    outline-offset: 2px;
+  }
+
+  /* Mobile menu button */
+  .menu-btn{
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.10);
+    background: rgba(255,255,255,0.04);
+    display:grid;
+    place-items:center;
+    cursor:pointer;
+    transition: transform 160ms ease, background 160ms ease;
+  }
+
+  .menu-btn:hover{
+    background: rgba(255,255,255,0.06);
+    transform: translateY(-1px);
+  }
+
+  .menu-ico{
+    width: 18px;
+    display:flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .menu-ico span{
+    height: 2px;
+    background: rgba(233,250,255,0.92);
+    border-radius: 999px;
+  }
+
+  /* Overlay */
+  .overlay{
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(6px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 220ms ease;
+    z-index: 998;
+  }
+
+  .overlay.show{
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Drawer */
+  .drawer{
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: min(92vw, 360px);
+    background: rgba(10, 14, 18, 0.92);
+    backdrop-filter: blur(18px) saturate(175%);
+    border-left: 1px solid rgba(255,255,255,0.10);
+    box-shadow: -18px 0 60px rgba(0,0,0,0.55);
+    transform: translateX(110%);
+    transition: transform 260ms ease;
+    z-index: 999;
+    display:flex;
+    flex-direction: column;
+  }
+
+  .drawer.open{ transform: translateX(0); }
+
+  .drawer__top{
+    padding: 1rem 1rem 0.85rem;
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .drawer__brand{
+    display:flex;
+    align-items:center;
+    gap: 0.7rem;
+  }
+
+  .drawer__logo{
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    background:
+      radial-gradient(120% 120% at 30% 20%, rgba(79,223,255,0.20), rgba(0,224,131,0.06)),
+      rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.10);
+    display:grid;
+    place-items:center;
+  }
+
+  .drawer__img{ width: 30px; height: 30px; }
+
+  .drawer__title{
+    font-weight: 900;
+    letter-spacing: 0.4px;
+    background: linear-gradient(90deg, #4fdfff, #00e083);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .drawer__close{
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.10);
+    background: rgba(255,255,255,0.04);
+    color: rgba(233,250,255,0.92);
+    cursor:pointer;
+    transition: transform 160ms ease, background 160ms ease;
+  }
+
+  .drawer__close:hover{
+    background: rgba(255,255,255,0.06);
+    transform: translateY(-1px);
+  }
+
+  .drawer__content{
+    padding: 1rem;
+    overflow:auto;
+    display:flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .drawer__section{
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.03);
+    border-radius: 18px;
+    padding: 0.85rem;
+  }
+
+  .drawer__label{
+    margin: 0 0 0.65rem;
+    font-size: 0.84rem;
+    letter-spacing: 0.2px;
+    color: rgba(233,250,255,0.62);
+  }
+
+  .drawer__list{
+    list-style:none;
+    margin: 0;
+    padding: 0;
+    display:flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .drawer__link{
+    text-decoration:none;
+    color: rgba(233,250,255,0.90);
+    padding: 0.72rem 0.7rem;
+    border-radius: 14px;
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    transition: background 160ms ease, transform 160ms ease;
+  }
+
+  .drawer__link:hover{
+    background: rgba(255,255,255,0.06);
+    transform: translateX(2px);
+  }
+
+  .drawer__link.is-active{
+    background: linear-gradient(90deg, rgba(79,223,255,0.16), rgba(0,224,131,0.10));
+    border: 1px solid rgba(79,223,255,0.18);
+  }
+
+  .cta--full{
+    width: 100%;
+    text-align:center;
+    padding: 0.9rem 1rem;
+    border-radius: 18px;
+  }
+
+  /* RESPONSIVE */
+  @media (min-width: 1024px){
+    .desktop{ display: block; }
+    .menu-btn{ display: none; }
+    .drawer, .overlay{ display:none; }
+    .nav__inner{ padding: 0.85rem 1.5rem; }
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce){
+    .link, .cta, .menu-btn, .overlay, .drawer, .drawer__close, .drawer__link,
+    .more__summary, .more__item{
+      transition: none !important;
+    }
+  }
 </style>
