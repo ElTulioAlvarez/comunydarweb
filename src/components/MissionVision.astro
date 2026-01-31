@@ -1,0 +1,299 @@
+---
+/**
+ * MissionVision.astro
+ * - Modo normal: muestra cards con versión corta + expandible (extendida) con <details>
+ * - Modo compact: pensado para insertarse cerca del Hero (tipografía y padding más apretados)
+ */
+const {
+  id = "mision-vision",
+  compact = false,
+  showHeader = true,
+} = Astro.props;
+
+const MISSION_SHORT =
+  "Fortalecer comunidades conectando personas y facilitando colaboración local confiable: donación, trueque, servicios y eventos.";
+
+const MISSION_LONG =
+  "Fortalecer comunidades a través de conexión humana y colaboración práctica, creando un espacio de confianza donde las personas puedan donar, intercambiar, ofrecer servicios, organizar eventos y llegar a acuerdos locales de manera segura y cercana.";
+
+const VISION_SHORT =
+  "Construir ciudades más humanas, donde pertenecer a una comunidad activa sea lo normal.";
+
+const VISION_LONG =
+  "Construir ciudades más humanas y conectadas, donde la confianza y la participación vecinal se conviertan en hábito: comunidades activas que se cuidan, se apoyan y resuelven necesidades reales en su entorno cercano.";
+---
+
+<section id={id} class={`mvx ${compact ? "mvx--compact" : ""}`}>
+  <div class="mvx__inner">
+    {showHeader && (
+      <header class="mvx__header">
+        <h2 class="mvx__title">Misión & Visión</h2>
+        <p class="mvx__subtitle">
+          Lo que nos guía: comunidad real, colaboración práctica y confianza como base.
+        </p>
+      </header>
+    )}
+
+    <div class="mvx__grid">
+      <!-- MISIÓN -->
+      <article class="mvx__card" aria-label="Misión de COMUNYDAR">
+        <div class="mvx__cardHead">
+          <span class="mvx__icon" aria-hidden="true">
+            <i class="ph-compass-light"></i>
+          </span>
+          <div class="mvx__headText">
+            <h3 class="mvx__cardTitle">Misión</h3>
+            <span class="mvx__pill">Corta</span>
+          </div>
+        </div>
+
+        <p class="mvx__short">{MISSION_SHORT}</p>
+
+        <div class="mvx__chips" aria-label="Áreas clave">
+          <span class="mvx__chip">Donación</span>
+          <span class="mvx__chip">Trueque</span>
+          <span class="mvx__chip">Servicios</span>
+          <span class="mvx__chip">Eventos</span>
+        </div>
+
+        <details class="mvx__details">
+          <summary class="mvx__summary">
+            Ver versión extendida
+            <span class="mvx__chev" aria-hidden="true">▾</span>
+          </summary>
+          <p class="mvx__long">{MISSION_LONG}</p>
+        </details>
+      </article>
+
+      <!-- VISIÓN -->
+      <article class="mvx__card" aria-label="Visión de COMUNYDAR">
+        <div class="mvx__cardHead">
+          <span class="mvx__icon" aria-hidden="true">
+            <i class="ph-eye-light"></i>
+          </span>
+          <div class="mvx__headText">
+            <h3 class="mvx__cardTitle">Visión</h3>
+            <span class="mvx__pill">Corta</span>
+          </div>
+        </div>
+
+        <p class="mvx__short">{VISION_SHORT}</p>
+
+        <div class="mvx__chips" aria-label="Enfoque">
+          <span class="mvx__chip">Confianza</span>
+          <span class="mvx__chip">Participación</span>
+          <span class="mvx__chip">Ciudades humanas</span>
+        </div>
+
+        <details class="mvx__details">
+          <summary class="mvx__summary">
+            Ver versión extendida
+            <span class="mvx__chev" aria-hidden="true">▾</span>
+          </summary>
+          <p class="mvx__long">{VISION_LONG}</p>
+        </details>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .mvx{
+    width: 100%;
+    padding: 3.8rem 1.5rem;
+    background:
+      radial-gradient(circle at 0% 0%, rgba(0, 255, 180, 0.10), transparent 55%),
+      radial-gradient(circle at 100% 0%, rgba(0, 160, 255, 0.10), transparent 55%),
+      radial-gradient(circle at 50% 100%, rgba(0, 255, 150, 0.08), transparent 55%);
+    background-color: #05070a;
+    color: #e5f3ff;
+  }
+
+  .mvx--compact{
+    padding: 2.4rem 1.2rem;
+  }
+
+  .mvx__inner{
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .mvx__header{
+    text-align: center;
+    margin-bottom: 2.2rem;
+  }
+
+  .mvx__title{
+    margin: 0 0 0.55rem;
+    font-size: clamp(1.9rem, 3vw, 2.35rem);
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    background: linear-gradient(90deg, #4fdfff, #00e083);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .mvx__subtitle{
+    margin: 0 auto;
+    max-width: 760px;
+    color: rgba(200, 220, 245, 0.92);
+    line-height: 1.6;
+    font-size: 1.02rem;
+  }
+
+  .mvx__grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.6rem;
+  }
+
+  .mvx__card{
+    position: relative;
+    padding: 1.55rem 1.45rem;
+    border-radius: 22px;
+    background:
+      radial-gradient(circle at 0% 0%, rgba(0,255,200,0.14), transparent 60%),
+      radial-gradient(circle at 100% 100%, rgba(0,160,255,0.12), transparent 60%),
+      rgba(8, 16, 24, 0.86);
+    border: 1px solid rgba(148, 255, 230, 0.20);
+    backdrop-filter: blur(14px) saturate(180%);
+    box-shadow:
+      0 0 26px rgba(0, 0, 0, 0.62),
+      0 0 54px rgba(0, 255, 200, 0.10);
+    transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    overflow: hidden;
+  }
+
+  .mvx__card:hover{
+    transform: translateY(-4px);
+    border-color: rgba(148, 255, 230, 0.34);
+    box-shadow:
+      0 0 30px rgba(0, 0, 0, 0.70),
+      0 0 70px rgba(0, 255, 200, 0.18);
+  }
+
+  .mvx__cardHead{
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .mvx__icon{
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.10);
+    box-shadow: 0 0 18px rgba(0, 255, 200, 0.10);
+    color: #cfefff;
+    font-size: 1.35rem;
+  }
+
+  .mvx__headText{
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .mvx__cardTitle{
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 900;
+    letter-spacing: -0.2px;
+  }
+
+  .mvx__pill{
+    font-size: 0.78rem;
+    font-weight: 900;
+    padding: 0.22rem 0.55rem;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.10);
+    color: rgba(220, 240, 255, 0.88);
+  }
+
+  .mvx__short{
+    margin: 0 0 0.95rem;
+    color: rgba(214, 230, 255, 0.96);
+    line-height: 1.65;
+    font-size: 1.02rem;
+  }
+
+  .mvx__chips{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-bottom: 1.05rem;
+  }
+
+  .mvx__chip{
+    font-size: 0.82rem;
+    padding: 0.30rem 0.62rem;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(0, 255, 200, 0.18);
+    color: rgba(214, 240, 255, 0.92);
+  }
+
+  .mvx__details{
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 0.9rem;
+  }
+
+  .mvx__summary{
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    font-weight: 900;
+    color: rgba(220, 245, 255, 0.92);
+    user-select: none;
+    outline: none;
+  }
+
+  /* Oculta el marcador por defecto en algunos browsers */
+  .mvx__details summary::-webkit-details-marker{
+    display: none;
+  }
+
+  .mvx__chev{
+    opacity: 0.8;
+    transform: translateY(-1px);
+    transition: transform 150ms ease;
+  }
+
+  .mvx__details[open] .mvx__chev{
+    transform: rotate(180deg);
+  }
+
+  .mvx__long{
+    margin: 0.85rem 0 0;
+    color: rgba(198, 216, 242, 0.95);
+    line-height: 1.7;
+    font-size: 0.98rem;
+  }
+
+  .mvx--compact .mvx__title{
+    font-size: clamp(1.55rem, 2.8vw, 2.0rem);
+  }
+  .mvx--compact .mvx__subtitle{
+    font-size: 0.98rem;
+  }
+
+  @media (max-width: 560px){
+    .mvx__card{
+      padding: 1.35rem 1.15rem;
+      border-radius: 20px;
+    }
+    .mvx__icon{
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+    }
+  }
+</style>
