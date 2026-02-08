@@ -7,54 +7,139 @@ const stories = [
     title: "Donación",
     text:
       "Te sobran cosas útiles (silla, herramientas, libros). Las publicas y un vecino las aprovecha. Menos basura, más comunidad.",
-    icon: "ph-hand-heart",
+    iconKey: "heart",
   },
   {
     title: "Trueque",
     text:
       "Cambias lo que tienes por lo que necesitas: " +
       "una lámpara por una bicicleta infantil, una clase de Excel por ayuda con plomería. Ganar-ganar.",
-    icon: "ph-arrows-left-right",
+    iconKey: "swap",
   },
   {
     title: "Compra / Venta",
     text:
       "Publica artículos dentro de tu propia comunidad. " +
       "Menos riesgo, más confianza: la idea es que negocies con gente verificable, no con fantasmas.",
-    icon: "ph-shopping-cart",
+    iconKey: "cart",
   },
   {
     title: "Servicios generales",
     text:
       "Encuentra pintor, mecánico, plomero o electricista recomendado por vecinos. " +
       "Servicios cercanos, con reputación comunitaria.",
-    icon: "ph-wrench",
+    iconKey: "tool",
   },
   {
     title: "Servicios profesionales",
     text:
       "Abogados, doctores, ingenieros, asesores, profesores… " +
       "contacto directo con miembros o profesionales recomendados por quienes ya trabajaron con ellos.",
-    icon: "ph-briefcase",
+    iconKey: "briefcase",
   },
   {
     title: "Eventos, propuestas e iniciativas",
     text:
       "Organiza actividades, hábitos de buen vivir y propuestas internas. " +
       "Desde juntas vecinales hasta campañas comunitarias y proyectos que incluso puedan generar recursos.",
-    icon: "ph-calendar-check",
+    iconKey: "calendar",
   },
 ];
+
+const iconSvg = (key) => {
+  switch (key) {
+    // Pillars
+    case "shield":
+      return `
+        <svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2.5l7 3.2v6.2c0 4.8-3.2 9-7 10.6-3.8-1.6-7-5.8-7-10.6V5.7L12 2.5z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+          <path d="M9 12l2 2 4-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      `;
+    case "users":
+      return `
+        <svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M16 11.2c1.7 0 3-1.4 3-3.1 0-1.7-1.3-3.1-3-3.1s-3 1.4-3 3.1c0 1.7 1.3 3.1 3 3.1z" stroke="currentColor" stroke-width="1.7" />
+          <path d="M8 11.2c1.7 0 3-1.4 3-3.1C11 6.4 9.7 5 8 5S5 6.4 5 8.1c0 1.7 1.3 3.1 3 3.1z" stroke="currentColor" stroke-width="1.7" />
+          <path d="M2.9 19c.5-2.7 2.7-4.6 5.1-4.6 1.2 0 2.3.4 3.2 1.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+          <path d="M13.2 15.5c.8-.7 1.8-1.1 2.8-1.1 2.4 0 4.6 1.9 5.1 4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+        </svg>
+      `;
+    case "handshake":
+      return `
+        <svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M8.4 12.2l2.1-2.1c.9-.9 2.3-.9 3.2 0l1.6 1.6c.9.9.9 2.3 0 3.2l-1.1 1.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M3.6 12.1l2.2-2.2c.7-.7 1.6-1.1 2.6-1.1h1.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+          <path d="M20.4 12.1l-2.2-2.2c-.7-.7-1.6-1.1-2.6-1.1h-1.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+          <path d="M7.2 14.6l1.2 1.2c.7.7 1.9.7 2.6 0l.3-.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M5.4 16.4l1 1c.8.8 2.1.8 2.9 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+        </svg>
+      `;
+
+    // Cards
+    case "heart":
+      return `
+        <svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 20s-7-4.6-7-10c0-2.2 1.6-4 3.8-4 1.5 0 2.6.8 3.2 2 .6-1.2 1.7-2 3.2-2 2.2 0 3.8 1.8 3.8 4 0 5.4-7 10-7 10z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+        </svg>
+      `;
+    case "swap":
+      return `
+        <svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M7 7h12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+          <path d="M15 4l4 3-4 3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M17 17H5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+          <path d="M9 14l-4 3 4 3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      `;
+    case "cart":
+      return `
+        <svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 6h15l-1.6 8.2H7.4L6 6z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+          <path d="M6 6l-.7-2.5H3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+          <path d="M8.5 20a1.2 1.2 0 110-2.4 1.2 1.2 0 010 2.4z" fill="currentColor" opacity=".9" />
+          <path d="M18 20a1.2 1.2 0 110-2.4 1.2 1.2 0 010 2.4z" fill="currentColor" opacity=".9" />
+        </svg>
+      `;
+    case "tool":
+      return `
+        <svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M14.6 6.2a3.8 3.8 0 01-5.1 5.1L4 16.8V20h3.2l5.5-5.5a3.8 3.8 0 005.1-5.1l-2.2 2.2-2.2-2.2 2.2-2.2z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+        </svg>
+      `;
+    case "briefcase":
+      return `
+        <svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M9 7V6c0-1.1.9-2 2-2h2c1.1 0 2 .9 2 2v1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+          <path d="M5 8h14c1.1 0 2 .9 2 2v8c0 1.1-.9 2-2 2H5c-1.1 0-2-.9-2-2v-8c0-1.1.9-2 2-2z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+          <path d="M3 13h18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+        </svg>
+      `;
+    case "calendar":
+      return `
+        <svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M7 2.8v3.2M17 2.8v3.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+          <path d="M4.5 7.2h15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+          <path d="M6.5 4.8h11c1.1 0 2 .9 2 2v12.1c0 1.1-.9 2-2 2h-11c-1.1 0-2-.9-2-2V6.8c0-1.1.9-2 2-2z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+          <path d="M9.2 14.2l1.6 1.6 3.9-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      `;
+    default:
+      return "";
+  }
+};
 ---
 
 <section class="promo">
   <div class="container">
     <header class="section-head">
       <p class="kicker">Una app con sentido social</p>
+
       <h2>
-        {appName} es la aplicación que vincula y organiza
+        {appName} vincula y organiza
         <span class="grad">para vivir mejor</span>
       </h2>
+
       <p class="sub">
         Una comunidad fuerte no es “muchos viviendo cerca”: es gente conectada. {appName} busca tres cosas:
         <strong> mejor seguridad</strong>, <strong> menos soledad en la ciudad</strong> y
@@ -65,7 +150,7 @@ const stories = [
 
     <div class="pillars">
       <div class="pillar">
-        <i class="ph ph-shield-check"></i>
+        <span class="p-ico" set:html={iconSvg("shield")} />
         <div>
           <h3>Seguridad y confianza</h3>
           <p>Comunicación ordenada y con cuentas reales: menos ruido, menos riesgo, más claridad.</p>
@@ -73,7 +158,7 @@ const stories = [
       </div>
 
       <div class="pillar">
-        <i class="ph ph-users-three"></i>
+        <span class="p-ico" set:html={iconSvg("users")} />
         <div>
           <h3>Vínculo humano</h3>
           <p>La ciudad aísla; la comunidad acompaña. Aquí recuperas el “vecino que sí responde”.</p>
@@ -81,7 +166,7 @@ const stories = [
       </div>
 
       <div class="pillar">
-        <i class="ph ph-handshake"></i>
+        <span class="p-ico" set:html={iconSvg("handshake")} />
         <div>
           <h3>Intercambio y colaboración</h3>
           <p>Compra/venta, trueque, donación, servicios y convenios… con contexto comunitario.</p>
@@ -96,7 +181,7 @@ const stories = [
         {stories.map((s) => (
           <article class="card">
             <div class="card-head">
-              <i class={`ph ${s.icon}`}></i>
+              <span class="c-ico" set:html={iconSvg(s.iconKey)} />
               <h4>{s.title}</h4>
             </div>
             <p>{s.text}</p>
@@ -135,220 +220,247 @@ const stories = [
 
 <style>
   .promo {
-    padding: 6.5rem 1.5rem 5.5rem;
-    background: radial-gradient(circle at top, #0a0f14 0%, #07090c 60%, #050505 100%);
+    padding: 6.2rem 1.5rem 5.6rem;
+    background:
+      radial-gradient(900px 520px at 20% 0%, rgba(14,165,233,0.06), transparent 55%),
+      radial-gradient(900px 520px at 80% 20%, rgba(16,185,129,0.06), transparent 58%),
+      linear-gradient(180deg, #ffffff 0%, #f7fafc 100%);
+    color: rgba(15, 23, 42, 0.92);
   }
 
-  .container {
-    max-width: 1200px;
-    margin: 0 auto;
-  }
+  .container { max-width: 1200px; margin: 0 auto; }
 
-  .section-head {
-    text-align: center;
-    margin-bottom: 2.5rem;
-  }
+  .section-head { text-align: center; margin-bottom: 2.4rem; }
 
   .kicker {
     display: inline-block;
-    padding: 0.4rem 0.85rem;
+    padding: 0.42rem 0.9rem;
     border-radius: 999px;
-    font-weight: 700;
-    font-size: 0.95rem;
-    color: #bfffe8;
-    border: 1px solid rgba(0, 255, 170, 0.18);
-    background: rgba(255, 255, 255, 0.03);
+    font-weight: 800;
+    font-size: 0.92rem;
+    color: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(15, 23, 42, 0.10);
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(10px) saturate(150%);
   }
 
   h2 {
-    margin: 0.9rem 0 0.8rem;
-    font-size: 3rem;
-    line-height: 1.1;
-    font-weight: 900;
+    margin: 0.95rem 0 0.85rem;
+    font-size: clamp(2.0rem, 3.2vw, 3.0rem);
+    line-height: 1.12;
+    font-weight: 950;
     letter-spacing: -1px;
+    color: rgba(15, 23, 42, 0.92);
   }
 
   .grad {
     margin-left: 0.35rem;
-    background: linear-gradient(90deg, #0fb8ff, #00e083);
+    background: linear-gradient(90deg, #0284c7, #0f766e);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
 
   .sub {
-    max-width: 880px;
+    max-width: 920px;
     margin: 0 auto;
-    font-size: 1.25rem;
-    color: #d7e2eb;
-    line-height: 1.6;
+    font-size: clamp(1.05rem, 1.35vw, 1.22rem);
+    color: rgba(15, 23, 42, 0.68);
+    line-height: 1.7;
   }
+
+  .sub strong { color: rgba(15, 23, 42, 0.84); font-weight: 900; }
 
   .pillars {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     gap: 1rem;
-    margin: 2.5rem 0 3rem;
+    margin: 2.4rem 0 3rem;
   }
 
   .pillar {
     display: flex;
     gap: 0.95rem;
-    padding: 1.2rem 1.2rem;
+    padding: 1.25rem;
     border-radius: 18px;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(0, 255, 170, 0.12);
-    box-shadow: 0 0 20px rgba(0, 255, 170, 0.06);
+    background: rgba(255, 255, 255, 0.86);
+    border: 1px solid rgba(15, 23, 42, 0.10);
+    backdrop-filter: blur(10px) saturate(150%);
+    box-shadow: 0 14px 38px rgba(2, 6, 23, 0.08), 0 2px 10px rgba(2, 6, 23, 0.04);
+    position: relative;
+    overflow: hidden;
+    transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
   }
 
-  .pillar i {
-    font-size: 1.8rem;
-    color: #7afcff;
-    text-shadow: 0 0 12px rgba(0, 255, 200, 0.2);
-    margin-top: 0.1rem;
+  .pillar::before{
+    content:"";
+    position:absolute;
+    inset:-2px;
+    border-radius: 20px;
+    background:
+      radial-gradient(55% 65% at 18% 18%, rgba(14,165,233,0.08), transparent 62%),
+      radial-gradient(55% 65% at 85% 85%, rgba(16,185,129,0.07), transparent 64%);
+    opacity: 0.45;
+    pointer-events:none;
   }
 
-  .pillar h3 {
-    margin: 0;
-    font-size: 1.15rem;
-    font-weight: 800;
+  .pillar > *{ position: relative; z-index: 1; }
+
+  .pillar:hover{
+    transform: translateY(-3px);
+    border-color: rgba(2, 132, 199, 0.16);
+    box-shadow: 0 20px 52px rgba(2, 6, 23, 0.12), 0 8px 18px rgba(2, 6, 23, 0.06);
   }
 
-  .pillar p {
-    margin: 0.25rem 0 0;
-    color: #cbd5df;
-    line-height: 1.5;
+  .p-ico {
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    background: rgba(15, 23, 42, 0.03);
+    border: 1px solid rgba(15, 23, 42, 0.10);
+    color: rgba(2, 132, 199, 0.90);
+    flex: 0 0 auto;
+    margin-top: 0.05rem;
   }
 
-  .block {
-    margin-top: 3rem;
-  }
+  .ico { width: 24px; height: 24px; display:block; }
 
-  .block-title {
+  .pillar h3 { margin: 0; font-size: 1.14rem; font-weight: 950; letter-spacing: -0.2px; }
+  .pillar p { margin: 0.35rem 0 0; color: rgba(15, 23, 42, 0.68); line-height: 1.6; }
+
+  .block { margin-top: 3rem; }
+
+  .block-title{
     text-align: center;
-    font-size: 1.7rem;
-    font-weight: 900;
-    margin: 0 0 1.3rem;
-    background: linear-gradient(90deg, #4fdfff, #00e083);
+    font-size: clamp(1.35rem, 2vw, 1.7rem);
+    font-weight: 950;
+    margin: 0 0 1.25rem;
+    background: linear-gradient(90deg, #0284c7, #0f766e);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
 
-  .grid {
-    display: grid;
+  .grid{
+    display:grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 1.2rem;
+    gap: 1.1rem;
   }
 
-  .card {
+  .card{
     padding: 1.35rem;
     border-radius: 18px;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(0, 255, 170, 0.12);
-    transition: 0.25s ease;
+    background: rgba(255, 255, 255, 0.86);
+    border: 1px solid rgba(15, 23, 42, 0.10);
+    box-shadow: 0 14px 38px rgba(2, 6, 23, 0.08), 0 2px 10px rgba(2, 6, 23, 0.04);
+    position: relative;
+    overflow: hidden;
+    transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
   }
 
-  .card:hover {
-    transform: translateY(-5px);
-    border-color: rgba(0, 255, 170, 0.28);
-    box-shadow: 0 0 28px rgba(0, 255, 200, 0.15);
+  .card::before{
+    content:"";
+    position:absolute;
+    inset:-2px;
+    border-radius: 20px;
+    background:
+      radial-gradient(55% 65% at 20% 15%, rgba(14,165,233,0.07), transparent 62%),
+      radial-gradient(55% 65% at 85% 85%, rgba(16,185,129,0.06), transparent 64%);
+    opacity: 0.40;
+    pointer-events:none;
   }
 
-  .card-head {
-    display: flex;
-    align-items: center;
+  .card > *{ position: relative; z-index: 1; }
+
+  .card:hover{
+    transform: translateY(-3px);
+    border-color: rgba(2, 132, 199, 0.16);
+    box-shadow: 0 20px 52px rgba(2, 6, 23, 0.12), 0 8px 18px rgba(2, 6, 23, 0.06);
+  }
+
+  .card-head{
+    display:flex;
+    align-items:center;
     gap: 0.65rem;
     margin-bottom: 0.55rem;
   }
 
-  .card-head i {
-    font-size: 1.55rem;
-    color: #00ffaa;
+  .c-ico{
+    width: 40px;
+    height: 40px;
+    border-radius: 14px;
+    display:grid;
+    place-items:center;
+    background: rgba(15, 23, 42, 0.03);
+    border: 1px solid rgba(15, 23, 42, 0.10);
+    color: rgba(2, 132, 199, 0.90);
+    flex: 0 0 auto;
   }
 
-  .card-head h4 {
-    margin: 0;
-    font-size: 1.15rem;
-    font-weight: 900;
+  .card-head h4{
+    margin:0;
+    font-size: 1.12rem;
+    font-weight: 950;
+    letter-spacing: -0.2px;
+    color: rgba(15, 23, 42, 0.92);
   }
 
-  .card p {
-    margin: 0;
-    color: #cbd5df;
-    line-height: 1.55;
-  }
+  .card p{ margin:0; color: rgba(15, 23, 42, 0.68); line-height: 1.65; }
 
-  .steps {
+  .steps{
     max-width: 900px;
     margin: 0 auto;
-    padding: 1.4rem 1.5rem;
+    padding: 1.35rem 1.5rem;
     border-radius: 18px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(0, 255, 170, 0.12);
+    background: rgba(255, 255, 255, 0.82);
+    border: 1px solid rgba(15, 23, 42, 0.10);
+    box-shadow: 0 14px 38px rgba(2, 6, 23, 0.06), 0 2px 10px rgba(2, 6, 23, 0.03);
   }
 
-  .steps li {
-    margin: 0.65rem 0;
-    color: #d7e2eb;
-    line-height: 1.55;
-  }
+  .steps li{ margin: 0.65rem 0; color: rgba(15, 23, 42, 0.72); line-height: 1.6; }
 
-  .cta {
+  .cta{
     margin: 1.2rem auto 0;
     max-width: 900px;
-    padding: 1.2rem 1.2rem;
+    padding: 1.25rem;
     border-radius: 18px;
-    background: linear-gradient(135deg, rgba(15, 25, 30, 0.65), rgba(10, 15, 20, 0.65));
-    border: 1px solid rgba(0, 255, 200, 0.16);
-    display: flex;
-    align-items: center;
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid rgba(15, 23, 42, 0.10);
+    box-shadow: 0 18px 52px rgba(2, 6, 23, 0.10), 0 2px 10px rgba(2, 6, 23, 0.04);
+    display:flex;
+    align-items:center;
     justify-content: space-between;
     gap: 1rem;
   }
 
-  .cta h4 {
-    margin: 0;
-    font-size: 1.15rem;
-    font-weight: 900;
-  }
+  .cta h4{ margin:0; font-size: 1.12rem; font-weight: 950; color: rgba(15, 23, 42, 0.92); }
+  .cta p{ margin: 0.25rem 0 0; color: rgba(15, 23, 42, 0.68); }
 
-  .cta p {
-    margin: 0.25rem 0 0;
-    color: #cbd5df;
-  }
-
-  .cta-btn {
-    display: inline-block;
+  .cta-btn{
+    display:inline-block;
     padding: 0.85rem 1.2rem;
     border-radius: 14px;
-    font-weight: 900;
-    color: #031316;
-    background: linear-gradient(90deg, #4fdfff, #00e083);
-    text-decoration: none;
-    box-shadow: 0 0 25px rgba(0, 255, 200, 0.18);
+    font-weight: 950;
+    color: rgba(255,255,255,0.98);
+    background: linear-gradient(90deg, rgba(2,132,199,0.98), rgba(15,118,110,0.96));
+    text-decoration:none;
+    box-shadow: 0 12px 26px rgba(2, 6, 23, 0.14);
+    transition: transform 160ms ease, filter 160ms ease, box-shadow 160ms ease;
     white-space: nowrap;
   }
 
-  .cta-btn:hover {
+  .cta-btn:hover{
     transform: translateY(-2px);
+    filter: brightness(1.02);
+    box-shadow: 0 14px 30px rgba(2, 6, 23, 0.18);
   }
 
-  @media (max-width: 768px) {
-    h2 {
-      font-size: 2.2rem;
-    }
+  @media (max-width: 768px){
+    .cta{ flex-direction: column; text-align:center; }
+    .cta-btn{ width: 100%; text-align:center; }
+  }
 
-    .sub {
-      font-size: 1.08rem;
-    }
-
-    .cta {
-      flex-direction: column;
-      text-align: center;
-    }
-
-    .cta-btn {
-      width: 100%;
-      text-align: center;
-    }
+  @media (prefers-reduced-motion: reduce){
+    .pillar, .card, .cta-btn{ transition: none !important; }
   }
 </style>
