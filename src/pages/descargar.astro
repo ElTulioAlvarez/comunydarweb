@@ -4,6 +4,8 @@ import Footer from "../components/footer.astro";
 
 const { title = "Descargar – COMUNYDAR" } = Astro.props;
 Astro.response.headers.set("Content-Type", "text/html; charset=utf-8");
+
+const PWA_URL = "https://comunydar-portal.vercel.app";
 ---
 
 <html lang="es">
@@ -14,299 +16,648 @@ Astro.response.headers.set("Content-Type", "text/html; charset=utf-8");
   </head>
 
   <body>
-
     <!-- NAVBAR GLOBAL -->
     <Navbar />
 
     <section id="descargar" class="download-wrapper">
-
       <!-- HERO -->
       <section class="download-hero">
         <div class="hero-inner">
-          <h1>Descarga COMUNYDAR</h1>
-          <p>
-            Conéctate con tu comunidad, recibe alertas en tiempo real y mantente
-            informado. La seguridad y cercanía comienzan aquí.
+          <p class="kicker">Acceso a la plataforma</p>
+
+          <h1>Usa COMUNYDAR hoy (vía PWA)</h1>
+
+          <p class="hero-sub">
+            La app móvil está en desarrollo para publicarse en <strong>Google Play</strong> y <strong>App Store</strong>.
+            Mientras tanto, ya puedes vivir la experiencia COMUNYDAR desde nuestra versión web progresiva (PWA).
           </p>
+
+          <div class="hero-actions">
+            <a class="primary-btn" href={PWA_URL} target="_blank" rel="noreferrer">
+              Abrir COMUNYDAR (PWA)
+            </a>
+
+            <a class="secondary-btn" href="#compatibilidad">
+              Ver requisitos
+            </a>
+          </div>
+
+          <div class="notice">
+            <strong>Transparencia:</strong> los botones de tiendas están en modo <em>Próximamente</em>.
+            Si tu comunidad ya quiere usar COMUNYDAR, la PWA está lista.
+          </div>
         </div>
       </section>
 
       <!-- BOTONES DE DESCARGA -->
       <section class="download-section">
-        <h2>Elige tu plataforma</h2>
+        <h2>Tiendas móviles (próximamente)</h2>
 
-        <div class="download-buttons">
-
-          <a href="#" class="store-button android">
-            <i class="ph ph-android-logo"></i>
-            <div>
-              <span class="small">Disponible en</span>
+        <div class="download-buttons" aria-label="Tiendas">
+          <a class="store-button android is-disabled" href="javascript:void(0)" aria-disabled="true">
+            <i class="ph ph-android-logo" aria-hidden="true"></i>
+            <div class="store-text">
+              <span class="small">Próximamente en</span>
               <span class="big">Google Play</span>
             </div>
+            <span class="tag">En proceso</span>
           </a>
 
-          <a href="#" class="store-button ios">
-            <i class="ph ph-apple-logo"></i>
-            <div>
-              <span class="small">Descargar en</span>
+          <a class="store-button ios is-disabled" href="javascript:void(0)" aria-disabled="true">
+            <i class="ph ph-apple-logo" aria-hidden="true"></i>
+            <div class="store-text">
+              <span class="small">Próximamente en</span>
               <span class="big">App Store</span>
             </div>
+            <span class="tag">En proceso</span>
           </a>
-
         </div>
 
-       
+        <div class="pwa-callout">
+          <div class="pwa-left">
+            <h3>¿Tu comunidad ya quiere usar COMUNYDAR?</h3>
+            <p>
+              Entra a la PWA y disfruta la experiencia completa desde el navegador:
+              ideal para arrancar ya, sin esperar a tiendas.
+            </p>
+            <p class="url">
+              <span class="dot" aria-hidden="true">●</span>
+              <a href={PWA_URL} target="_blank" rel="noreferrer">{PWA_URL}</a>
+            </p>
+          </div>
 
+          <div class="pwa-right">
+            <a class="pwa-btn" href={PWA_URL} target="_blank" rel="noreferrer">
+              Ir a la PWA
+            </a>
+            <p class="hint">
+              Tip: en iPhone abre Safari → Compartir → <strong>Añadir a pantalla de inicio</strong>.
+            </p>
+          </div>
+        </div>
       </section>
 
       <!-- REQUISITOS / COMPATIBILIDAD -->
-      <section class="download-section specs">
-        <h2>Requisitos del sistema</h2>
+      <section id="compatibilidad" class="download-section specs">
+        <h2>Requisitos y compatibilidad</h2>
 
         <div class="specs-grid">
-
           <div class="spec-card">
-            <i class="ph ph-device-mobile"></i>
+            <i class="ph ph-device-mobile" aria-hidden="true"></i>
             <h3>Android</h3>
-            <p>Versión 8.0 o superior</p>
+            <p>Navegador actualizado (Chrome recomendado).</p>
           </div>
 
           <div class="spec-card">
-            <i class="ph ph-apple-logo"></i>
+            <i class="ph ph-apple-logo" aria-hidden="true"></i>
             <h3>iOS</h3>
-            <p>Versión 13 o superior</p>
+            <p>Safari actualizado (recomendado).</p>
           </div>
 
           <div class="spec-card">
-            <i class="ph ph-wifi-high"></i>
+            <i class="ph ph-wifi-high" aria-hidden="true"></i>
             <h3>Conectividad</h3>
-            <p>Wi-Fi o datos móviles (mínimo 3G)</p>
+            <p>Wi-Fi o datos móviles estables.</p>
           </div>
 
           <div class="spec-card">
-            <i class="ph ph-shield-check"></i>
+            <i class="ph ph-shield-check" aria-hidden="true"></i>
             <h3>Seguridad</h3>
-            <p>Encriptación de extremo a extremo</p>
+            <p>Conexión segura HTTPS y controles comunitarios.</p>
           </div>
-
         </div>
       </section>
 
       <!-- CTA FINAL -->
       <section class="download-section cta-final">
         <div class="cta-card">
-          <h2>Instala COMUNYDAR hoy</h2>
+          <h2>Entra a COMUNYDAR ahora</h2>
           <p>
-            Únete a miles de vecinos que ya están construyendo comunidades
-            más fuertes, informadas y seguras.
+            La comunidad no se construye “cuando salga en tiendas”.
+            Se construye cuando la gente empieza a coordinarse. La PWA ya está lista.
           </p>
-          <a href="#" class="cta-btn">Comenzar ahora</a>
+
+          <a class="cta-btn" href={PWA_URL} target="_blank" rel="noreferrer">
+            Abrir COMUNYDAR (PWA)
+          </a>
+
+          <p class="cta-note">
+            Si necesitas onboarding para tu colonia/condominio, lo armamos contigo: roles, reglas y arranque.
+          </p>
         </div>
       </section>
-
     </section>
 
     <!-- FOOTER GLOBAL -->
     <Footer />
-
   </body>
 </html>
 
 <style>
-.download-wrapper {
-  width: 100%;
-  padding-top: 6rem;
+  /* =========================================================
+     DOWNLOAD (LIGHT / PREMIUM / NOT TOO LIGHT)
+     - Fondo slate suave + halos discretos
+     - Cards glass claras
+     - Acentos azul/teal moderados (no neón)
+     ========================================================= */
 
-  background:
-    radial-gradient(circle at 0% 0%, rgba(0, 255, 180, 0.14), transparent 55%),
-    radial-gradient(circle at 100% 0%, rgba(0, 160, 255, 0.14), transparent 55%),
-    rgba(5, 7, 14, 1);
+  :root{
+    --bg0: #eef2f6;
+    --bg1: #e8edf4;
 
-  color: #e6f4ff;
-}
+    --text: rgba(15, 23, 42, 0.92);
+    --muted: rgba(15, 23, 42, 0.68);
+    --muted2: rgba(15, 23, 42, 0.58);
 
-/* =========================
-   HERO
-========================= */
-.download-hero {
-  display: flex;
-  justify-content: center;
-  text-align: center;
-  padding: 3rem 1.5rem;
-}
+    --card: rgba(255, 255, 255, 0.86);
+    --border: rgba(15, 23, 42, 0.10);
 
-.hero-inner {
-  max-width: 900px;
-  padding: 2rem 2rem;
-  border-radius: 28px;
+    --shadow1: 0 18px 60px rgba(2, 6, 23, 0.10);
+    --shadow2: 0 2px 12px rgba(2, 6, 23, 0.05);
 
-  background: radial-gradient(circle at 20% 0%, rgba(0,255,200,0.18), transparent 60%),
-              radial-gradient(circle at 80% 100%, rgba(0,160,255,0.18), transparent 60%),
-              rgba(8, 16, 24, 0.82);
+    --accentA: rgba(2, 132, 199, 1); /* azul sobrio */
+    --accentB: rgba(15, 118, 110, 1); /* teal sobrio */
+    --link: rgba(2, 132, 199, 0.95);
 
-  border: 1px solid rgba(150, 255, 230, 0.25);
-  backdrop-filter: blur(20px);
+    --radius-xl: 28px;
+    --radius-lg: 18px;
+    --radius-md: 14px;
+  }
 
-  box-shadow:
-    0 0 40px rgba(0, 0, 0, 0.7),
-    0 0 60px rgba(0, 255, 220, 0.25);
-}
+  .download-wrapper{
+    width: 100%;
+    padding-top: 1rem;
+    color: var(--text);
+    background:
+      radial-gradient(1200px 640px at 18% 0%, rgba(2,132,199,0.09), transparent 58%),
+      radial-gradient(1100px 620px at 82% 10%, rgba(16,185,129,0.07), transparent 60%),
+      radial-gradient(900px 520px at 50% 100%, rgba(2,132,199,0.06), transparent 62%),
+      linear-gradient(180deg, var(--bg0) 0%, var(--bg1) 100%);
+  }
 
-.hero-inner h1 {
-  font-size: 2.4rem;
-  margin-bottom: 1rem;
-}
+  /* =========================
+     HERO
+  ========================= */
+  .download-hero{
+    display:flex;
+    justify-content:center;
+    text-align:center;
+    padding: 2.8rem 1.5rem 1.6rem;
+  }
 
-.hero-inner p {
-  font-size: 1.1rem;
-  color: #cfe6ff;
-}
+  .hero-inner{
+    max-width: 980px;
+    width: 100%;
+    padding: 2.1rem 2rem;
+    border-radius: var(--radius-xl);
 
-/* =========================
-   BOTONES DE DESCARGA
-========================= */
-.download-section {
-  padding: 3rem 1.5rem;
-  text-align: center;
-}
+    background: var(--card);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(14px) saturate(160%);
 
-.download-section h2 {
-  font-size: 1.9rem;
-  margin-bottom: 2rem;
-}
+    box-shadow: var(--shadow1), var(--shadow2);
+    position: relative;
+    overflow: hidden;
+  }
 
-.download-buttons {
-  display: flex;
-  justify-content: center;
-  gap: 1.5rem;
-  flex-wrap: wrap;
-}
+  /* halo sutil interno */
+  .hero-inner::before{
+    content:"";
+    position:absolute;
+    inset:-2px;
+    background:
+      radial-gradient(55% 70% at 18% 15%, rgba(2,132,199,0.12), transparent 60%),
+      radial-gradient(55% 70% at 85% 85%, rgba(15,118,110,0.10), transparent 62%);
+    opacity: 0.9;
+    pointer-events:none;
+  }
+  .hero-inner > *{ position:relative; z-index:1; }
 
-.store-button {
-  display: flex;
-  align-items: center;
-  gap: 0.9rem;
+  .kicker{
+    display:inline-flex;
+    align-items:center;
+    padding: .38rem .85rem;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.70);
+    border: 1px solid rgba(15,23,42,0.10);
+    color: rgba(15,23,42,0.72);
+    font-weight: 900;
+    font-size: .92rem;
+    letter-spacing: .02em;
+    margin: 0 0 .9rem;
+  }
 
-  padding: 0.8rem 1.6rem;
-  border-radius: 12px;
+  .hero-inner h1{
+    font-size: clamp(2.0rem, 3vw, 2.75rem);
+    margin: 0 0 .7rem;
+    letter-spacing: -0.7px;
+    font-weight: 950;
+    background: linear-gradient(90deg, var(--accentA), var(--accentB));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
 
-  text-decoration: none;
-  color: white;
-  font-weight: 600;
+  .hero-sub{
+    margin: 0 auto;
+    max-width: 86ch;
+    color: var(--muted);
+    font-size: 1.06rem;
+    line-height: 1.75;
+  }
 
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(15, 25, 32, 0.75);
-  backdrop-filter: blur(12px);
+  .hero-actions{
+    margin-top: 1.25rem;
+    display: flex;
+    justify-content: center;
+    gap: .75rem;
+    flex-wrap: wrap;
+  }
 
-  transition: 0.25s;
-}
+  .primary-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding: .9rem 1.2rem;
+    border-radius: 999px;
+    text-decoration:none;
+    font-weight: 950;
+    color: rgba(255,255,255,0.96);
+    background: linear-gradient(90deg, rgba(2,132,199,0.92), rgba(15,118,110,0.90));
+    border: 1px solid rgba(255,255,255,0.18);
+    box-shadow: 0 16px 44px rgba(2, 6, 23, 0.12);
+    transition: transform 160ms ease, filter 160ms ease;
+    white-space: nowrap;
+  }
+  .primary-btn:hover{
+    transform: translateY(-2px);
+    filter: brightness(1.03);
+  }
 
-.store-button:hover {
-  background: rgba(20, 35, 40, 0.9);
-  transform: translateY(-3px);
-}
+  .secondary-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding: .9rem 1.2rem;
+    border-radius: 999px;
+    text-decoration:none;
+    font-weight: 950;
+    color: rgba(15,23,42,0.88);
+    background: rgba(255,255,255,0.70);
+    border: 1px solid rgba(15,23,42,0.12);
+    box-shadow: 0 10px 32px rgba(2, 6, 23, 0.08);
+    transition: transform 160ms ease;
+    white-space: nowrap;
+  }
+  .secondary-btn:hover{
+    transform: translateY(-2px);
+  }
 
-.store-button i {
-  font-size: 2rem;
-}
+  .notice{
+    margin: 1.15rem auto 0;
+    max-width: 88ch;
+    padding: .95rem 1rem;
+    border-radius: var(--radius-md);
+    background: rgba(2,132,199,0.05);
+    border: 1px solid rgba(2,132,199,0.12);
+    color: rgba(15,23,42,0.70);
+    line-height: 1.65;
+    text-align: left;
+  }
 
-.store-button .small {
-  display: block;
-  font-size: 0.75rem;
-  opacity: 0.75;
-}
+  /* =========================
+     SECTIONS
+  ========================= */
+  .download-section{
+    padding: 3rem 1.5rem;
+    text-align: center;
+  }
 
-.store-button .big {
-  display: block;
-  font-size: 1.2rem;
-}
+  .download-section h2{
+    font-size: clamp(1.55rem, 2.3vw, 1.95rem);
+    margin: 0 0 1.8rem;
+    letter-spacing: -0.3px;
+    font-weight: 950;
+    color: rgba(15,23,42,0.92);
+  }
 
-/* Colores específicos */
-.android {
-  border-color: rgba(0, 255, 160, 0.4);
-}
+  /* =========================
+     STORE BUTTONS
+  ========================= */
+  .download-buttons{
+    display:flex;
+    justify-content:center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
 
-.ios {
-  border-color: rgba(120, 160, 255, 0.4);
-}
+  .store-button{
+    display:flex;
+    align-items:center;
+    gap: .85rem;
 
-/* QR */
-.qr-box {
-  margin-top: 2.5rem;
-}
+    padding: .95rem 1.15rem;
+    border-radius: 16px;
+    text-decoration:none;
+    color: rgba(15,23,42,0.90);
+    font-weight: 900;
 
-.qr-box img {
-  width: 180px;
-  filter: drop-shadow(0 0 18px rgba(0, 255, 200, 0.5));
-}
+    background: rgba(255,255,255,0.72);
+    border: 1px solid rgba(15,23,42,0.12);
+    backdrop-filter: blur(12px) saturate(160%);
+    box-shadow: 0 14px 40px rgba(2,6,23,0.08);
 
-/* =========================
-   REQUISITOS
-========================= */
-.specs-grid {
-  max-width: 900px;
-  margin: 2rem auto 0;
-  display: grid;
-  gap: 1.5rem;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-}
+    transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+    min-width: 280px;
+    justify-content: space-between;
+  }
 
-.spec-card {
-  padding: 1.4rem;
-  border-radius: 16px;
-  background: rgba(10, 18, 30, 0.88);
-  border: 1px solid rgba(100, 210, 255, 0.25);
-}
+  .store-button i{
+    font-size: 2rem;
+    color: rgba(15,23,42,0.70);
+  }
 
-.spec-card i {
-  font-size: 2rem;
-  margin-bottom: 0.5rem;
-  color: #74faff;
-}
+  .store-text{
+    text-align:left;
+    flex: 1;
+  }
 
-.spec-card h3 {
-  margin: 0 0 0.4rem;
-}
+  .store-button .small{
+    display:block;
+    font-size: .78rem;
+    color: rgba(15,23,42,0.58);
+    font-weight: 800;
+  }
 
-/* =========================
-   CTA FINAL
-========================= */
-.cta-card {
-  max-width: 850px;
-  margin: 0 auto;
-  padding: 2rem 1.6rem;
-  border-radius: 28px;
+  .store-button .big{
+    display:block;
+    font-size: 1.15rem;
+    letter-spacing: -0.2px;
+  }
 
-  background: radial-gradient(circle at 20% 0%, rgba(0,255,200,0.2), transparent 60%),
-              radial-gradient(circle at 80% 100%, rgba(0,160,255,0.22), transparent 60%),
-              rgba(8, 16, 24, 0.92);
+  .tag{
+    font-size: .78rem;
+    font-weight: 950;
+    padding: .28rem .6rem;
+    border-radius: 999px;
+    background: rgba(15,23,42,0.06);
+    border: 1px solid rgba(15,23,42,0.10);
+    color: rgba(15,23,42,0.70);
+    white-space: nowrap;
+  }
 
-  border: 1px solid rgba(150, 255, 230, 0.3);
-  box-shadow:
-    0 0 40px rgba(0, 0, 0, 0.8),
-    0 0 40px rgba(0, 255, 200, 0.4);
+  .android{ border-color: rgba(15,118,110,0.18); }
+  .ios{ border-color: rgba(2,132,199,0.18); }
 
-  text-align: center;
-}
+  .store-button.is-disabled{
+    cursor: not-allowed;
+    opacity: 0.78;
+    transform: none !important;
+  }
+  .store-button.is-disabled:hover{
+    transform: none;
+    box-shadow: 0 14px 40px rgba(2,6,23,0.08);
+  }
 
-.cta-btn {
-  display: inline-block;
-  margin-top: 1rem;
-  padding: 0.9rem 1.8rem;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #00e083, #00d4ff);
-  color: #041013;
-  font-weight: 700;
-  text-decoration: none;
+  /* =========================
+     PWA CALLOUT
+  ========================= */
+  .pwa-callout{
+    max-width: 980px;
+    margin: 1.6rem auto 0;
+    padding: 1.35rem 1.35rem;
+    border-radius: 22px;
 
-  transition: 0.25s;
-  box-shadow:
-    0 0 20px rgba(0, 255, 200, 0.7),
-    0 0 30px rgba(0, 190, 255, 0.7);
-}
+    background: var(--card);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow1), var(--shadow2);
 
-.cta-btn:hover {
-  transform: translateY(-2px) scale(1.02);
-  filter: brightness(1.1);
-}
+    display: flex;
+    gap: 1.25rem;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pwa-callout::before{
+    content:"";
+    position:absolute;
+    inset:-2px;
+    background:
+      radial-gradient(55% 70% at 18% 20%, rgba(2,132,199,0.11), transparent 60%),
+      radial-gradient(55% 70% at 85% 85%, rgba(15,118,110,0.10), transparent 62%);
+    opacity: 0.85;
+    pointer-events:none;
+  }
+  .pwa-callout > *{ position:relative; z-index:1; }
+
+  .pwa-left h3{
+    margin: 0 0 .35rem;
+    font-size: 1.15rem;
+    font-weight: 950;
+    color: rgba(15,23,42,0.92);
+  }
+
+  .pwa-left p{
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .url{
+    margin-top: .65rem !important;
+    display:flex;
+    align-items:center;
+    gap: .55rem;
+    color: rgba(15,23,42,0.76);
+    font-weight: 900;
+  }
+
+  .url .dot{
+    color: rgba(15,118,110,0.9);
+    font-size: .75rem;
+    transform: translateY(-1px);
+  }
+
+  .url a{
+    color: var(--link);
+    text-decoration: none;
+  }
+  .url a:hover{ text-decoration: underline; }
+
+  .pwa-right{
+    display:flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: .55rem;
+    min-width: 220px;
+  }
+
+  .pwa-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding: .85rem 1.1rem;
+    border-radius: 999px;
+    text-decoration:none;
+    font-weight: 950;
+    color: rgba(255,255,255,0.96);
+    background: linear-gradient(90deg, rgba(2,132,199,0.92), rgba(15,118,110,0.90));
+    border: 1px solid rgba(255,255,255,0.18);
+    box-shadow: 0 14px 40px rgba(2, 6, 23, 0.12);
+    transition: transform 160ms ease;
+    width: fit-content;
+  }
+  .pwa-btn:hover{ transform: translateY(-2px); }
+
+  .hint{
+    margin: 0;
+    font-size: .92rem;
+    color: rgba(15,23,42,0.62);
+    line-height: 1.55;
+    text-align: right;
+  }
+
+  /* =========================
+     SPECS
+  ========================= */
+  .specs-grid{
+    max-width: 980px;
+    margin: 0 auto;
+    display:grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    text-align: left;
+  }
+
+  .spec-card{
+    padding: 1.2rem 1.15rem;
+    border-radius: var(--radius-lg);
+    background: rgba(255,255,255,0.72);
+    border: 1px solid rgba(15,23,42,0.10);
+    box-shadow: 0 14px 40px rgba(2,6,23,0.08);
+  }
+
+  .spec-card i{
+    font-size: 1.9rem;
+    color: rgba(2,132,199,0.72);
+    margin-bottom: .55rem;
+    display:inline-block;
+  }
+
+  .spec-card h3{
+    margin: 0 0 .35rem;
+    font-weight: 950;
+    color: rgba(15,23,42,0.92);
+  }
+
+  .spec-card p{
+    margin: 0;
+    color: rgba(15,23,42,0.68);
+    line-height: 1.65;
+  }
+
+  /* =========================
+     CTA FINAL
+  ========================= */
+  .cta-card{
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 2rem 1.6rem;
+    border-radius: var(--radius-xl);
+    background: var(--card);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow1), var(--shadow2);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-card::before{
+    content:"";
+    position:absolute;
+    inset:-2px;
+    background:
+      radial-gradient(55% 70% at 18% 20%, rgba(2,132,199,0.12), transparent 60%),
+      radial-gradient(55% 70% at 85% 85%, rgba(15,118,110,0.10), transparent 62%);
+    opacity: 0.85;
+    pointer-events:none;
+  }
+  .cta-card > *{ position:relative; z-index:1; }
+
+  .cta-card h2{
+    margin: 0 0 .7rem;
+  }
+
+  .cta-card p{
+    margin: 0 auto 1.1rem;
+    max-width: 80ch;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+
+  .cta-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding: .95rem 1.4rem;
+    border-radius: 999px;
+    text-decoration:none;
+    font-weight: 950;
+    color: rgba(255,255,255,0.96);
+    background: linear-gradient(90deg, rgba(2,132,199,0.92), rgba(15,118,110,0.90));
+    border: 1px solid rgba(255,255,255,0.18);
+    box-shadow: 0 16px 44px rgba(2, 6, 23, 0.12);
+    transition: transform 160ms ease, filter 160ms ease;
+  }
+
+  .cta-btn:hover{
+    transform: translateY(-2px);
+    filter: brightness(1.03);
+  }
+
+  .cta-note{
+    margin: .9rem auto 0 !important;
+    max-width: 86ch;
+    font-size: .98rem;
+    color: rgba(15,23,42,0.62);
+  }
+
+  /* =========================
+     RESPONSIVE
+  ========================= */
+  @media (max-width: 860px){
+    .pwa-callout{
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+    }
+    .pwa-right{
+      width: 100%;
+      align-items: stretch;
+    }
+    .pwa-btn{
+      width: 100%;
+    }
+    .hint{
+      text-align: left;
+    }
+  }
+
+  @media (max-width: 768px){
+    .download-hero{ padding: 2.2rem 1.1rem 1.2rem; }
+    .hero-inner{ padding: 1.6rem 1.2rem; }
+    .download-section{ padding: 2.4rem 1.1rem; }
+
+    .store-button{
+      min-width: 0;
+      width: 100%;
+      max-width: 520px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .primary-btn, .secondary-btn, .store-button, .pwa-btn, .cta-btn { transition: none !important; }
+  }
 </style>

@@ -1,8 +1,8 @@
 ---
 /**
- * MissionVision.astro
- * - Modo normal: muestra cards con versión corta + expandible (extendida) con <details>
- * - Modo compact: pensado para insertarse cerca del Hero (tipografía y padding más apretados)
+ * MissionVision.astro (LIGHT / PREMIUM)
+ * - Modo normal: cards con versión corta + expandible con <details>
+ * - Modo compact: pensado para insertarse cerca del Hero (padding/tipo más apretados)
  */
 const {
   id = "mision-vision",
@@ -39,7 +39,7 @@ const VISION_LONG =
       <article class="mvx__card" aria-label="Misión de COMUNYDAR">
         <div class="mvx__cardHead">
           <span class="mvx__icon" aria-hidden="true">
-            <i class="ph-compass-light"></i>
+            <i class="ph ph-compass"></i>
           </span>
           <div class="mvx__headText">
             <h3 class="mvx__cardTitle">Misión</h3>
@@ -58,7 +58,7 @@ const VISION_LONG =
 
         <details class="mvx__details">
           <summary class="mvx__summary">
-            Ver versión extendida
+            <span>Ver versión extendida</span>
             <span class="mvx__chev" aria-hidden="true">▾</span>
           </summary>
           <p class="mvx__long">{MISSION_LONG}</p>
@@ -69,7 +69,7 @@ const VISION_LONG =
       <article class="mvx__card" aria-label="Visión de COMUNYDAR">
         <div class="mvx__cardHead">
           <span class="mvx__icon" aria-hidden="true">
-            <i class="ph-eye-light"></i>
+            <i class="ph ph-eye"></i>
           </span>
           <div class="mvx__headText">
             <h3 class="mvx__cardTitle">Visión</h3>
@@ -87,7 +87,7 @@ const VISION_LONG =
 
         <details class="mvx__details">
           <summary class="mvx__summary">
-            Ver versión extendida
+            <span>Ver versión extendida</span>
             <span class="mvx__chev" aria-hidden="true">▾</span>
           </summary>
           <p class="mvx__long">{VISION_LONG}</p>
@@ -98,15 +98,24 @@ const VISION_LONG =
 </section>
 
 <style>
+  /* =========================================================
+     MVX (LIGHT - NO TAN CLARO)
+     - Fondo “slate/hueso” con halos suaves
+     - Cards claras con profundidad y borde tenue
+     - Acentos sobrios (azul/teal), sin neón
+     ========================================================= */
+
   .mvx{
     width: 100%;
     padding: 3.8rem 1.5rem;
+
     background:
-      radial-gradient(circle at 0% 0%, rgba(0, 255, 180, 0.10), transparent 55%),
-      radial-gradient(circle at 100% 0%, rgba(0, 160, 255, 0.10), transparent 55%),
-      radial-gradient(circle at 50% 100%, rgba(0, 255, 150, 0.08), transparent 55%);
-    background-color: #05070a;
-    color: #e5f3ff;
+      radial-gradient(1100px 560px at 14% 0%, rgba(14,165,233,0.07), transparent 58%),
+      radial-gradient(1050px 540px at 86% 10%, rgba(16,185,129,0.06), transparent 60%),
+      radial-gradient(900px 520px at 50% 100%, rgba(2,132,199,0.05), transparent 62%),
+      linear-gradient(180deg, #f3f6fb 0%, #eef2f6 55%, #e9eef4 100%);
+
+    color: rgba(15, 23, 42, 0.90);
   }
 
   .mvx--compact{
@@ -120,15 +129,16 @@ const VISION_LONG =
 
   .mvx__header{
     text-align: center;
-    margin-bottom: 2.2rem;
+    margin-bottom: 2.1rem;
   }
 
   .mvx__title{
     margin: 0 0 0.55rem;
-    font-size: clamp(1.9rem, 3vw, 2.35rem);
-    font-weight: 900;
+    font-size: clamp(1.85rem, 3vw, 2.35rem);
+    font-weight: 950;
     letter-spacing: -0.5px;
-    background: linear-gradient(90deg, #4fdfff, #00e083);
+
+    background: linear-gradient(90deg, #0284c7, #0f766e);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
@@ -136,40 +146,54 @@ const VISION_LONG =
   .mvx__subtitle{
     margin: 0 auto;
     max-width: 760px;
-    color: rgba(200, 220, 245, 0.92);
-    line-height: 1.6;
+    color: rgba(15, 23, 42, 0.66);
+    line-height: 1.7;
     font-size: 1.02rem;
   }
 
   .mvx__grid{
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 1.6rem;
+    gap: 1.25rem;
   }
 
   .mvx__card{
     position: relative;
     padding: 1.55rem 1.45rem;
     border-radius: 22px;
-    background:
-      radial-gradient(circle at 0% 0%, rgba(0,255,200,0.14), transparent 60%),
-      radial-gradient(circle at 100% 100%, rgba(0,160,255,0.12), transparent 60%),
-      rgba(8, 16, 24, 0.86);
-    border: 1px solid rgba(148, 255, 230, 0.20);
-    backdrop-filter: blur(14px) saturate(180%);
+
+    background: rgba(255, 255, 255, 0.86);
+    border: 1px solid rgba(15, 23, 42, 0.10);
+    backdrop-filter: blur(14px) saturate(160%);
+
     box-shadow:
-      0 0 26px rgba(0, 0, 0, 0.62),
-      0 0 54px rgba(0, 255, 200, 0.10);
+      0 18px 55px rgba(2, 6, 23, 0.10),
+      0 2px 12px rgba(2, 6, 23, 0.05);
+
     transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
     overflow: hidden;
   }
 
+  .mvx__card::before{
+    content:"";
+    position:absolute;
+    inset:-2px;
+    border-radius: 24px;
+    background:
+      radial-gradient(55% 65% at 18% 18%, rgba(14,165,233,0.08), transparent 62%),
+      radial-gradient(55% 65% at 85% 85%, rgba(16,185,129,0.07), transparent 64%);
+    opacity: 0.35;
+    pointer-events:none;
+  }
+
+  .mvx__card > *{ position: relative; z-index: 1; }
+
   .mvx__card:hover{
-    transform: translateY(-4px);
-    border-color: rgba(148, 255, 230, 0.34);
+    transform: translateY(-3px);
+    border-color: rgba(2,132,199,0.16);
     box-shadow:
-      0 0 30px rgba(0, 0, 0, 0.70),
-      0 0 70px rgba(0, 255, 200, 0.18);
+      0 22px 70px rgba(2, 6, 23, 0.12),
+      0 6px 18px rgba(2, 6, 23, 0.06);
   }
 
   .mvx__cardHead{
@@ -180,16 +204,24 @@ const VISION_LONG =
   }
 
   .mvx__icon{
-    width: 42px;
-    height: 42px;
+    width: 44px;
+    height: 44px;
     border-radius: 14px;
     display: grid;
     place-items: center;
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.10);
-    box-shadow: 0 0 18px rgba(0, 255, 200, 0.10);
-    color: #cfefff;
+
+    background: rgba(15, 23, 42, 0.03);
+    border: 1px solid rgba(15, 23, 42, 0.10);
+
+    color: rgba(15, 23, 42, 0.86);
     font-size: 1.35rem;
+  }
+
+  /* Gradiente sobrio al icono (firma visual, no neón) */
+  .mvx__icon i{
+    background: linear-gradient(180deg, #0284c7, #0f766e);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
   }
 
   .mvx__headText{
@@ -201,24 +233,26 @@ const VISION_LONG =
   .mvx__cardTitle{
     margin: 0;
     font-size: 1.35rem;
-    font-weight: 900;
+    font-weight: 950;
     letter-spacing: -0.2px;
+    color: rgba(15, 23, 42, 0.92);
   }
 
   .mvx__pill{
     font-size: 0.78rem;
-    font-weight: 900;
+    font-weight: 950;
     padding: 0.22rem 0.55rem;
     border-radius: 999px;
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.10);
-    color: rgba(220, 240, 255, 0.88);
+
+    background: rgba(15, 23, 42, 0.04);
+    border: 1px solid rgba(15, 23, 42, 0.10);
+    color: rgba(15, 23, 42, 0.72);
   }
 
   .mvx__short{
     margin: 0 0 0.95rem;
-    color: rgba(214, 230, 255, 0.96);
-    line-height: 1.65;
+    color: rgba(15, 23, 42, 0.70);
+    line-height: 1.75;
     font-size: 1.02rem;
   }
 
@@ -233,13 +267,14 @@ const VISION_LONG =
     font-size: 0.82rem;
     padding: 0.30rem 0.62rem;
     border-radius: 999px;
-    background: rgba(255,255,255,0.05);
-    border: 1px solid rgba(0, 255, 200, 0.18);
-    color: rgba(214, 240, 255, 0.92);
+
+    background: rgba(255,255,255,0.78);
+    border: 1px solid rgba(15, 23, 42, 0.10);
+    color: rgba(15, 23, 42, 0.72);
   }
 
   .mvx__details{
-    border-top: 1px solid rgba(255,255,255,0.08);
+    border-top: 1px solid rgba(15, 23, 42, 0.10);
     padding-top: 0.9rem;
   }
 
@@ -250,19 +285,34 @@ const VISION_LONG =
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
-    font-weight: 900;
-    color: rgba(220, 245, 255, 0.92);
+
+    font-weight: 950;
+    color: rgba(15, 23, 42, 0.86);
     user-select: none;
     outline: none;
+    border-radius: 12px;
+    padding: 0.55rem 0.65rem;
+
+    transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
   }
 
-  /* Oculta el marcador por defecto en algunos browsers */
+  /* Oculta el marcador por defecto */
   .mvx__details summary::-webkit-details-marker{
     display: none;
   }
 
+  .mvx__summary:hover{
+    background: rgba(15, 23, 42, 0.03);
+    transform: translateY(-1px);
+  }
+
+  .mvx__summary:focus-visible{
+    outline: 2px solid rgba(2,132,199,0.22);
+    outline-offset: 2px;
+  }
+
   .mvx__chev{
-    opacity: 0.8;
+    opacity: 0.75;
     transform: translateY(-1px);
     transition: transform 150ms ease;
   }
@@ -273,14 +323,15 @@ const VISION_LONG =
 
   .mvx__long{
     margin: 0.85rem 0 0;
-    color: rgba(198, 216, 242, 0.95);
-    line-height: 1.7;
+    color: rgba(15, 23, 42, 0.68);
+    line-height: 1.75;
     font-size: 0.98rem;
   }
 
   .mvx--compact .mvx__title{
     font-size: clamp(1.55rem, 2.8vw, 2.0rem);
   }
+
   .mvx--compact .mvx__subtitle{
     font-size: 0.98rem;
   }
@@ -291,9 +342,17 @@ const VISION_LONG =
       border-radius: 20px;
     }
     .mvx__icon{
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       border-radius: 13px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .mvx__card,
+    .mvx__summary,
+    .mvx__chev{
+      transition: none !important;
     }
   }
 </style>

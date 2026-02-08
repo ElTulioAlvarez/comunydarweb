@@ -21,16 +21,259 @@ const contactEmail = "eltulioalvarez@gmail.com";
     />
 
     <style>
-      html, body {
+      /* =========================================================
+         TERMS & CONDITIONS (LIGHT / PREMIUM / NOT TOO LIGHT)
+         - Fondo “slate” suave con halos sutiles
+         - Cards claras con borde tenue
+         - Acentos azul/teal moderados (sin neón)
+         - Tipografía y legibilidad primero
+         ========================================================= */
+
+      :root{
+        --bg-0: #eef2f6;
+        --bg-1: #e8edf4;
+
+        --text: rgba(15, 23, 42, 0.92);
+        --muted: rgba(15, 23, 42, 0.68);
+        --muted2: rgba(15, 23, 42, 0.58);
+
+        --card: rgba(255, 255, 255, 0.86);
+        --border: rgba(15, 23, 42, 0.10);
+
+        --shadow1: 0 18px 60px rgba(2, 6, 23, 0.10);
+        --shadow2: 0 2px 12px rgba(2, 6, 23, 0.05);
+
+        --accentA: rgba(2, 132, 199, 1); /* azul sobrio */
+        --accentB: rgba(15, 118, 110, 1); /* teal sobrio */
+        --link: rgba(2, 132, 199, 0.95);
+
+        --radius: 18px;
+      }
+
+      html, body{
         margin: 0;
         padding: 0;
         width: 100%;
         min-height: 100vh;
-        background: #000;
-        color: white;
-        font-family: sans-serif;
+        background:
+          radial-gradient(1200px 640px at 18% 0%, rgba(2,132,199,0.08), transparent 58%),
+          radial-gradient(1100px 620px at 82% 10%, rgba(16,185,129,0.07), transparent 60%),
+          radial-gradient(900px 540px at 50% 100%, rgba(2,132,199,0.06), transparent 62%),
+          linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 100%);
+        color: var(--text);
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
       }
-      * { box-sizing: border-box; }
+
+      *{ box-sizing: border-box; }
+
+      /* Mantén todo dentro del main consistente con Navbar fijo */
+      .tc{
+        min-height: 100vh;
+        padding-top: 5.75rem; /* ajusta si tu Navbar tiene otra altura */
+      }
+
+      /* HERO */
+      .tc-hero{
+        position: relative;
+        overflow: hidden;
+        padding: 3.8rem 1.5rem 1.35rem;
+      }
+
+      .tc-hero::before{
+        content:"";
+        position:absolute;
+        inset:0;
+        background:
+          radial-gradient(circle at 20% 20%, rgba(2,132,199,0.14), transparent 62%),
+          radial-gradient(circle at 80% 70%, rgba(15,118,110,0.12), transparent 65%);
+        filter: blur(90px);
+        opacity: 0.65;
+      }
+
+      .tc-hero-inner{
+        position: relative;
+        z-index: 1;
+        max-width: 980px;
+        margin: 0 auto;
+      }
+
+      .tc-kicker{
+        margin: 0 0 0.85rem;
+        display: inline-flex;
+        align-items: center;
+        padding: 0.38rem 0.85rem;
+        border-radius: 999px;
+        background: rgba(255,255,255,0.72);
+        border: 1px solid rgba(15, 23, 42, 0.10);
+        color: rgba(15, 23, 42, 0.72);
+        font-size: 0.92rem;
+        font-weight: 900;
+        letter-spacing: 0.02em;
+      }
+
+      h1{
+        margin: 0;
+        font-size: clamp(2.0rem, 3.1vw, 2.7rem);
+        line-height: 1.12;
+        font-weight: 950;
+        letter-spacing: -0.7px;
+        background: linear-gradient(90deg, var(--accentA), var(--accentB));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .tc-sub{
+        margin-top: 0.95rem;
+        max-width: 92ch;
+        font-size: 1.06rem;
+        line-height: 1.75;
+        color: var(--muted);
+      }
+
+      .tc-meta{
+        margin-top: 1.1rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.55rem;
+        align-items: center;
+        font-size: 0.98rem;
+        color: var(--muted2);
+      }
+
+      .tc-meta .dot{ opacity: 0.45; }
+
+      .tc-link{
+        color: var(--link);
+        text-decoration: none;
+        font-weight: 900;
+      }
+      .tc-link:hover{ text-decoration: underline; }
+
+      /* CARDS */
+      .tc-card{
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 1.25rem 1.45rem;
+
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        backdrop-filter: blur(14px) saturate(160%);
+        box-shadow: var(--shadow1), var(--shadow2);
+      }
+
+      .tc-card + .tc-card{ margin-top: 1rem; }
+
+      h2{
+        margin: 0 0 0.75rem;
+        font-size: 1.22rem;
+        font-weight: 950;
+        letter-spacing: -0.2px;
+        color: rgba(15, 23, 42, 0.92);
+      }
+
+      .tc-h3{
+        margin: 1rem 0 0.35rem;
+        font-size: 1.05rem;
+        font-weight: 950;
+        color: rgba(15, 23, 42, 0.86);
+      }
+
+      p{
+        margin: 0.5rem 0 0.75rem;
+        color: var(--muted);
+        line-height: 1.75;
+      }
+
+      ul{
+        margin: 0.25rem 0 0;
+        padding-left: 1.2rem;
+        color: var(--muted);
+        line-height: 1.75;
+      }
+
+      li{
+        margin: 0.35rem 0;
+      }
+
+      a{
+        color: var(--link);
+      }
+
+      a:hover{
+        text-decoration: underline;
+      }
+
+      /* Nota / callout */
+      .tc-note{
+        margin-top: 0.9rem;
+        padding: 0.95rem 1rem;
+        border-radius: 14px;
+        background: rgba(2,132,199,0.05);
+        border: 1px solid rgba(2,132,199,0.12);
+        color: rgba(15, 23, 42, 0.72);
+      }
+
+      /* Actions */
+      .tc-actions{
+        max-width: 980px;
+        margin: 1.6rem auto 3rem;
+        padding: 0 1.5rem;
+        display: flex;
+        gap: 0.8rem;
+        justify-content: flex-start;
+      }
+
+      .tc-btn{
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.85rem 1.15rem;
+        border-radius: 999px;
+        text-decoration: none;
+        font-weight: 950;
+
+        background: linear-gradient(90deg, rgba(2,132,199,0.92), rgba(15,118,110,0.90));
+        color: rgba(255,255,255,0.96);
+
+        border: 1px solid rgba(255,255,255,0.18);
+        box-shadow: 0 14px 40px rgba(2, 6, 23, 0.12);
+        transition: transform 160ms ease, filter 160ms ease, box-shadow 160ms ease;
+        white-space: nowrap;
+      }
+
+      .tc-btn:hover{
+        transform: translateY(-2px);
+        filter: brightness(1.03);
+        box-shadow: 0 18px 55px rgba(2, 6, 23, 0.14);
+      }
+
+      .tc-btn.ghost{
+        background: rgba(255,255,255,0.70);
+        color: rgba(15, 23, 42, 0.88);
+        border: 1px solid rgba(15, 23, 42, 0.12);
+        box-shadow: 0 10px 32px rgba(2, 6, 23, 0.08);
+      }
+
+      .tc-btn.ghost:hover{
+        transform: translateY(-2px);
+        filter: none;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px){
+        .tc-hero{ padding: 3.2rem 1.1rem 1.1rem; }
+        .tc-card{ margin: 0 1rem; padding: 1.15rem 1.15rem; }
+        .tc-card + .tc-card{ margin-top: 0.9rem; }
+        .tc-actions{ flex-direction: column; padding: 0 1rem; }
+        .tc-btn{ width: 100%; }
+      }
+
+      @media (prefers-reduced-motion: reduce){
+        .tc-btn{ transition: none !important; }
+      }
     </style>
   </head>
 
@@ -65,9 +308,9 @@ const contactEmail = "eltulioalvarez@gmail.com";
           <li><strong>Aplicación:</strong> {appName}</li>
           <li><strong>Contacto:</strong> <a href={`mailto:${contactEmail}`}>{contactEmail}</a></li>
         </ul>
-        <p class="tc-note">
+        <div class="tc-note">
           Estos términos aplican a la app móvil y a cualquier interfaz web relacionada con {appName}.
-        </p>
+        </div>
       </section>
 
       <section class="tc-card">
@@ -77,9 +320,9 @@ const contactEmail = "eltulioalvarez@gmail.com";
           administradores de comunidades y prestadores de servicios. Su uso se limita a fines comunitarios, incluyendo:
           avisos, eventos, emergencias, servicios y marketplace (compraventa, trueques y donaciones).
         </p>
-        <p class="tc-note">
+        <div class="tc-note">
           Si tu intención es “postear por postear”, hay miles de opciones. Aquí venimos a reducir riesgos, no a coleccionar likes.
-        </p>
+        </div>
       </section>
 
       <section class="tc-card">
@@ -97,10 +340,10 @@ const contactEmail = "eltulioalvarez@gmail.com";
           Para proteger a la comunidad y reducir fraude, {appName} puede solicitar: <strong>nombre real</strong>, <strong>dirección</strong>,
           <strong>identificación oficial</strong> y <strong>comprobante de domicilio</strong>.
         </p>
-        <p class="tc-note">
+        <div class="tc-note">
           Si la información es falsa, incompleta o inconsistente, podremos negar el registro, suspender o eliminar la cuenta.
           Para detalle del tratamiento de datos, consulta la Política de Privacidad.
-        </p>
+        </div>
       </section>
 
       <section class="tc-card">
@@ -114,9 +357,9 @@ const contactEmail = "eltulioalvarez@gmail.com";
           <li>Solicitar verificación adicional cuando sea necesario para seguridad.</li>
           <li>Elevar cuentas a rol “Servicios” bajo criterios de validación.</li>
         </ul>
-        <p class="tc-note">
+        <div class="tc-note">
           Esta lógica existe por una razón: la seguridad comunitaria se rompe en el momento en que cualquiera entra “porque sí”.
-        </p>
+        </div>
       </section>
 
       <section class="tc-card">
@@ -170,9 +413,9 @@ const contactEmail = "eltulioalvarez@gmail.com";
           <li><strong>Venta/promoción</strong> de actividades ilegales o peligrosas.</li>
           <li>Contenido sexual explícito o explotación, especialmente relacionado con menores.</li>
         </ul>
-        <p class="tc-note">
+        <div class="tc-note">
           Regla simple: si pone en riesgo a la comunidad, se va. Y si eres reincidente, tú también.
-        </p>
+        </div>
       </section>
 
       <section class="tc-card">
@@ -182,9 +425,9 @@ const contactEmail = "eltulioalvarez@gmail.com";
           En situaciones graves (asalto, incendio, violencia, riesgo médico), debes contactar a las autoridades
           y servicios oficiales correspondientes.
         </p>
-        <p class="tc-note">
+        <div class="tc-note">
           Las falsas alarmas o abuso del módulo de emergencias pueden derivar en suspensión inmediata.
-        </p>
+        </div>
       </section>
 
       <section class="tc-card">
@@ -234,9 +477,9 @@ const contactEmail = "eltulioalvarez@gmail.com";
           <li>Suspensión temporal.</li>
           <li>Eliminación definitiva de cuenta.</li>
         </ul>
-        <p class="tc-note">
+        <div class="tc-note">
           Las decisiones pueden ser automatizadas, administrativas o mixtas. Si existe riesgo, priorizamos seguridad.
-        </p>
+        </div>
       </section>
 
       <section class="tc-card">
@@ -246,9 +489,9 @@ const contactEmail = "eltulioalvarez@gmail.com";
           otorgas una licencia no exclusiva, mundial y libre de regalías para alojar, mostrar, reproducir
           y distribuir dicho contenido dentro de la plataforma, únicamente para operar y mejorar el servicio.
         </p>
-        <p class="tc-note">
+        <div class="tc-note">
           Esto no significa que “nos adueñemos” de tus fotos; significa que técnicamente podemos mostrarlas en el feed.
-        </p>
+        </div>
       </section>
 
       <section class="tc-card">
@@ -271,9 +514,9 @@ const contactEmail = "eltulioalvarez@gmail.com";
           <li>Daños indirectos, incidentales o consecuenciales.</li>
           <li>Interrupciones del servicio fuera de control razonable.</li>
         </ul>
-        <p class="tc-note">
+        <div class="tc-note">
           Sí nos tomamos en serio la moderación y prevención de abuso, pero no podemos garantizar el comportamiento de todos.
-        </p>
+        </div>
       </section>
 
       <section class="tc-card">
@@ -311,170 +554,5 @@ const contactEmail = "eltulioalvarez@gmail.com";
     </main>
 
     <Footer />
-
-    <style>
-      .tc {
-        min-height: 100vh;
-      }
-
-      .tc-hero {
-        position: relative;
-        overflow: hidden;
-        padding: 4.25rem 1.5rem 2.25rem;
-      }
-
-      .tc-hero::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background:
-          radial-gradient(circle at 20% 10%, rgba(120, 90, 255, 0.22), transparent 60%),
-          radial-gradient(circle at 80% 80%, rgba(0, 190, 255, 0.20), transparent 65%);
-        filter: blur(110px);
-        opacity: 0.95;
-      }
-
-      .tc-hero-inner {
-        position: relative;
-        z-index: 2;
-        max-width: 980px;
-        margin: 0 auto;
-        margin-top: 30px;
-      }
-
-      .tc-kicker {
-        margin: 0 0 0.75rem;
-        display: inline-flex;
-        align-items: center;
-        padding: 0.35rem 0.75rem;
-        border-radius: 999px;
-        background: rgba(255, 255, 255, 0.06);
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        color: rgba(215, 231, 255, 0.9);
-        font-size: 0.92rem;
-      }
-
-      h1 {
-        margin: 0;
-        font-size: clamp(2rem, 3.2vw, 2.65rem);
-        line-height: 1.15;
-        font-weight: 800;
-        background: linear-gradient(90deg, #6ed2ff, #67ffa1);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-      }
-
-      .tc-sub {
-        margin-top: 0.9rem;
-        opacity: 0.84;
-        max-width: 85ch;
-        font-size: 1.05rem;
-      }
-
-      .tc-meta {
-        margin-top: 1.2rem;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.6rem;
-        align-items: center;
-        opacity: 0.88;
-        font-size: 0.98rem;
-      }
-
-      .tc-meta .dot { opacity: 0.5; }
-
-      .tc-link {
-        color: #7ddfff;
-        text-decoration: none;
-      }
-      .tc-link:hover { text-decoration: underline; }
-
-      .tc-card {
-        max-width: 980px;
-        margin: 0 auto;
-        padding: 1.25rem 1.5rem;
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(255, 255, 255, 0.10);
-        border-radius: 18px;
-        backdrop-filter: blur(12px);
-        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.22);
-      }
-
-      .tc-card + .tc-card { margin-top: 1rem; }
-
-      h2 {
-        margin: 0 0 0.75rem;
-        font-size: 1.25rem;
-        color: #8bc3ff;
-        font-weight: 800;
-      }
-
-      .tc-h3 {
-        margin: 1rem 0 0.35rem;
-        font-size: 1.05rem;
-        font-weight: 800;
-        color: rgba(215, 231, 255, 0.95);
-        opacity: 0.95;
-      }
-
-      p {
-        margin: 0.5rem 0 0.75rem;
-        opacity: 0.92;
-      }
-
-      ul {
-        margin: 0.25rem 0 0;
-        padding-left: 1.2rem;
-      }
-
-      li {
-        margin: 0.35rem 0;
-        opacity: 0.92;
-      }
-
-      a { color: #d7e7ff; }
-
-      .tc-note {
-        opacity: 0.72;
-      }
-
-      .tc-actions {
-        max-width: 980px;
-        margin: 2rem auto 3rem;
-        padding: 0 1.5rem;
-        display: flex;
-        gap: 0.8rem;
-        justify-content: flex-start;
-      }
-
-      .tc-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        padding: 0.8rem 1.1rem;
-        border-radius: 999px;
-        text-decoration: none;
-        font-weight: 800;
-        background: linear-gradient(135deg, #6effc3, #6ecfff);
-        color: #08131c;
-        transition: 0.25s;
-      }
-
-      .tc-btn:hover {
-        transform: translateY(-2px);
-        filter: brightness(1.08);
-      }
-
-      .tc-btn.ghost {
-        background: rgba(255, 255, 255, 0.06);
-        border: 1px solid rgba(255, 255, 255, 0.14);
-        color: #e5e7f7;
-      }
-
-      @media (max-width: 768px) {
-        .tc-actions { flex-direction: column; }
-        .tc-btn { width: 100%; }
-      }
-    </style>
   </body>
 </html>
