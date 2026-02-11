@@ -4,6 +4,7 @@ import heroVideo from "../assets/hero-video.webm";
 
 <section id="inicio" class="hero" aria-label="Hero COMUNYDAR">
   <video
+    id="heroVideo"
     class="video"
     src={heroVideo}
     autoplay
@@ -17,22 +18,170 @@ import heroVideo from "../assets/hero-video.webm";
   <div class="overlay overlay--top" aria-hidden="true"></div>
   <div class="overlay overlay--vignette" aria-hidden="true"></div>
 
+  <!-- Audio control (glass / premium) -->
+  <button
+    id="heroAudioBtn"
+    class="audio-btn"
+    type="button"
+    aria-label="Activar sonido"
+    aria-pressed="false"
+    title="Activar sonido"
+  >
+    <span class="audio-btn__icon" aria-hidden="true">
+      <!-- volume icon -->
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M11 5L6.8 8.2H4a2 2 0 0 0-2 2v3.6a2 2 0 0 0 2 2h2.8L11 19V5z"
+          stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        <path class="wave wave1" d="M15.5 9.2a4.5 4.5 0 0 1 0 5.6"
+          stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        <path class="wave wave2" d="M18 7.2a7.2 7.2 0 0 1 0 9.6"
+          stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+
+      <!-- muted slash (se muestra cuando está muteado) -->
+      <svg class="muted-slash" viewBox="0 0 24 24" fill="none">
+        <path d="M4 4l16 16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+      </svg>
+    </span>
+
+    <span class="audio-btn__text">Sonido</span>
+  </button>
+
   <div class="container">
     <div class="brand">
-      <h1 class="title" aria-label="COMUNYDAR">
-        COMUNYDAR
-      </h1>
+      <h1 class="title" aria-label="COMUNYDAR">COMUNYDAR</h1>
       <div class="accent" aria-hidden="true"></div>
     </div>
   </div>
 </section>
 
+<script is:inline>
+  (() => {
+    const video = document.getElementById("heroVideo");
+    const btn = document.getElementById("heroAudioBtn");
+    if (!video || !btn) return;
+
+    // Estado:
+    // - firstLoopAudioWanted: intentaremos que el primer loop sea con sonido (best effort)
+    // - userMuted: si el usuario decide mutear, respetamos su decisión siempre
+    let firstLoopAudioWanted = true;
+    let userMuted = true; // inicia muteado para permitir autoplay en todos lados
+
+    const setBtnUI = (muted, blocked = false) => {
+      btn.setAttribute("aria-pressed", String(!muted));
+      btn.setAttribute("aria-label", muted ? (blocked ? "Toca para activar sonido" : "Activar sonido") : "Silenciar");
+      btn.setAttribute("title", muted ? (blocked ? "Toca para activar sonido" : "Activar sonido") : "Silenciar");
+      btn.classList.toggle("is-unmuted", !muted);
+      btn.classList.toggle("is-muted", muted);
+      btn.classList.toggle("is-blocked", blocked);
+    };
+
+    const tryEnableAudio = async () => {
+      // Intento best-effort: quitar mute y asegurar volumen
+      video.muted = false;
+      video.volume = 1.0;
+
+      try {
+        // Algunos navegadores requieren play() para aplicar cambio
+        await video.play();
+        userMuted = false;
+        setBtnUI(false, false);
+        return true;
+      } catch (e) {
+        // Autoplay con audio bloqueado: regresamos a mute y marcamos "blocked"
+        video.muted = true;
+        userMuted = true;
+        setBtnUI(true, true);
+        return false;
+      }
+    };
+
+    const forceMute = () => {
+      video.muted = true;
+      userMuted = true;
+      setBtnUI(true, false);
+    };
+
+    const forceUnmute = async () => {
+      const ok = await tryEnableAudio();
+      if (!ok) {
+        // Si sigue bloqueado, al menos el UI indica que necesita interacción (ya hubo click, debería funcionar en la mayoría)
+        // Si un navegador aún bloquea, no hay más magia.
+      }
+    };
+
+    // Inicial UI
+    video.muted = true;
+    setBtnUI(true, false);
+
+    // 1) Intentar sonido en el primer loop (cuando arranca reproducción)
+    // Nota: esto puede fallar por políticas, pero no rompe nada.
+    const onFirstPlay = async () => {
+      if (!firstLoopAudioWanted) return;
+      firstLoopAudioWanted = false;
+
+      // Intento: activar audio al iniciar (best effort)
+      await tryEnableAudio();
+    };
+
+    // 2) Al terminar el primer loop, auto-mute (si el usuario no lo dejó en unmute)
+    const onEnded = () => {
+      // Si está en loop, "ended" no dispara en la mayoría, pero en algunos casos sí.
+      // Lo dejamos por seguridad.
+      if (!userMuted) {
+        // Si el usuario lo dejó con sonido, NO lo tocamos
+        return;
+      }
+      forceMute();
+    };
+
+    // 3) Medida confiable para "fin del primer loop" en loop=true:
+    // Detectamos cuando currentTime baja (se reinicia) -> eso indica nuevo loop.
+    let lastTime = 0;
+    let loopCount = 0;
+
+    const onTimeUpdate = () => {
+      const t = video.currentTime;
+
+      // Detecta wrap de loop: el tiempo vuelve a ser menor que el anterior (re-inicio)
+      if (t + 0.08 < lastTime) {
+        loopCount += 1;
+
+        // Al terminar el primer loop (cuando entra el segundo), auto-mute si el usuario no lo activó explícitamente
+        if (loopCount >= 1) {
+          // Si el usuario no ha optado por dejar sonido, forzamos mute.
+          // Si userMuted ya es false (el usuario activó), respetamos.
+          if (userMuted) forceMute();
+          // Ya no necesitamos seguir contando
+          video.removeEventListener("timeupdate", onTimeUpdate);
+        }
+      }
+
+      lastTime = t;
+    };
+
+    // Interacción del botón
+    btn.addEventListener("click", async () => {
+      if (video.muted) {
+        await forceUnmute();
+      } else {
+        forceMute();
+      }
+    });
+
+    video.addEventListener("play", onFirstPlay, { once: true });
+    video.addEventListener("ended", onEnded);
+    video.addEventListener("timeupdate", onTimeUpdate);
+
+    // Si el usuario tiene reduced motion, opcionalmente podrías mantener mute y/o pausar video.
+    // Aquí solo respetamos animaciones.
+  })();
+</script>
+
 <style>
   /* =========================================================
      HERO MINIMAL PREMIUM (solo COMUNYDAR)
-     - Sin ruido visual
-     - Video cinematic + overlays limpios
-     - Marca centrada con glass sutil
+     + Audio button
      ========================================================= */
 
   .hero{
@@ -50,11 +199,9 @@ import heroVideo from "../assets/hero-video.webm";
     height:100%;
     object-fit: cover;
     transform: scale(1.03);
-    /* Más clean (menos punch) */
     filter: contrast(1.02) saturate(1.02) brightness(0.92);
   }
 
-  /* Overlays minimalistas */
   .overlay{
     position:absolute;
     inset:0;
@@ -62,7 +209,6 @@ import heroVideo from "../assets/hero-video.webm";
     z-index: 1;
   }
 
-  /* Controla legibilidad del texto */
   .overlay--top{
     background: linear-gradient(
       to bottom,
@@ -73,7 +219,6 @@ import heroVideo from "../assets/hero-video.webm";
     mix-blend-mode: multiply;
   }
 
-  /* Vignette suave para “cinema” */
   .overlay--vignette{
     background: radial-gradient(85% 75% at 50% 45%,
       rgba(0,0,0,0.02),
@@ -93,7 +238,6 @@ import heroVideo from "../assets/hero-video.webm";
     place-items: center;
   }
 
-  /* Centro premium: un “halo” glass muy sutil */
   .brand{
     position: relative;
     text-align: center;
@@ -106,7 +250,6 @@ import heroVideo from "../assets/hero-video.webm";
     box-shadow: 0 26px 80px rgba(0,0,0,0.55);
   }
 
-  /* Glow controlado (no neón escandaloso) */
   .brand::before{
     content:"";
     position:absolute;
@@ -129,16 +272,13 @@ import heroVideo from "../assets/hero-video.webm";
     font-size: clamp(2.6rem, 6.2vw, 5.2rem);
     text-transform: uppercase;
 
-    /* Gradiente premium */
     background: linear-gradient(90deg, rgba(79,223,255,1), rgba(0,224,131,0.95));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 
-    /* Micro glow (muy sutil) */
     filter: drop-shadow(0 0 18px rgba(79,223,255,0.14));
   }
 
-  /* Sub-acento minimal: “firma” */
   .accent{
     width: min(220px, 55%);
     height: 2px;
@@ -153,7 +293,105 @@ import heroVideo from "../assets/hero-video.webm";
     opacity: 0.85;
   }
 
-  /* Responsive tweaks */
+  /* ===============================
+     Audio button (glass / premium)
+     =============================== */
+  .audio-btn{
+    position: absolute;
+    z-index: 3;
+    top: 1.05rem;
+    right: 1.05rem;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+
+    padding: 0.58rem 0.85rem;
+    border-radius: 999px;
+
+    border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(0,0,0,0.28);
+    backdrop-filter: blur(12px) saturate(150%);
+
+    color: rgba(255,255,255,0.92);
+    box-shadow:
+      0 12px 40px rgba(0,0,0,0.45),
+      0 2px 10px rgba(0,0,0,0.25);
+
+    cursor: pointer;
+    user-select: none;
+
+    transition: transform .15s ease, background .15s ease, border-color .15s ease, opacity .15s ease;
+  }
+
+  .audio-btn:hover{
+    transform: translateY(-1px);
+    background: rgba(0,0,0,0.34);
+    border-color: rgba(255,255,255,0.22);
+  }
+
+  .audio-btn:active{
+    transform: translateY(0px);
+  }
+
+  .audio-btn:focus-visible{
+    outline: 2px solid rgba(79,223,255,0.55);
+    outline-offset: 3px;
+  }
+
+  .audio-btn__icon{
+    width: 18px;
+    height: 18px;
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+  }
+
+  .audio-btn__icon svg{
+    width: 18px;
+    height: 18px;
+    display: block;
+  }
+
+  .muted-slash{
+    position: absolute;
+    inset: -1px;
+    opacity: 1;
+    transform: scale(1);
+    transition: opacity .15s ease, transform .15s ease;
+  }
+
+  .audio-btn.is-unmuted .muted-slash{
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  .audio-btn__text{
+    font-weight: 900;
+    letter-spacing: 0.2px;
+    font-size: 0.92rem;
+    opacity: 0.95;
+  }
+
+  /* En móvil, el texto se oculta para no estorbar */
+  @media (max-width: 520px){
+    .audio-btn{
+      top: 0.9rem;
+      right: 0.9rem;
+      padding: 0.55rem 0.7rem;
+    }
+    .audio-btn__text{ display:none; }
+  }
+
+  /* Cuando el navegador bloquea autoplay con audio, damos una pista sutil */
+  .audio-btn.is-blocked{
+    animation: pulseHint 1.6s ease-in-out infinite;
+  }
+  @keyframes pulseHint{
+    0%,100%{ box-shadow: 0 12px 40px rgba(0,0,0,0.45), 0 0 0 0 rgba(79,223,255,0.0); }
+    50%{ box-shadow: 0 12px 40px rgba(0,0,0,0.45), 0 0 0 6px rgba(79,223,255,0.10); }
+  }
+
   @media (max-width: 600px){
     .container{
       padding: 6.3rem 1rem 2.5rem;
@@ -174,5 +412,6 @@ import heroVideo from "../assets/hero-video.webm";
 
   @media (prefers-reduced-motion: reduce){
     .video{ transform: none; }
+    .audio-btn.is-blocked{ animation: none; }
   }
 </style>
