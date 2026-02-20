@@ -1,417 +1,354 @@
 ---
+import VideoPlayer from "./VideoPlayer.astro";
 import heroVideo from "../assets/hero-video.webm";
+import heroPoster from "../assets/hero-poster.png";
+import logo from "../assets/logo.png";
 ---
 
-<section id="inicio" class="hero" aria-label="Hero COMUNYDAR">
-  <video
-    id="heroVideo"
-    class="video"
-    src={heroVideo}
-    autoplay
-    muted
-    loop
-    playsinline
-    preload="metadata"
-  ></video>
+<section id="inicio" class="hero" data-hero aria-label="Hero COMUNYDAR">
+  <div class="hero__bg" aria-hidden="true"></div>
+  <div class="hero__noise" aria-hidden="true"></div>
 
-  <!-- Minimal overlays (clean + premium) -->
-  <div class="overlay overlay--top" aria-hidden="true"></div>
-  <div class="overlay overlay--vignette" aria-hidden="true"></div>
+  <div class="hero__container">
+    <!-- LEFT (glass card) -->
+    <div class="heroCard heroCard--left">
+      <div class="heroCard__inner">
+        <div class="hero__brand">
+          <img
+            class="hero__logo"
+            src={logo.src}
+            alt="Logo COMUNYDAR"
+            loading="eager"
+            decoding="async"
+          />
 
-  <!-- Audio control (glass / premium) -->
-  <button
-    id="heroAudioBtn"
-    class="audio-btn"
-    type="button"
-    aria-label="Activar sonido"
-    aria-pressed="false"
-    title="Activar sonido"
-  >
-    <span class="audio-btn__icon" aria-hidden="true">
-      <!-- volume icon -->
-      <svg viewBox="0 0 24 24" fill="none">
-        <path d="M11 5L6.8 8.2H4a2 2 0 0 0-2 2v3.6a2 2 0 0 0 2 2h2.8L11 19V5z"
-          stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-        <path class="wave wave1" d="M15.5 9.2a4.5 4.5 0 0 1 0 5.6"
-          stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-        <path class="wave wave2" d="M18 7.2a7.2 7.2 0 0 1 0 9.6"
-          stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-      </svg>
+          <h1 class="hero__title">COMUNYDAR</h1>
 
-      <!-- muted slash (se muestra cuando está muteado) -->
-      <svg class="muted-slash" viewBox="0 0 24 24" fill="none">
-        <path d="M4 4l16 16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
-      </svg>
-    </span>
+          <p class="hero__desc">
+            Una plataforma moderna para vinculación segura entre personas, con feed, marketplace y eventos.
+            Pensada para comunidades en México y en el mundo.
+          </p>
+        </div>
+      </div>
+    </div>
 
-    <span class="audio-btn__text">Sonido</span>
-  </button>
-
-  <div class="container">
-    <div class="brand">
-      <h1 class="title" aria-label="COMUNYDAR">COMUNYDAR</h1>
-      <div class="accent" aria-hidden="true"></div>
+    <!-- RIGHT (glass card + video) -->
+    <div class="heroCard heroCard--right" aria-label="Video">
+      <div class="heroCard__inner heroCard__inner--media">
+        <div class="playerShell">
+          <VideoPlayer src={heroVideo} poster={heroPoster.src} />
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 <script is:inline>
   (() => {
-    const video = document.getElementById("heroVideo");
-    const btn = document.getElementById("heroAudioBtn");
-    if (!video || !btn) return;
+    const hero = document.querySelector("[data-hero]");
+    if (!hero) return;
 
-    // Estado:
-    // - firstLoopAudioWanted: intentaremos que el primer loop sea con sonido (best effort)
-    // - userMuted: si el usuario decide mutear, respetamos su decisión siempre
-    let firstLoopAudioWanted = true;
-    let userMuted = true; // inicia muteado para permitir autoplay en todos lados
+    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+    if (reduce) {
+      hero.classList.add("is-ready");
+      return;
+    }
 
-    const setBtnUI = (muted, blocked = false) => {
-      btn.setAttribute("aria-pressed", String(!muted));
-      btn.setAttribute("aria-label", muted ? (blocked ? "Toca para activar sonido" : "Activar sonido") : "Silenciar");
-      btn.setAttribute("title", muted ? (blocked ? "Toca para activar sonido" : "Activar sonido") : "Silenciar");
-      btn.classList.toggle("is-unmuted", !muted);
-      btn.classList.toggle("is-muted", muted);
-      btn.classList.toggle("is-blocked", blocked);
-    };
-
-    const tryEnableAudio = async () => {
-      // Intento best-effort: quitar mute y asegurar volumen
-      video.muted = false;
-      video.volume = 1.0;
-
-      try {
-        // Algunos navegadores requieren play() para aplicar cambio
-        await video.play();
-        userMuted = false;
-        setBtnUI(false, false);
-        return true;
-      } catch (e) {
-        // Autoplay con audio bloqueado: regresamos a mute y marcamos "blocked"
-        video.muted = true;
-        userMuted = true;
-        setBtnUI(true, true);
-        return false;
-      }
-    };
-
-    const forceMute = () => {
-      video.muted = true;
-      userMuted = true;
-      setBtnUI(true, false);
-    };
-
-    const forceUnmute = async () => {
-      const ok = await tryEnableAudio();
-      if (!ok) {
-        // Si sigue bloqueado, al menos el UI indica que necesita interacción (ya hubo click, debería funcionar en la mayoría)
-        // Si un navegador aún bloquea, no hay más magia.
-      }
-    };
-
-    // Inicial UI
-    video.muted = true;
-    setBtnUI(true, false);
-
-    // 1) Intentar sonido en el primer loop (cuando arranca reproducción)
-    // Nota: esto puede fallar por políticas, pero no rompe nada.
-    const onFirstPlay = async () => {
-      if (!firstLoopAudioWanted) return;
-      firstLoopAudioWanted = false;
-
-      // Intento: activar audio al iniciar (best effort)
-      await tryEnableAudio();
-    };
-
-    // 2) Al terminar el primer loop, auto-mute (si el usuario no lo dejó en unmute)
-    const onEnded = () => {
-      // Si está en loop, "ended" no dispara en la mayoría, pero en algunos casos sí.
-      // Lo dejamos por seguridad.
-      if (!userMuted) {
-        // Si el usuario lo dejó con sonido, NO lo tocamos
-        return;
-      }
-      forceMute();
-    };
-
-    // 3) Medida confiable para "fin del primer loop" en loop=true:
-    // Detectamos cuando currentTime baja (se reinicia) -> eso indica nuevo loop.
-    let lastTime = 0;
-    let loopCount = 0;
-
-    const onTimeUpdate = () => {
-      const t = video.currentTime;
-
-      // Detecta wrap de loop: el tiempo vuelve a ser menor que el anterior (re-inicio)
-      if (t + 0.08 < lastTime) {
-        loopCount += 1;
-
-        // Al terminar el primer loop (cuando entra el segundo), auto-mute si el usuario no lo activó explícitamente
-        if (loopCount >= 1) {
-          // Si el usuario no ha optado por dejar sonido, forzamos mute.
-          // Si userMuted ya es false (el usuario activó), respetamos.
-          if (userMuted) forceMute();
-          // Ya no necesitamos seguir contando
-          video.removeEventListener("timeupdate", onTimeUpdate);
-        }
-      }
-
-      lastTime = t;
-    };
-
-    // Interacción del botón
-    btn.addEventListener("click", async () => {
-      if (video.muted) {
-        await forceUnmute();
-      } else {
-        forceMute();
-      }
+    // Deja que pinte el DOM y luego entra (para que se perciba)
+    requestAnimationFrame(() => {
+      setTimeout(() => hero.classList.add("is-ready"), 220);
     });
-
-    video.addEventListener("play", onFirstPlay, { once: true });
-    video.addEventListener("ended", onEnded);
-    video.addEventListener("timeupdate", onTimeUpdate);
-
-    // Si el usuario tiene reduced motion, opcionalmente podrías mantener mute y/o pausar video.
-    // Aquí solo respetamos animaciones.
   })();
 </script>
 
 <style>
-  /* =========================================================
-     HERO MINIMAL PREMIUM (solo COMUNYDAR)
-     + Audio button
-     ========================================================= */
+  :root{
+    --c-blue: #0063bc;
+    --c-green:#00b393;
+    --c-gray:#cecece;
+    --c-dark:#373737;
+
+    /* glass iOS */
+    --glass: rgba(255,255,255,0.52);
+    --glass-strong: rgba(255,255,255,0.62);
+    --stroke: rgba(15, 23, 42, 0.14);
+    --stroke-soft: rgba(255,255,255,0.28);
+
+    --shadow: 0 24px 70px rgba(0,0,0,0.16);
+    --shadow-soft: 0 14px 44px rgba(0,0,0,0.12);
+
+    --radius: 26px;
+  }
 
   .hero{
     position: relative;
-    width: 100%;
     min-height: 100vh;
+    width: 100%;
     overflow: hidden;
-    background: #070915;
+    background: var(--c-gray);
+    color: var(--c-dark);
   }
 
-  .video{
-    position:absolute;
-    inset:0;
-    width:100%;
-    height:100%;
-    object-fit: cover;
-    transform: scale(1.03);
-    filter: contrast(1.02) saturate(1.02) brightness(0.92);
-  }
-
-  .overlay{
+  /* Fondo con “profundidad” */
+  .hero__bg{
     position:absolute;
     inset:0;
     pointer-events:none;
-    z-index: 1;
+    background:
+      radial-gradient(900px 520px at 18% 20%, rgba(0,99,188,0.22), transparent 60%),
+      radial-gradient(820px 520px at 82% 65%, rgba(0,179,147,0.18), transparent 62%),
+      radial-gradient(700px 420px at 60% 15%, rgba(0,99,188,0.10), transparent 58%),
+      radial-gradient(760px 460px at 40% 85%, rgba(0,179,147,0.10), transparent 62%);
+    opacity: 0.55;
+    transform: scale(1.06);
+    filter: blur(10px);
+    transition:
+      opacity 1100ms cubic-bezier(.2,.8,.2,1),
+      transform 1400ms cubic-bezier(.2,.8,.2,1),
+      filter 1200ms cubic-bezier(.2,.8,.2,1);
   }
 
-  .overlay--top{
-    background: linear-gradient(
-      to bottom,
-      rgba(0,0,0,0.55) 0%,
-      rgba(0,0,0,0.20) 38%,
-      rgba(0,0,0,0.48) 100%
-    );
+  .hero__noise{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    opacity: 0;
     mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
+    background-size: 240px 240px;
+    transition: opacity 900ms cubic-bezier(.2,.8,.2,1);
   }
 
-  .overlay--vignette{
-    background: radial-gradient(85% 75% at 50% 45%,
-      rgba(0,0,0,0.02),
-      rgba(0,0,0,0.55) 78%
-    );
+  .hero.is-ready .hero__bg{
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
   }
 
-  .container{
+  .hero.is-ready .hero__noise{
+    opacity: 0.085;
+  }
+
+  .hero__container{
     position: relative;
-    z-index: 2;
-    max-width: 1200px;
+    z-index: 1;
+    max-width: 90%;
     margin: 0 auto;
-    padding: 7.5rem 1.2rem 4rem;
+    padding: 6.2rem 1.2rem 3.2rem;
     min-height: 100vh;
 
     display: grid;
-    place-items: center;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 1.6rem;
+    align-items: center;
+    justify-content: space-between;
   }
 
-  .brand{
+  /* =========================
+     Glass Cards (iOS style)
+     ========================= */
+  .heroCard{
+    border-radius: var(--radius);
+    background: linear-gradient(180deg, var(--glass-strong), var(--glass));
+    border: 1px solid var(--stroke);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
     position: relative;
-    text-align: center;
-    padding: 1.1rem 1.35rem;
-    border-radius: 22px;
+    overflow: hidden;
 
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(255,255,255,0.10);
-    backdrop-filter: blur(14px) saturate(160%);
-    box-shadow: 0 26px 80px rgba(0,0,0,0.55);
+    /* entrada (más notoria) */
+    opacity: 0;
+    transform: translateY(42px) scale(0.975);
+    filter: blur(12px);
+    transition:
+      opacity 980ms cubic-bezier(.2,.8,.2,1),
+      transform 1180ms cubic-bezier(.2,.8,.2,1),
+      filter 980ms cubic-bezier(.2,.8,.2,1);
+    will-change: opacity, transform, filter;
   }
 
-  .brand::before{
+  /* Halo/shine iOS */
+  .heroCard::before{
     content:"";
     position:absolute;
-    inset: -14px;
-    border-radius: 28px;
+    inset:-2px;
+    border-radius: calc(var(--radius) + 2px);
     background:
-      radial-gradient(55% 65% at 25% 25%, rgba(79,223,255,0.18), transparent 60%),
-      radial-gradient(55% 65% at 75% 75%, rgba(0,224,131,0.14), transparent 62%);
-    filter: blur(18px);
-    opacity: 0.85;
+      radial-gradient(70% 60% at 18% 10%, rgba(255,255,255,0.55), transparent 62%),
+      radial-gradient(60% 60% at 90% 92%, rgba(0,179,147,0.12), transparent 65%),
+      radial-gradient(60% 60% at 12% 88%, rgba(0,99,188,0.12), transparent 66%);
+    opacity: 0.72;
     pointer-events:none;
-    z-index: -1;
   }
 
-  .title{
-    margin: 0;
-    font-weight: 950;
-    letter-spacing: -1.4px;
-    line-height: 1;
-    font-size: clamp(2.6rem, 6.2vw, 5.2rem);
-    text-transform: uppercase;
-
-    background: linear-gradient(90deg, rgba(79,223,255,1), rgba(0,224,131,0.95));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-
-    filter: drop-shadow(0 0 18px rgba(79,223,255,0.14));
-  }
-
-  .accent{
-    width: min(220px, 55%);
-    height: 2px;
-    margin: 0.85rem auto 0;
+  /* borde superior tipo “edge light” */
+  .heroCard::after{
+    content:"";
+    position:absolute;
+    left: 12px;
+    right: 12px;
+    top: 10px;
+    height: 1px;
     border-radius: 999px;
     background: linear-gradient(90deg,
-      rgba(79,223,255,0),
-      rgba(79,223,255,0.85),
-      rgba(0,224,131,0.85),
-      rgba(79,223,255,0)
+      rgba(255,255,255,0),
+      rgba(255,255,255,0.55),
+      rgba(255,255,255,0)
     );
-    opacity: 0.85;
+    opacity: 0.55;
+    pointer-events:none;
   }
 
-  /* ===============================
-     Audio button (glass / premium)
-     =============================== */
-  .audio-btn{
-    position: absolute;
-    z-index: 3;
-    top: 1.05rem;
-    right: 1.05rem;
-
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
-
-    padding: 0.58rem 0.85rem;
-    border-radius: 999px;
-
-    border: 1px solid rgba(255,255,255,0.16);
-    background: rgba(0,0,0,0.28);
-    backdrop-filter: blur(12px) saturate(150%);
-
-    color: rgba(255,255,255,0.92);
-    box-shadow:
-      0 12px 40px rgba(0,0,0,0.45),
-      0 2px 10px rgba(0,0,0,0.25);
-
-    cursor: pointer;
-    user-select: none;
-
-    transition: transform .15s ease, background .15s ease, border-color .15s ease, opacity .15s ease;
-  }
-
-  .audio-btn:hover{
-    transform: translateY(-1px);
-    background: rgba(0,0,0,0.34);
-    border-color: rgba(255,255,255,0.22);
-  }
-
-  .audio-btn:active{
-    transform: translateY(0px);
-  }
-
-  .audio-btn:focus-visible{
-    outline: 2px solid rgba(79,223,255,0.55);
-    outline-offset: 3px;
-  }
-
-  .audio-btn__icon{
-    width: 18px;
-    height: 18px;
+  .heroCard__inner{
     position: relative;
-    display: inline-grid;
-    place-items: center;
+    z-index: 1;
+    padding: 1.6rem 1.55rem;
   }
 
-  .audio-btn__icon svg{
-    width: 18px;
-    height: 18px;
-    display: block;
+  .heroCard__inner--media{
+    padding: 1.1rem; /* para que el video se “asiente” como tarjeta iOS */
   }
 
-  .muted-slash{
-    position: absolute;
-    inset: -1px;
+  .heroCard--left{ transition-delay: 140ms; }
+  .heroCard--right{ transition-delay: 320ms; }
+
+  .hero.is-ready .heroCard{
     opacity: 1;
-    transform: scale(1);
-    transition: opacity .15s ease, transform .15s ease;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
   }
 
-  .audio-btn.is-unmuted .muted-slash{
-    opacity: 0;
-    transform: scale(0.96);
+  /* Micro-parallax (desktop) */
+  @media (hover:hover) and (pointer:fine){
+    .heroCard{
+      transition:
+        opacity 980ms cubic-bezier(.2,.8,.2,1),
+        transform 1180ms cubic-bezier(.2,.8,.2,1),
+        filter 980ms cubic-bezier(.2,.8,.2,1),
+        box-shadow 220ms ease;
+    }
+    .hero.is-ready .heroCard:hover{
+      transform: translateY(-4px) scale(1.005);
+      box-shadow: 0 30px 86px rgba(0,0,0,0.18);
+    }
   }
 
-  .audio-btn__text{
-    font-weight: 900;
-    letter-spacing: 0.2px;
-    font-size: 0.92rem;
-    opacity: 0.95;
+  /* =========================
+     Brand content
+     ========================= */
+  .hero__brand{
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    align-items: center;
+    text-align: center;
   }
 
-  /* En móvil, el texto se oculta para no estorbar */
+  .hero__logo{
+    width: 240px;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 14px 30px rgba(0,0,0,0.18));
+    transform: translateY(0) scale(0.985);
+    transition: transform 900ms cubic-bezier(.2,.8,.2,1);
+  }
+
+  .hero.is-ready .hero__logo{
+    transform: translateY(0) scale(1);
+  }
+
+  .hero__title{
+    margin: 0;
+    font-weight: 1000;
+    letter-spacing: -1.6px;
+    line-height: 1;
+    font-size: clamp(2.55rem, 5.6vw, 5.0rem);
+    text-transform: uppercase;
+    background: linear-gradient(90deg, rgba(0,99,188,1), rgba(0,179,147,0.98));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 10px 26px rgba(0,0,0,0.12));
+  }
+
+  .hero__desc{
+    margin: 0.15rem 0 0;
+    max-width: 58ch;
+    font-size: 1.08rem;
+    line-height: 1.6;
+    color: rgba(25, 25, 25, 0.82);
+    font-weight: 850;
+  }
+
+  /* =========================
+     Video shell
+     ========================= */
+  .playerShell{
+    border-radius: 20px;
+    background: rgba(0, 0, 0, 0.62);
+    border: 1px solid rgba(255,255,255,0.12);
+    backdrop-filter: blur(16px) saturate(160%);
+    box-shadow: var(--shadow-soft);
+    overflow: hidden;
+  }
+
+  .playerShell :global(media-video-layout){
+    --video-controls-bg: rgba(43, 43, 43, 0.74);
+    --video-controls-color: rgba(255, 255, 255, 0.92);
+    --video-border: rgba(55,55,55,0.16);
+    --video-focus: rgba(0,179,147,0.25);
+    --video-brand: var(--c-blue);
+  }
+
+  .playerShell :global(media-player:not([data-playing])) :global(.vds-controls),
+  .playerShell :global(media-player:not([data-playing])) :global(.vds-controls-group),
+  .playerShell :global(media-player:not([data-playing])) :global(.vds-controls-overlay){
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+  }
+
+  .playerShell:hover :global(.vds-controls),
+  .playerShell:hover :global(.vds-controls-group),
+  .playerShell:hover :global(.vds-controls-overlay){
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+  }
+
+  /* =========================
+     Responsive
+     ========================= */
+  @media (max-width: 980px){
+    .hero__container{
+      grid-template-columns: 1fr;
+      gap: 1.1rem;
+      align-items: start;
+      padding-top: 5.6rem;
+      min-height: auto;
+    }
+
+    .heroCard__inner{ padding: 1.35rem 1.2rem; }
+    .heroCard__inner--media{ padding: 0.95rem; }
+  }
+
   @media (max-width: 520px){
-    .audio-btn{
-      top: 0.9rem;
-      right: 0.9rem;
-      padding: 0.55rem 0.7rem;
+    .hero__container{
+      padding-left: 1rem;
+      padding-right: 1rem;
     }
-    .audio-btn__text{ display:none; }
+    .hero__logo{ width: 190px; }
+    .hero__desc{ font-size: 1.0rem; }
   }
 
-  /* Cuando el navegador bloquea autoplay con audio, damos una pista sutil */
-  .audio-btn.is-blocked{
-    animation: pulseHint 1.6s ease-in-out infinite;
-  }
-  @keyframes pulseHint{
-    0%,100%{ box-shadow: 0 12px 40px rgba(0,0,0,0.45), 0 0 0 0 rgba(79,223,255,0.0); }
-    50%{ box-shadow: 0 12px 40px rgba(0,0,0,0.45), 0 0 0 6px rgba(79,223,255,0.10); }
-  }
-
-  @media (max-width: 600px){
-    .container{
-      padding: 6.3rem 1rem 2.5rem;
-    }
-    .brand{
-      padding: 0.95rem 1.05rem;
-      border-radius: 20px;
-    }
-    .title{
-      letter-spacing: -1.0px;
-      font-size: clamp(2.15rem, 10vw, 3.15rem);
-    }
-    .accent{
-      margin-top: 0.65rem;
-      width: min(200px, 60%);
-    }
-  }
-
+  /* Reduced motion */
   @media (prefers-reduced-motion: reduce){
-    .video{ transform: none; }
-    .audio-btn.is-blocked{ animation: none; }
+    .hero__bg, .hero__noise, .heroCard{
+      opacity: 1 !important;
+      transform: none !important;
+      filter: none !important;
+      transition: none !important;
+    }
+    .hero__logo{ transition: none !important; transform: none !important; }
   }
 </style>

@@ -4,35 +4,40 @@ const { title = "COMUNYDAR" } = Astro.props;
 
 <html lang="es">
   <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="https://cdn.vidstack.io/player/theme.css" />
+    <link rel="stylesheet" href="https://cdn.vidstack.io/player/video.css" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>{title}</title>
+    <title>{title}</title>
 
-  <!-- Reset -->
-  <style>
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      min-height: 100vh;
-      background: #000;
-      color: white;
-      font-family: sans-serif;
-    }
-    * {
-      box-sizing: border-box;
-    }
-  </style>
+    <!-- Reset -->
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        min-height: 100vh;
+        background: #000;
+        color: white;
+        font-family: sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+    </style>
 
-  <!-- Íconos Phosphor (regular + light). Los usamos en varias páginas y componentes. -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web/src/regular/style.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web/src/light/style.css">
-
-
-
-</head>
-
+    <!-- Íconos Phosphor (regular + light). Los usamos en varias páginas y componentes. -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web/src/regular/style.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web/src/light/style.css"
+    />
+  </head>
 
   <body>
     <slot />
