@@ -1,0 +1,1673 @@
+---
+const brandName = "COMUN-Y-DAR";
+
+const phoneDisplay = "55 2691 6373";
+const phoneHref = "tel:+525526916373";
+
+const email = "administrador@comuny-dar.com";
+const emailHref = `mailto:${email}?subject=${encodeURIComponent("Quiero información sobre COMUN-Y-DAR")}`;
+
+const website = "https://www.comuny-dar.com";
+const pwaUrl = "https://comunydar-portal.vercel.app";
+
+const facebookUrl = "https://www.facebook.com/profile.php?id=61588563868519";
+const instagramUrl = "https://www.instagram.com/comunydar";
+
+const whatsappText = encodeURIComponent(
+  "Hola, quiero más información sobre COMUN-Y-DAR para integrar mi comunidad.",
+);
+const whatsappUrl = `https://wa.me/525526916373?text=${whatsappText}`;
+
+const quickActions = [
+  {
+    label: "WhatsApp",
+    detail: "Respuesta rápida",
+    href: whatsappUrl,
+    icon: "ph-whatsapp-logo",
+    variant: "primary",
+    external: true,
+  },
+  {
+    label: "Llamar",
+    detail: phoneDisplay,
+    href: phoneHref,
+    icon: "ph-phone-call",
+    variant: "default",
+    external: false,
+  },
+  {
+    label: "Correo",
+    detail: email,
+    href: emailHref,
+    icon: "ph-envelope-simple",
+    variant: "default",
+    external: false,
+  },
+  {
+    label: "Sitio web",
+    detail: "comuny-dar.com",
+    href: website,
+    icon: "ph-globe-hemisphere-west",
+    variant: "default",
+    external: true,
+  },
+  {
+    label: "Facebook",
+    detail: "Página oficial",
+    href: facebookUrl,
+    icon: "ph-facebook-logo",
+    variant: "social",
+    external: true,
+  },
+  {
+    label: "Instagram",
+    detail: "@comunydar",
+    href: instagramUrl,
+    icon: "ph-instagram-logo",
+    variant: "social",
+    external: true,
+  },
+];
+
+const modules = [
+  {
+    title: "Comunicación ordenada",
+    text: "Avisos, publicaciones y mensajes importantes sin perderse entre cientos de notificaciones.",
+    icon: "ph-megaphone",
+  },
+  {
+    title: "Intercambios y donaciones",
+    text: "Trueque, donación, compra y venta dentro de una comunidad con contexto y confianza.",
+    icon: "ph-arrows-left-right",
+  },
+  {
+    title: "Servicios de la comunidad",
+    text: "Técnicos, profesionales, comercios y oficios cercanos para resolver necesidades reales.",
+    icon: "ph-toolbox",
+  },
+  {
+    title: "Eventos y actividades",
+    text: "Convocatorias, reuniones, campañas, torneos, talleres y actividades comunitarias.",
+    icon: "ph-calendar-check",
+  },
+  {
+    title: "Apoyo mutuo",
+    text: "Solicitudes, emergencias, colaboración vecinal y redes de ayuda mejor organizadas.",
+    icon: "ph-hand-heart",
+  },
+  {
+    title: "Convenios y beneficios",
+    text: "Oportunidades comerciales y beneficios colectivos para integrantes de la comunidad.",
+    icon: "ph-handshake",
+  },
+];
+
+const sectors = [
+  {
+    title: "Condominios",
+    text: "Vecinos, administración, seguridad y mantenimiento en un mismo espacio.",
+    image: "/microweb/a6083c0396.png",
+    tag: "Vecinos",
+  },
+  {
+    title: "Escuelas y universidades",
+    text: "Familias, alumnos, docentes y comunidad escolar con mejor vinculación.",
+    image: "/microweb/9e6756a764.png",
+    tag: "Educación",
+  },
+  {
+    title: "Comunidades deportivas",
+    text: "Equipos, clubes, torneos, eventos y beneficios para integrantes.",
+    image: "/microweb/9076c428d4.png",
+    tag: "Deporte",
+  },
+  {
+    title: "Comunidades médicas",
+    text: "Profesionales, servicios, comunicación y redes de apoyo sectorizadas.",
+    image: "/microweb/0067c3c39e.png",
+    tag: "Salud",
+  },
+  {
+    title: "Tercera edad",
+    text: "Acompañamiento, actividades, servicios y apoyo comunitario confiable.",
+    image: "/microweb/4e3d96f2a9.png",
+    tag: "Bienestar",
+  },
+  {
+    title: "Comunidades artísticas",
+    text: "Promoción, eventos, colaboración, servicios y oportunidades para creadores.",
+    image: "/microweb/d440594b39.png",
+    tag: "Cultura",
+  },
+];
+
+const steps = [
+  "Definimos tu tipo de comunidad y objetivo principal.",
+  "Configuramos módulos, roles y forma de participación.",
+  "Invitamos a los integrantes con una ruta clara de adopción.",
+  "Activamos comunicación, servicios, eventos e intercambios.",
+];
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>{brandName} | Tarjeta digital</title>
+
+    <meta
+      name="description"
+      content="Tarjeta digital de COMUN-Y-DAR: plataforma de vinculación comunitaria para comunicación, servicios, intercambios, eventos y beneficios colectivos."
+    />
+
+    <meta name="theme-color" content="#0063bc" />
+
+    <meta
+      property="og:title"
+      content={`${brandName} | Tu comunidad conectada y organizada`}
+    />
+    <meta
+      property="og:description"
+      content="Conecta, organiza y fortalece tu comunidad con comunicación, servicios, intercambios, eventos y beneficios reales."
+    />
+    <meta property="og:image" content="/microweb/hero.jpeg" />
+    <meta property="og:type" content="website" />
+
+    <link rel="icon" href="/logo.png" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web/src/regular/style.css"
+    />
+  </head>
+
+  <body>
+    <main class="page-shell">
+      <div class="ambient ambient-one" aria-hidden="true"></div>
+      <div class="ambient ambient-two" aria-hidden="true"></div>
+
+      <section class="hero-card" aria-label="Tarjeta digital de COMUN-Y-DAR">
+        <div class="hero-media">
+          <img
+            src="/microweb/hero.jpeg"
+            alt="Personas conectando dentro de una comunidad organizada"
+            loading="eager"
+          />
+
+          <div class="media-overlay"></div>
+
+          <a
+            class="back-link"
+            href="/"
+            aria-label="Volver a la landing principal"
+          >
+            <i class="ph ph-arrow-left" aria-hidden="true"></i>
+            Landing
+          </a>
+        </div>
+
+        <div
+          class="quick-actions-panel"
+          aria-label="Accesos directos de COMUN-Y-DAR"
+        >
+          <p class="quick-actions-title">Accesos directos</p>
+
+          <div class="action-grid">
+            {
+              quickActions.map((action) => (
+                <a
+                  class:list={[
+                    "action-card",
+                    action.variant === "primary" && "is-primary",
+                    action.variant === "social" && "is-social",
+                  ]}
+                  href={action.href}
+                  target={action.external ? "_blank" : undefined}
+                  rel={action.external ? "noreferrer" : undefined}
+                >
+                  <i class={`ph ${action.icon}`} aria-hidden="true"></i>
+
+                  <span>
+                    <strong>{action.label}</strong>
+                    <small>{action.detail}</small>
+                  </span>
+                </a>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="hero-content">
+          <div class="brand-block">
+            <span class="logo-wrap">
+              <img src="/logo.png" alt="Logo COMUN-Y-DAR" />
+            </span>
+
+            <div>
+              <p class="eyebrow">Tarjeta digital oficial</p>
+              <h1>{brandName}</h1>
+            </div>
+          </div>
+
+          <p class="headline">
+            Tu comunidad conectada, organizada y con beneficios reales.
+          </p>
+
+          <p class="intro">
+            Plataforma para vincular vecinos, familias, escuelas, empresas,
+            clubes y organizaciones mediante comunicación ordenada, servicios,
+            intercambios, eventos y apoyo comunitario.
+          </p>
+
+          <div class="trust-row" aria-label="Características principales">
+            <span>
+              <i class="ph ph-shield-check" aria-hidden="true"></i>
+              Comunidad organizada
+            </span>
+
+            <span>
+              <i class="ph ph-users-three" aria-hidden="true"></i>
+              Vinculación real
+            </span>
+
+            <span>
+              <i class="ph ph-sparkle" aria-hidden="true"></i>
+              Beneficios colectivos
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section compact" aria-labelledby="que-es">
+        <p class="section-kicker">Qué resuelve</p>
+
+        <h2 id="que-es">Menos ruido. Más orden, participación y confianza.</h2>
+
+        <p>
+          COMUN-Y-DAR convierte una comunidad dispersa en un espacio digital
+          donde los avisos, servicios, necesidades, oportunidades y actividades
+          tienen estructura. No reemplaza la vida comunitaria: la vuelve más
+          fácil de coordinar.
+        </p>
+      </section>
+
+      <section class="section" aria-labelledby="modulos">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Módulos principales</p>
+            <h2 id="modulos">
+              Todo lo importante de tu comunidad en un solo lugar.
+            </h2>
+          </div>
+
+          <a
+            class="mini-cta"
+            href={whatsappUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Pedir información
+            <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="modules-grid">
+          {
+            modules.map((module) => (
+              <article class="module-card">
+                <span class="icon-badge">
+                  <i class={`ph ${module.icon}`} aria-hidden="true"></i>
+                </span>
+
+                <h3>{module.title}</h3>
+                <p>{module.text}</p>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="section sectors-section" aria-labelledby="sectores">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Dónde aplica</p>
+            <h2 id="sectores">
+              Una plataforma adaptable a distintas comunidades.
+            </h2>
+          </div>
+
+          <p class="head-copy">
+            La lógica es simple: donde hay personas, comunicación, servicios y
+            necesidades compartidas, hay oportunidad de vinculación.
+          </p>
+        </div>
+
+        <div class="carousel-toolbar" aria-label="Controles del carrusel">
+          <button
+            class="carousel-button"
+            type="button"
+            data-carousel-prev
+            aria-label="Ver sectores anteriores"
+          >
+            <i class="ph ph-arrow-left" aria-hidden="true"></i>
+          </button>
+
+          <button
+            class="carousel-button"
+            type="button"
+            data-carousel-next
+            aria-label="Ver más sectores"
+          >
+            <i class="ph ph-arrow-right" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <div class="sectors-carousel-shell">
+          <div
+            class="sectors-carousel"
+            data-sectors-carousel
+            aria-label="Carrusel de comunidades donde aplica COMUN-Y-DAR"
+          >
+            {
+              sectors.map((sector) => (
+                <article class="sector-card">
+                  <img
+                    src={sector.image}
+                    alt={`COMUN-Y-DAR para ${sector.title}`}
+                    loading="lazy"
+                  />
+
+                  <div class="sector-overlay"></div>
+
+                  <div class="sector-content">
+                    <span>{sector.tag}</span>
+                    <h3>{sector.title}</h3>
+                    <p>{sector.text}</p>
+                  </div>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <section class="split-section" aria-labelledby="como-funciona">
+        <div class="split-copy">
+          <p class="section-kicker">Cómo se integra</p>
+
+          <h2 id="como-funciona">
+            Arranque claro, sin complicarle la vida a tu comunidad.
+          </h2>
+
+          <p>
+            La implementación se plantea de forma gradual: primero se entiende
+            la comunidad, después se configuran los módulos correctos y
+            finalmente se invita a los integrantes con una ruta sencilla de uso.
+          </p>
+        </div>
+
+        <ol class="steps-list">
+          {
+            steps.map((step, index) => (
+              <li>
+                <span>{String(index + 1).padStart(2, "0")}</span>
+                <p>{step}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <section class="cta-card" aria-label="Solicitar información">
+        <div>
+          <p class="section-kicker">Integra tu comunidad</p>
+
+          <h2>¿Quieres activar COMUN-Y-DAR en tu comunidad?</h2>
+
+          <p>
+            Hablemos y definimos qué módulos, roles y beneficios convienen para
+            tu condominio, escuela, colonia, empresa, club u organización.
+          </p>
+        </div>
+
+        <div class="cta-actions">
+          <a
+            class="cta-primary"
+            href={whatsappUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <i class="ph ph-whatsapp-logo" aria-hidden="true"></i>
+            Solicitar información
+          </a>
+
+          <a
+            class="cta-secondary"
+            href={pwaUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Abrir plataforma
+          </a>
+        </div>
+      </section>
+
+      <footer class="micro-footer">
+        <div>
+          <strong>{brandName}</strong>
+          <span>Conectando personas. Construyendo comunidad.</span>
+        </div>
+
+        <nav aria-label="Enlaces finales">
+          <a
+            href={facebookUrl}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Facebook de COMUN-Y-DAR"
+          >
+            <i class="ph ph-facebook-logo" aria-hidden="true"></i>
+          </a>
+
+          <a
+            href={instagramUrl}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Instagram de COMUN-Y-DAR"
+          >
+            <i class="ph ph-instagram-logo" aria-hidden="true"></i>
+          </a>
+
+          <a href={emailHref} aria-label="Enviar correo a COMUN-Y-DAR">
+            <i class="ph ph-envelope-simple" aria-hidden="true"></i>
+          </a>
+
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="WhatsApp de COMUN-Y-DAR"
+          >
+            <i class="ph ph-whatsapp-logo" aria-hidden="true"></i>
+          </a>
+        </nav>
+      </footer>
+    </main>
+
+    <a
+      class="floating-whatsapp"
+      href={whatsappUrl}
+      target="_blank"
+      rel="noreferrer"
+      aria-label="Contactar por WhatsApp"
+    >
+      <i class="ph ph-whatsapp-logo" aria-hidden="true"></i>
+    </a>
+
+    <script is:inline>
+      const carousel = document.querySelector("[data-sectors-carousel]");
+      const prevButton = document.querySelector("[data-carousel-prev]");
+      const nextButton = document.querySelector("[data-carousel-next]");
+
+      const getScrollAmount = () => {
+        if (!carousel) return 320;
+
+        const firstCard = carousel.querySelector(".sector-card");
+        if (!firstCard) return 320;
+
+        const carouselStyles = window.getComputedStyle(carousel);
+        const gap = Number.parseFloat(carouselStyles.columnGap || carouselStyles.gap || "0");
+
+        return firstCard.getBoundingClientRect().width + gap;
+      };
+
+      prevButton?.addEventListener("click", () => {
+        carousel?.scrollBy({
+          left: -getScrollAmount(),
+          behavior: "smooth",
+        });
+      });
+
+      nextButton?.addEventListener("click", () => {
+        carousel?.scrollBy({
+          left: getScrollAmount(),
+          behavior: "smooth",
+        });
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  :root {
+    --blue: #0063bc;
+    --blue-2: #0a7ce0;
+    --green: #00b393;
+    --green-2: #22d3b6;
+    --dark: #07131f;
+    --dark-2: #0c1c2d;
+    --text: #ecf8ff;
+    --muted: rgba(236, 248, 255, 0.72);
+    --soft: rgba(236, 248, 255, 0.1);
+    --border: rgba(236, 248, 255, 0.14);
+    --card: rgba(255, 255, 255, 0.085);
+    --shadow: 0 30px 90px rgba(0, 0, 0, 0.35);
+    --radius-xl: 34px;
+    --radius-lg: 24px;
+    --radius-md: 18px;
+    color-scheme: dark;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family:
+      Inter,
+      ui-sans-serif,
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      sans-serif;
+    background:
+      radial-gradient(
+        circle at 12% 0%,
+        rgba(0, 99, 188, 0.42),
+        transparent 34rem
+      ),
+      radial-gradient(
+        circle at 90% 12%,
+        rgba(0, 179, 147, 0.28),
+        transparent 32rem
+      ),
+      linear-gradient(135deg, #06111d 0%, #0a1828 46%, #06111d 100%);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font: inherit;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  .page-shell {
+    position: relative;
+    width: min(1180px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 32px 0 44px;
+  }
+
+  .ambient {
+    position: fixed;
+    width: 320px;
+    height: 320px;
+    border-radius: 999px;
+    filter: blur(24px);
+    opacity: 0.22;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .ambient-one {
+    left: -80px;
+    top: 18%;
+    background: var(--blue);
+  }
+
+  .ambient-two {
+    right: -120px;
+    bottom: 8%;
+    background: var(--green);
+  }
+
+  .hero-card,
+  .section,
+  .split-section,
+  .cta-card,
+  .micro-footer {
+    border: 1px solid var(--border);
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.11),
+      rgba(255, 255, 255, 0.055)
+    );
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(18px) saturate(150%);
+  }
+
+  .hero-card {
+    display: grid;
+    grid-template-columns: minmax(330px, 0.92fr) minmax(0, 1.08fr);
+    grid-template-areas:
+      "media content"
+      "actions content";
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+  }
+
+  .hero-media {
+    position: relative;
+    grid-area: media;
+    min-height: 430px;
+    overflow: hidden;
+  }
+
+  .hero-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(1.04) contrast(1.02);
+  }
+
+  .media-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(7, 19, 31, 0.1), rgba(7, 19, 31, 0.78)),
+      radial-gradient(
+        circle at 50% 30%,
+        transparent 0%,
+        rgba(7, 19, 31, 0.38) 72%
+      );
+  }
+
+  .back-link {
+    position: absolute;
+    top: 22px;
+    left: 22px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.7rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(7, 19, 31, 0.56);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.88rem;
+    font-weight: 850;
+    backdrop-filter: blur(12px);
+    transition:
+      transform 160ms ease,
+      background 160ms ease;
+  }
+
+  .back-link:hover {
+    transform: translateY(-2px);
+    background: rgba(7, 19, 31, 0.72);
+  }
+
+  .quick-actions-panel {
+    grid-area: actions;
+    padding: 1rem;
+    background:
+      radial-gradient(
+        circle at 20% 10%,
+        rgba(0, 179, 147, 0.2),
+        transparent 18rem
+      ),
+      linear-gradient(135deg, rgba(4, 21, 34, 0.94), rgba(8, 36, 54, 0.92));
+    border-top: 1px solid rgba(255, 255, 255, 0.105);
+  }
+
+  .quick-actions-title {
+    margin: 0 0 0.75rem;
+    color: rgba(236, 248, 255, 0.78);
+    font-size: 0.76rem;
+    font-weight: 950;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .action-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.72rem;
+  }
+
+  .action-card {
+    display: flex;
+    align-items: center;
+    gap: 0.72rem;
+    min-height: 72px;
+    padding: 0.85rem;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.078);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    transition:
+      transform 160ms ease,
+      border-color 160ms ease,
+      background 160ms ease;
+  }
+
+  .action-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(34, 211, 182, 0.42);
+    background: rgba(255, 255, 255, 0.11);
+  }
+
+  .action-card i {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 auto;
+    border-radius: 15px;
+    background: rgba(0, 179, 147, 0.13);
+    color: var(--green-2);
+    font-size: 1.36rem;
+  }
+
+  .action-card strong,
+  .action-card small {
+    display: block;
+  }
+
+  .action-card strong {
+    font-size: 0.95rem;
+    line-height: 1.1;
+  }
+
+  .action-card small {
+    max-width: 16ch;
+    overflow: hidden;
+    color: rgba(236, 248, 255, 0.62);
+    font-size: 0.76rem;
+    line-height: 1.25;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .action-card.is-primary {
+    background: linear-gradient(135deg, var(--green), #18c4a6);
+    color: #042018;
+    border-color: rgba(255, 255, 255, 0.18);
+    box-shadow: 0 18px 36px rgba(0, 179, 147, 0.18);
+  }
+
+  .action-card.is-primary i {
+    background: rgba(255, 255, 255, 0.22);
+    color: #042018;
+  }
+
+  .action-card.is-primary small {
+    color: rgba(4, 32, 24, 0.72);
+  }
+
+  .action-card.is-social {
+    background: linear-gradient(
+      135deg,
+      rgba(0, 99, 188, 0.22),
+      rgba(0, 179, 147, 0.1)
+    );
+  }
+
+  .hero-content {
+    position: relative;
+    grid-area: content;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 690px;
+    padding: clamp(2rem, 5vw, 4.25rem);
+  }
+
+  .hero-content::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(
+        circle at 20% 18%,
+        rgba(0, 179, 147, 0.16),
+        transparent 24rem
+      ),
+      radial-gradient(
+        circle at 84% 80%,
+        rgba(0, 99, 188, 0.22),
+        transparent 26rem
+      );
+    pointer-events: none;
+  }
+
+  .hero-content > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .brand-block {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .logo-wrap {
+    display: grid;
+    place-items: center;
+    width: 78px;
+    height: 78px;
+    flex: 0 0 auto;
+    border-radius: 24px;
+    background: linear-gradient(
+      135deg,
+      rgba(0, 99, 188, 0.96),
+      rgba(0, 179, 147, 0.92)
+    );
+    box-shadow: 0 18px 42px rgba(0, 179, 147, 0.18);
+  }
+
+  .logo-wrap img {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+    border-radius: 18px;
+  }
+
+  .eyebrow,
+  .section-kicker {
+    margin: 0;
+    color: var(--green-2);
+    font-size: 0.78rem;
+    font-weight: 950;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  h1,
+  h2,
+  h3,
+  p {
+    margin-top: 0;
+  }
+
+  h1 {
+    margin-bottom: 0;
+    font-size: clamp(2.2rem, 5vw, 4.4rem);
+    line-height: 0.94;
+    font-weight: 950;
+    letter-spacing: -0.07em;
+  }
+
+  .headline {
+    max-width: 12ch;
+    margin-bottom: 1.1rem;
+    font-size: clamp(2.25rem, 4.8vw, 4.7rem);
+    line-height: 0.94;
+    font-weight: 950;
+    letter-spacing: -0.075em;
+  }
+
+  .intro {
+    max-width: 58ch;
+    margin-bottom: 1.6rem;
+    color: var(--muted);
+    font-size: 1.07rem;
+    line-height: 1.75;
+  }
+
+  .trust-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .trust-row span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    padding: 0.48rem 0.68rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.072);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    color: rgba(236, 248, 255, 0.74);
+    font-size: 0.78rem;
+    font-weight: 800;
+  }
+
+  .section,
+  .split-section,
+  .cta-card,
+  .micro-footer {
+    margin-top: 20px;
+    border-radius: var(--radius-xl);
+    padding: clamp(1.25rem, 3vw, 2rem);
+  }
+
+  .section.compact {
+    padding: clamp(1.5rem, 3.2vw, 2.35rem);
+  }
+
+  .section.compact p:last-child {
+    max-width: 84ch;
+    margin-bottom: 0;
+  }
+
+  .section h2,
+  .split-section h2,
+  .cta-card h2 {
+    max-width: 740px;
+    margin: 0.45rem 0 0.8rem;
+    font-size: clamp(1.85rem, 3.2vw, 3.15rem);
+    line-height: 1;
+    font-weight: 950;
+    letter-spacing: -0.06em;
+  }
+
+  .section p,
+  .split-section p,
+  .cta-card p {
+    color: var(--muted);
+    line-height: 1.72;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1.4rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .head-copy {
+    max-width: 400px;
+    margin-bottom: 0.5rem;
+  }
+
+  .mini-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.48rem;
+    flex: 0 0 auto;
+    padding: 0.76rem 1rem;
+    border-radius: 999px;
+    background: rgba(0, 179, 147, 0.12);
+    border: 1px solid rgba(0, 179, 147, 0.28);
+    color: var(--green-2);
+    font-weight: 900;
+  }
+
+  .modules-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+
+  .module-card {
+    min-height: 218px;
+    padding: 1.15rem;
+    border-radius: var(--radius-lg);
+    background: rgba(255, 255, 255, 0.072);
+    border: 1px solid rgba(255, 255, 255, 0.105);
+    transition:
+      transform 160ms ease,
+      border-color 160ms ease;
+  }
+
+  .module-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(34, 211, 182, 0.28);
+  }
+
+  .icon-badge {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 1rem;
+    border-radius: 16px;
+    background: linear-gradient(
+      135deg,
+      rgba(0, 99, 188, 0.35),
+      rgba(0, 179, 147, 0.22)
+    );
+    color: var(--green-2);
+    font-size: 1.45rem;
+  }
+
+  .module-card h3 {
+    margin-bottom: 0.45rem;
+    font-size: 1.04rem;
+    font-weight: 950;
+    letter-spacing: -0.02em;
+  }
+
+  .module-card p {
+    margin-bottom: 0;
+    font-size: 0.92rem;
+  }
+
+  .sectors-section {
+    overflow: hidden;
+  }
+
+  .carousel-toolbar {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.6rem;
+    margin: -0.25rem 0 1rem;
+  }
+
+  .carousel-button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--green-2);
+    font-size: 1.2rem;
+    transition:
+      transform 160ms ease,
+      background 160ms ease,
+      border-color 160ms ease;
+  }
+
+  .carousel-button:hover {
+    transform: translateY(-2px);
+    border-color: rgba(34, 211, 182, 0.35);
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .sectors-carousel-shell {
+    position: relative;
+    margin-inline: calc(clamp(1.25rem, 3vw, 2rem) * -1);
+    padding-inline: clamp(1.25rem, 3vw, 2rem);
+  }
+
+  .sectors-carousel-shell::before,
+  .sectors-carousel-shell::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 48px;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .sectors-carousel-shell::before {
+    left: 0;
+    background: linear-gradient(90deg, rgba(8, 20, 32, 0.95), transparent);
+  }
+
+  .sectors-carousel-shell::after {
+    right: 0;
+    background: linear-gradient(270deg, rgba(8, 20, 32, 0.95), transparent);
+  }
+
+  .sectors-carousel {
+    display: flex;
+    gap: 0.9rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: clamp(1.25rem, 3vw, 2rem);
+    padding: 0.15rem 0 0.75rem;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(34, 211, 182, 0.5) rgba(255, 255, 255, 0.08);
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .sectors-carousel::-webkit-scrollbar {
+    height: 9px;
+  }
+
+  .sectors-carousel::-webkit-scrollbar-track {
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .sectors-carousel::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: rgba(34, 211, 182, 0.5);
+  }
+
+  .sector-card {
+    position: relative;
+    flex: 0 0 calc((100% - 1.8rem) / 3);
+    min-height: 286px;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    background: rgba(255, 255, 255, 0.07);
+    isolation: isolate;
+    scroll-snap-align: start;
+  }
+
+  .sector-card img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.03);
+    transition: transform 220ms ease;
+    z-index: -2;
+  }
+
+  .sector-card:hover img {
+    transform: scale(1.08);
+  }
+
+  .sector-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(6, 17, 29, 0.12), rgba(6, 17, 29, 0.86)),
+      radial-gradient(
+        circle at 20% 10%,
+        rgba(0, 179, 147, 0.18),
+        transparent 60%
+      );
+    z-index: -1;
+  }
+
+  .sector-content {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 1.15rem;
+  }
+
+  .sector-content span {
+    display: inline-flex;
+    width: fit-content;
+    margin-bottom: 0.55rem;
+    padding: 0.32rem 0.55rem;
+    border-radius: 999px;
+    background: rgba(0, 179, 147, 0.16);
+    border: 1px solid rgba(34, 211, 182, 0.28);
+    color: var(--green-2);
+    font-size: 0.72rem;
+    font-weight: 950;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .sector-content h3 {
+    margin-bottom: 0.35rem;
+    font-size: 1.28rem;
+    font-weight: 950;
+    letter-spacing: -0.04em;
+  }
+
+  .sector-content p {
+    margin-bottom: 0;
+    color: rgba(236, 248, 255, 0.76);
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .split-section {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(320px, 1.05fr);
+    gap: 1.25rem;
+    align-items: center;
+  }
+
+  .split-copy p:last-child {
+    max-width: 64ch;
+    margin-bottom: 0;
+  }
+
+  .steps-list {
+    display: grid;
+    gap: 0.8rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .steps-list li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.85rem;
+    align-items: center;
+    padding: 0.9rem;
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.105);
+  }
+
+  .steps-list span {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 16px;
+    background: rgba(0, 99, 188, 0.2);
+    color: var(--green-2);
+    font-size: 0.85rem;
+    font-weight: 950;
+  }
+
+  .steps-list p {
+    margin: 0;
+    font-weight: 760;
+  }
+
+  .cta-card {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5rem;
+    align-items: center;
+    background:
+      radial-gradient(
+        circle at 20% 20%,
+        rgba(34, 211, 182, 0.2),
+        transparent 24rem
+      ),
+      linear-gradient(
+        135deg,
+        rgba(0, 99, 188, 0.28),
+        rgba(255, 255, 255, 0.065)
+      );
+  }
+
+  .cta-card p {
+    max-width: 72ch;
+    margin-bottom: 0;
+  }
+
+  .cta-actions {
+    display: grid;
+    gap: 0.72rem;
+    min-width: 260px;
+  }
+
+  .cta-primary,
+  .cta-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: 52px;
+    padding: 0.9rem 1rem;
+    border-radius: 999px;
+    font-weight: 950;
+  }
+
+  .cta-primary {
+    background: linear-gradient(135deg, var(--green), var(--green-2));
+    color: #042018;
+    box-shadow: 0 18px 36px rgba(0, 179, 147, 0.18);
+  }
+
+  .cta-secondary {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: rgba(236, 248, 255, 0.88);
+  }
+
+  .micro-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-block: 1.15rem;
+    color: rgba(236, 248, 255, 0.72);
+    box-shadow: none;
+  }
+
+  .micro-footer strong,
+  .micro-footer span {
+    display: block;
+  }
+
+  .micro-footer strong {
+    color: var(--text);
+    letter-spacing: -0.02em;
+  }
+
+  .micro-footer span {
+    margin-top: 0.15rem;
+    font-size: 0.88rem;
+  }
+
+  .micro-footer nav {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .micro-footer nav a,
+  .floating-whatsapp {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: var(--green-2);
+    font-size: 1.25rem;
+  }
+
+  .floating-whatsapp {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    width: 58px;
+    height: 58px;
+    background: linear-gradient(135deg, var(--green), var(--green-2));
+    color: #042018;
+    border: 0;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.34);
+    z-index: 20;
+  }
+
+  @media (max-width: 1080px) {
+    .hero-card {
+      grid-template-columns: minmax(300px, 0.95fr) minmax(0, 1.05fr);
+    }
+
+    .action-card {
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      min-height: 102px;
+    }
+
+    .action-card small {
+      max-width: 14ch;
+    }
+
+    .sector-card {
+      flex-basis: calc((100% - 0.9rem) / 2);
+    }
+  }
+
+  @media (max-width: 980px) {
+    .page-shell {
+      width: min(100% - 22px, 760px);
+      padding-top: 12px;
+    }
+
+    .hero-card {
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        "media"
+        "actions"
+        "content";
+    }
+
+    .hero-media {
+      min-height: 320px;
+    }
+
+    .hero-content {
+      min-height: auto;
+      padding: 1.35rem;
+    }
+
+    .headline {
+      max-width: 11ch;
+    }
+
+    .modules-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .split-section {
+      grid-template-columns: 1fr;
+    }
+
+    .section-head,
+    .cta-card {
+      align-items: stretch;
+      flex-direction: column;
+    }
+
+    .cta-actions {
+      min-width: 0;
+    }
+
+    .action-card {
+      flex-direction: row;
+      align-items: center;
+      min-height: 76px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .page-shell {
+      width: min(100% - 16px, 520px);
+      padding-bottom: 88px;
+    }
+
+    .hero-card,
+    .section,
+    .split-section,
+    .cta-card,
+    .micro-footer {
+      border-radius: 24px;
+    }
+
+    .hero-media {
+      min-height: 245px;
+    }
+
+    .back-link {
+      top: 14px;
+      left: 14px;
+    }
+
+    .quick-actions-panel {
+      padding: 0.85rem;
+    }
+
+    .action-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.62rem;
+    }
+
+    .action-card {
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      min-height: 104px;
+      padding: 0.78rem;
+      border-radius: 18px;
+    }
+
+    .action-card i {
+      width: 38px;
+      height: 38px;
+      border-radius: 14px;
+      font-size: 1.26rem;
+    }
+
+    .action-card strong {
+      font-size: 0.9rem;
+    }
+
+    .action-card small {
+      max-width: 13ch;
+      font-size: 0.72rem;
+    }
+
+    .brand-block {
+      align-items: flex-start;
+      gap: 0.85rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .logo-wrap {
+      width: 62px;
+      height: 62px;
+      border-radius: 20px;
+    }
+
+    .logo-wrap img {
+      width: 46px;
+      height: 46px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      letter-spacing: -0.055em;
+    }
+
+    .headline {
+      max-width: 100%;
+      font-size: clamp(2.2rem, 14vw, 3.35rem);
+    }
+
+    .intro {
+      font-size: 1rem;
+    }
+
+    .modules-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.62rem;
+    }
+
+    .module-card {
+      min-height: 190px;
+      padding: 0.88rem;
+      border-radius: 18px;
+    }
+
+    .icon-badge {
+      width: 40px;
+      height: 40px;
+      margin-bottom: 0.75rem;
+      border-radius: 14px;
+      font-size: 1.25rem;
+    }
+
+    .module-card h3 {
+      font-size: 0.92rem;
+      line-height: 1.15;
+    }
+
+    .module-card p {
+      font-size: 0.78rem;
+      line-height: 1.45;
+    }
+
+    .carousel-toolbar {
+      justify-content: flex-start;
+      margin-top: 0.25rem;
+    }
+
+    .sectors-carousel-shell {
+      margin-inline: -1rem;
+      padding-inline: 1rem;
+    }
+
+    .sectors-carousel {
+      gap: 0.75rem;
+      scroll-padding-inline: 1rem;
+    }
+
+    .sector-card {
+      flex-basis: 82%;
+      min-height: 255px;
+    }
+
+    .sector-content {
+      padding: 1rem;
+    }
+
+    .sector-content h3 {
+      font-size: 1.18rem;
+    }
+
+    .sector-content p {
+      font-size: 0.84rem;
+    }
+
+    .section,
+    .split-section,
+    .cta-card {
+      padding: 1rem;
+    }
+
+    .section h2,
+    .split-section h2,
+    .cta-card h2 {
+      font-size: clamp(1.85rem, 11vw, 2.55rem);
+    }
+
+    .steps-list li {
+      align-items: flex-start;
+    }
+
+    .micro-footer {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .floating-whatsapp {
+      right: 16px;
+      bottom: 16px;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .action-card {
+      min-height: 96px;
+      padding: 0.68rem;
+    }
+
+    .action-card i {
+      width: 34px;
+      height: 34px;
+      font-size: 1.12rem;
+    }
+
+    .action-card strong {
+      font-size: 0.82rem;
+    }
+
+    .action-card small {
+      max-width: 11ch;
+      font-size: 0.68rem;
+    }
+
+    .module-card {
+      min-height: 178px;
+      padding: 0.72rem;
+    }
+
+    .module-card h3 {
+      font-size: 0.84rem;
+    }
+
+    .module-card p {
+      font-size: 0.72rem;
+    }
+
+    .sector-card {
+      flex-basis: 88%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      scroll-behavior: auto !important;
+      transition: none !important;
+    }
+  }
+</style>
