@@ -187,6 +187,7 @@ const steps = [
     <main class="page-shell">
       <div class="ambient ambient-one" aria-hidden="true"></div>
       <div class="ambient ambient-two" aria-hidden="true"></div>
+      <div class="ambient ambient-three" aria-hidden="true"></div>
 
       <section class="hero-card" aria-label="Tarjeta digital de COMUN-Y-DAR">
         <div class="hero-media">
@@ -544,19 +545,34 @@ const steps = [
     --blue: #0063bc;
     --blue-2: #0a7ce0;
     --green: #00b393;
-    --green-2: #22d3b6;
-    --dark: #07131f;
-    --dark-2: #0c1c2d;
-    --text: #ecf8ff;
-    --muted: rgba(236, 248, 255, 0.72);
-    --soft: rgba(236, 248, 255, 0.1);
-    --border: rgba(236, 248, 255, 0.14);
-    --card: rgba(255, 255, 255, 0.085);
-    --shadow: 0 30px 90px rgba(0, 0, 0, 0.35);
+    --green-2: #18c4a6;
+    --yellow: #f2c230;
+    --yellow-2: #ffd85a;
+
+    --white: #c9c9c9;
+    --white-soft: #d6d6d6;
+    --white-warm: #d1d1c8;
+
+    --ink: #102235;
+    --ink-2: #183753;
+    --muted: rgba(16, 34, 53, 0.72);
+
+    --surface: rgba(201, 201, 201, 0.86);
+    --surface-strong: rgba(201, 201, 201, 0.96);
+    --surface-soft: rgba(201, 201, 201, 0.58);
+
+    --border: rgba(0, 99, 188, 0.18);
+    --border-green: rgba(0, 179, 147, 0.26);
+    --border-yellow: rgba(242, 194, 48, 0.34);
+
+    --shadow: 0 28px 80px rgba(16, 34, 53, 0.18);
+    --shadow-soft: 0 14px 34px rgba(16, 34, 53, 0.12);
+
     --radius-xl: 34px;
     --radius-lg: 24px;
     --radius-md: 18px;
-    color-scheme: dark;
+
+    color-scheme: light;
   }
 
   * {
@@ -579,18 +595,11 @@ const steps = [
       "Segoe UI",
       sans-serif;
     background:
-      radial-gradient(
-        circle at 12% 0%,
-        rgba(0, 99, 188, 0.42),
-        transparent 34rem
-      ),
-      radial-gradient(
-        circle at 90% 12%,
-        rgba(0, 179, 147, 0.28),
-        transparent 32rem
-      ),
-      linear-gradient(135deg, #06111d 0%, #0a1828 46%, #06111d 100%);
-    color: var(--text);
+      radial-gradient(circle at 10% 0%, rgba(0, 99, 188, 0.22), transparent 30rem),
+      radial-gradient(circle at 90% 8%, rgba(0, 179, 147, 0.2), transparent 30rem),
+      radial-gradient(circle at 55% 100%, rgba(242, 194, 48, 0.24), transparent 32rem),
+      linear-gradient(135deg, var(--white) 0%, var(--white-soft) 42%, var(--white-warm) 100%);
+    color: var(--ink);
     -webkit-font-smoothing: antialiased;
   }
 
@@ -617,25 +626,31 @@ const steps = [
 
   .ambient {
     position: fixed;
-    width: 320px;
-    height: 320px;
+    width: 340px;
+    height: 340px;
     border-radius: 999px;
-    filter: blur(24px);
-    opacity: 0.22;
+    filter: blur(34px);
+    opacity: 0.26;
     pointer-events: none;
     z-index: -1;
   }
 
   .ambient-one {
-    left: -80px;
-    top: 18%;
+    left: -90px;
+    top: 12%;
     background: var(--blue);
   }
 
   .ambient-two {
     right: -120px;
-    bottom: 8%;
+    top: 18%;
     background: var(--green);
+  }
+
+  .ambient-three {
+    left: 35%;
+    bottom: -120px;
+    background: var(--yellow);
   }
 
   .hero-card,
@@ -644,11 +659,9 @@ const steps = [
   .cta-card,
   .micro-footer {
     border: 1px solid var(--border);
-    background: linear-gradient(
-      135deg,
-      rgba(255, 255, 255, 0.11),
-      rgba(255, 255, 255, 0.055)
-    );
+    background:
+      linear-gradient(135deg, rgba(201, 201, 201, 0.96), rgba(201, 201, 201, 0.76)),
+      radial-gradient(circle at 12% 0%, rgba(255, 216, 90, 0.22), transparent 18rem);
     box-shadow: var(--shadow);
     backdrop-filter: blur(18px) saturate(150%);
   }
@@ -668,25 +681,22 @@ const steps = [
     grid-area: media;
     min-height: 430px;
     overflow: hidden;
+    background: var(--blue);
   }
 
   .hero-media img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    filter: saturate(1.04) contrast(1.02);
+    filter: saturate(1.08) contrast(1.02);
   }
 
   .media-overlay {
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(180deg, rgba(7, 19, 31, 0.1), rgba(7, 19, 31, 0.78)),
-      radial-gradient(
-        circle at 50% 30%,
-        transparent 0%,
-        rgba(7, 19, 31, 0.38) 72%
-      );
+      linear-gradient(180deg, rgba(0, 99, 188, 0.02), rgba(0, 99, 188, 0.4)),
+      radial-gradient(circle at 50% 30%, transparent 0%, rgba(0, 179, 147, 0.22) 76%);
   }
 
   .back-link {
@@ -698,38 +708,37 @@ const steps = [
     gap: 0.45rem;
     padding: 0.7rem 0.9rem;
     border-radius: 999px;
-    background: rgba(7, 19, 31, 0.56);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    color: rgba(255, 255, 255, 0.9);
+    background: rgba(201, 201, 201, 0.88);
+    border: 1px solid rgba(0, 99, 188, 0.22);
+    color: var(--ink);
     font-size: 0.88rem;
     font-weight: 850;
+    box-shadow: var(--shadow-soft);
     backdrop-filter: blur(12px);
     transition:
       transform 160ms ease,
-      background 160ms ease;
+      background 160ms ease,
+      border-color 160ms ease;
   }
 
   .back-link:hover {
     transform: translateY(-2px);
-    background: rgba(7, 19, 31, 0.72);
+    background: rgba(201, 201, 201, 0.96);
+    border-color: rgba(0, 179, 147, 0.38);
   }
 
   .quick-actions-panel {
     grid-area: actions;
     padding: 1rem;
     background:
-      radial-gradient(
-        circle at 20% 10%,
-        rgba(0, 179, 147, 0.2),
-        transparent 18rem
-      ),
-      linear-gradient(135deg, rgba(4, 21, 34, 0.94), rgba(8, 36, 54, 0.92));
-    border-top: 1px solid rgba(255, 255, 255, 0.105);
+      radial-gradient(circle at 20% 10%, rgba(255, 216, 90, 0.36), transparent 18rem),
+      linear-gradient(135deg, rgba(201, 201, 201, 0.96), rgba(201, 201, 201, 0.82));
+    border-top: 1px solid rgba(0, 99, 188, 0.16);
   }
 
   .quick-actions-title {
     margin: 0 0 0.75rem;
-    color: rgba(236, 248, 255, 0.78);
+    color: var(--blue);
     font-size: 0.76rem;
     font-weight: 950;
     letter-spacing: 0.14em;
@@ -749,18 +758,21 @@ const steps = [
     min-height: 72px;
     padding: 0.85rem;
     border-radius: 20px;
-    background: rgba(255, 255, 255, 0.078);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    background:
+      linear-gradient(135deg, rgba(201, 201, 201, 0.98), rgba(201, 201, 201, 0.74));
+    border: 1px solid rgba(0, 99, 188, 0.18);
+    box-shadow: 0 12px 28px rgba(16, 34, 53, 0.1);
     transition:
       transform 160ms ease,
       border-color 160ms ease,
-      background 160ms ease;
+      background 160ms ease,
+      box-shadow 160ms ease;
   }
 
   .action-card:hover {
     transform: translateY(-2px);
-    border-color: rgba(34, 211, 182, 0.42);
-    background: rgba(255, 255, 255, 0.11);
+    border-color: rgba(0, 179, 147, 0.48);
+    box-shadow: 0 18px 38px rgba(16, 34, 53, 0.14);
   }
 
   .action-card i {
@@ -770,8 +782,8 @@ const steps = [
     height: 42px;
     flex: 0 0 auto;
     border-radius: 15px;
-    background: rgba(0, 179, 147, 0.13);
-    color: var(--green-2);
+    background: rgba(0, 99, 188, 0.12);
+    color: var(--blue);
     font-size: 1.36rem;
   }
 
@@ -781,6 +793,7 @@ const steps = [
   }
 
   .action-card strong {
+    color: var(--ink);
     font-size: 0.95rem;
     line-height: 1.1;
   }
@@ -788,7 +801,7 @@ const steps = [
   .action-card small {
     max-width: 16ch;
     overflow: hidden;
-    color: rgba(236, 248, 255, 0.62);
+    color: rgba(16, 34, 53, 0.62);
     font-size: 0.76rem;
     line-height: 1.25;
     text-overflow: ellipsis;
@@ -796,27 +809,26 @@ const steps = [
   }
 
   .action-card.is-primary {
-    background: linear-gradient(135deg, var(--green), #18c4a6);
-    color: #042018;
-    border-color: rgba(255, 255, 255, 0.18);
-    box-shadow: 0 18px 36px rgba(0, 179, 147, 0.18);
+    background: linear-gradient(135deg, var(--green), var(--green-2));
+    color: var(--ink);
+    border-color: rgba(0, 179, 147, 0.34);
+    box-shadow: 0 16px 34px rgba(0, 179, 147, 0.24);
   }
 
   .action-card.is-primary i {
-    background: rgba(255, 255, 255, 0.22);
-    color: #042018;
+    background: rgba(201, 201, 201, 0.28);
+    color: var(--ink);
   }
 
+  .action-card.is-primary strong,
   .action-card.is-primary small {
-    color: rgba(4, 32, 24, 0.72);
+    color: var(--ink);
   }
 
   .action-card.is-social {
-    background: linear-gradient(
-      135deg,
-      rgba(0, 99, 188, 0.22),
-      rgba(0, 179, 147, 0.1)
-    );
+    background:
+      linear-gradient(135deg, rgba(0, 99, 188, 0.14), rgba(242, 194, 48, 0.18)),
+      rgba(201, 201, 201, 0.86);
   }
 
   .hero-content {
@@ -834,16 +846,8 @@ const steps = [
     position: absolute;
     inset: 0;
     background:
-      radial-gradient(
-        circle at 20% 18%,
-        rgba(0, 179, 147, 0.16),
-        transparent 24rem
-      ),
-      radial-gradient(
-        circle at 84% 80%,
-        rgba(0, 99, 188, 0.22),
-        transparent 26rem
-      );
+      radial-gradient(circle at 18% 16%, rgba(255, 216, 90, 0.28), transparent 24rem),
+      radial-gradient(circle at 86% 82%, rgba(0, 179, 147, 0.2), transparent 26rem);
     pointer-events: none;
   }
 
@@ -866,12 +870,10 @@ const steps = [
     height: 78px;
     flex: 0 0 auto;
     border-radius: 24px;
-    background: linear-gradient(
-      135deg,
-      rgba(0, 99, 188, 0.96),
-      rgba(0, 179, 147, 0.92)
-    );
-    box-shadow: 0 18px 42px rgba(0, 179, 147, 0.18);
+    background:
+      linear-gradient(135deg, rgba(0, 99, 188, 0.96), rgba(0, 179, 147, 0.92)),
+      radial-gradient(circle at 80% 20%, rgba(255, 216, 90, 0.9), transparent 40%);
+    box-shadow: 0 18px 42px rgba(0, 99, 188, 0.18);
   }
 
   .logo-wrap img {
@@ -884,7 +886,7 @@ const steps = [
   .eyebrow,
   .section-kicker {
     margin: 0;
-    color: var(--green-2);
+    color: var(--blue);
     font-size: 0.78rem;
     font-weight: 950;
     letter-spacing: 0.15em;
@@ -900,6 +902,7 @@ const steps = [
 
   h1 {
     margin-bottom: 0;
+    color: var(--ink);
     font-size: clamp(2.2rem, 5vw, 4.4rem);
     line-height: 0.94;
     font-weight: 950;
@@ -909,6 +912,7 @@ const steps = [
   .headline {
     max-width: 12ch;
     margin-bottom: 1.1rem;
+    color: var(--ink);
     font-size: clamp(2.25rem, 4.8vw, 4.7rem);
     line-height: 0.94;
     font-weight: 950;
@@ -935,11 +939,15 @@ const steps = [
     gap: 0.38rem;
     padding: 0.48rem 0.68rem;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.072);
-    border: 1px solid rgba(255, 255, 255, 0.11);
-    color: rgba(236, 248, 255, 0.74);
+    background: rgba(201, 201, 201, 0.78);
+    border: 1px solid rgba(0, 99, 188, 0.16);
+    color: var(--ink-2);
     font-size: 0.78rem;
     font-weight: 800;
+  }
+
+  .trust-row i {
+    color: var(--green);
   }
 
   .section,
@@ -965,6 +973,7 @@ const steps = [
   .cta-card h2 {
     max-width: 740px;
     margin: 0.45rem 0 0.8rem;
+    color: var(--ink);
     font-size: clamp(1.85rem, 3.2vw, 3.15rem);
     line-height: 1;
     font-weight: 950;
@@ -998,10 +1007,15 @@ const steps = [
     flex: 0 0 auto;
     padding: 0.76rem 1rem;
     border-radius: 999px;
-    background: rgba(0, 179, 147, 0.12);
-    border: 1px solid rgba(0, 179, 147, 0.28);
-    color: var(--green-2);
+    background: rgba(0, 99, 188, 0.12);
+    border: 1px solid rgba(0, 99, 188, 0.22);
+    color: var(--blue);
     font-weight: 900;
+    box-shadow: 0 12px 28px rgba(16, 34, 53, 0.08);
+  }
+
+  .mini-cta:hover {
+    border-color: rgba(0, 179, 147, 0.38);
   }
 
   .modules-grid {
@@ -1014,16 +1028,21 @@ const steps = [
     min-height: 218px;
     padding: 1.15rem;
     border-radius: var(--radius-lg);
-    background: rgba(255, 255, 255, 0.072);
-    border: 1px solid rgba(255, 255, 255, 0.105);
+    background:
+      linear-gradient(145deg, rgba(201, 201, 201, 0.96), rgba(201, 201, 201, 0.72)),
+      radial-gradient(circle at 100% 0%, rgba(242, 194, 48, 0.22), transparent 12rem);
+    border: 1px solid rgba(0, 99, 188, 0.16);
+    box-shadow: var(--shadow-soft);
     transition:
       transform 160ms ease,
-      border-color 160ms ease;
+      border-color 160ms ease,
+      box-shadow 160ms ease;
   }
 
   .module-card:hover {
     transform: translateY(-3px);
-    border-color: rgba(34, 211, 182, 0.28);
+    border-color: rgba(0, 179, 147, 0.34);
+    box-shadow: 0 20px 42px rgba(16, 34, 53, 0.14);
   }
 
   .icon-badge {
@@ -1033,17 +1052,14 @@ const steps = [
     height: 48px;
     margin-bottom: 1rem;
     border-radius: 16px;
-    background: linear-gradient(
-      135deg,
-      rgba(0, 99, 188, 0.35),
-      rgba(0, 179, 147, 0.22)
-    );
-    color: var(--green-2);
+    background: linear-gradient(135deg, rgba(0, 99, 188, 0.18), rgba(0, 179, 147, 0.18));
+    color: var(--blue);
     font-size: 1.45rem;
   }
 
   .module-card h3 {
     margin-bottom: 0.45rem;
+    color: var(--ink);
     font-size: 1.04rem;
     font-weight: 950;
     letter-spacing: -0.02em;
@@ -1051,6 +1067,7 @@ const steps = [
 
   .module-card p {
     margin-bottom: 0;
+    color: rgba(16, 34, 53, 0.7);
     font-size: 0.92rem;
   }
 
@@ -1071,11 +1088,12 @@ const steps = [
     width: 44px;
     height: 44px;
     cursor: pointer;
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(0, 99, 188, 0.2);
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.08);
-    color: var(--green-2);
+    background: rgba(201, 201, 201, 0.88);
+    color: var(--blue);
     font-size: 1.2rem;
+    box-shadow: var(--shadow-soft);
     transition:
       transform 160ms ease,
       background 160ms ease,
@@ -1084,8 +1102,8 @@ const steps = [
 
   .carousel-button:hover {
     transform: translateY(-2px);
-    border-color: rgba(34, 211, 182, 0.35);
-    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(0, 179, 147, 0.4);
+    background: rgba(201, 201, 201, 0.98);
   }
 
   .sectors-carousel-shell {
@@ -1107,12 +1125,12 @@ const steps = [
 
   .sectors-carousel-shell::before {
     left: 0;
-    background: linear-gradient(90deg, rgba(8, 20, 32, 0.95), transparent);
+    background: linear-gradient(90deg, rgba(201, 201, 201, 0.96), transparent);
   }
 
   .sectors-carousel-shell::after {
     right: 0;
-    background: linear-gradient(270deg, rgba(8, 20, 32, 0.95), transparent);
+    background: linear-gradient(270deg, rgba(201, 201, 201, 0.96), transparent);
   }
 
   .sectors-carousel {
@@ -1124,7 +1142,7 @@ const steps = [
     scroll-padding-inline: clamp(1.25rem, 3vw, 2rem);
     padding: 0.15rem 0 0.75rem;
     scrollbar-width: thin;
-    scrollbar-color: rgba(34, 211, 182, 0.5) rgba(255, 255, 255, 0.08);
+    scrollbar-color: rgba(0, 99, 188, 0.45) rgba(16, 34, 53, 0.08);
     -webkit-overflow-scrolling: touch;
   }
 
@@ -1134,12 +1152,12 @@ const steps = [
 
   .sectors-carousel::-webkit-scrollbar-track {
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.08);
+    background: rgba(16, 34, 53, 0.08);
   }
 
   .sectors-carousel::-webkit-scrollbar-thumb {
     border-radius: 999px;
-    background: rgba(34, 211, 182, 0.5);
+    background: linear-gradient(90deg, var(--blue), var(--green));
   }
 
   .sector-card {
@@ -1148,10 +1166,11 @@ const steps = [
     min-height: 286px;
     overflow: hidden;
     border-radius: var(--radius-lg);
-    border: 1px solid rgba(255, 255, 255, 0.11);
-    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(0, 99, 188, 0.2);
+    background: rgba(201, 201, 201, 0.86);
     isolation: isolate;
     scroll-snap-align: start;
+    box-shadow: var(--shadow-soft);
   }
 
   .sector-card img {
@@ -1173,12 +1192,8 @@ const steps = [
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(180deg, rgba(6, 17, 29, 0.12), rgba(6, 17, 29, 0.86)),
-      radial-gradient(
-        circle at 20% 10%,
-        rgba(0, 179, 147, 0.18),
-        transparent 60%
-      );
+      linear-gradient(180deg, rgba(0, 99, 188, 0.06), rgba(16, 34, 53, 0.74)),
+      radial-gradient(circle at 20% 10%, rgba(242, 194, 48, 0.26), transparent 62%);
     z-index: -1;
   }
 
@@ -1194,9 +1209,9 @@ const steps = [
     margin-bottom: 0.55rem;
     padding: 0.32rem 0.55rem;
     border-radius: 999px;
-    background: rgba(0, 179, 147, 0.16);
-    border: 1px solid rgba(34, 211, 182, 0.28);
-    color: var(--green-2);
+    background: rgba(242, 194, 48, 0.9);
+    border: 1px solid rgba(201, 201, 201, 0.42);
+    color: var(--ink);
     font-size: 0.72rem;
     font-weight: 950;
     letter-spacing: 0.04em;
@@ -1205,6 +1220,7 @@ const steps = [
 
   .sector-content h3 {
     margin-bottom: 0.35rem;
+    color: var(--white);
     font-size: 1.28rem;
     font-weight: 950;
     letter-spacing: -0.04em;
@@ -1212,7 +1228,7 @@ const steps = [
 
   .sector-content p {
     margin-bottom: 0;
-    color: rgba(236, 248, 255, 0.76);
+    color: rgba(201, 201, 201, 0.9);
     font-size: 0.9rem;
     line-height: 1.5;
   }
@@ -1244,8 +1260,10 @@ const steps = [
     align-items: center;
     padding: 0.9rem;
     border-radius: var(--radius-md);
-    background: rgba(255, 255, 255, 0.07);
-    border: 1px solid rgba(255, 255, 255, 0.105);
+    background:
+      linear-gradient(135deg, rgba(201, 201, 201, 0.96), rgba(201, 201, 201, 0.7));
+    border: 1px solid rgba(0, 99, 188, 0.16);
+    box-shadow: 0 10px 24px rgba(16, 34, 53, 0.08);
   }
 
   .steps-list span {
@@ -1254,14 +1272,15 @@ const steps = [
     width: 48px;
     height: 48px;
     border-radius: 16px;
-    background: rgba(0, 99, 188, 0.2);
-    color: var(--green-2);
+    background: linear-gradient(135deg, var(--blue), var(--green));
+    color: var(--white);
     font-size: 0.85rem;
     font-weight: 950;
   }
 
   .steps-list p {
     margin: 0;
+    color: var(--ink-2);
     font-weight: 760;
   }
 
@@ -1271,16 +1290,8 @@ const steps = [
     gap: 1.5rem;
     align-items: center;
     background:
-      radial-gradient(
-        circle at 20% 20%,
-        rgba(34, 211, 182, 0.2),
-        transparent 24rem
-      ),
-      linear-gradient(
-        135deg,
-        rgba(0, 99, 188, 0.28),
-        rgba(255, 255, 255, 0.065)
-      );
+      radial-gradient(circle at 20% 20%, rgba(255, 216, 90, 0.34), transparent 24rem),
+      linear-gradient(135deg, rgba(0, 99, 188, 0.12), rgba(201, 201, 201, 0.88));
   }
 
   .cta-card p {
@@ -1308,14 +1319,14 @@ const steps = [
 
   .cta-primary {
     background: linear-gradient(135deg, var(--green), var(--green-2));
-    color: #042018;
-    box-shadow: 0 18px 36px rgba(0, 179, 147, 0.18);
+    color: var(--ink);
+    box-shadow: 0 18px 36px rgba(0, 179, 147, 0.2);
   }
 
   .cta-secondary {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    color: rgba(236, 248, 255, 0.88);
+    background: rgba(201, 201, 201, 0.82);
+    border: 1px solid rgba(0, 99, 188, 0.18);
+    color: var(--blue);
   }
 
   .micro-footer {
@@ -1323,7 +1334,7 @@ const steps = [
     justify-content: space-between;
     align-items: center;
     padding-block: 1.15rem;
-    color: rgba(236, 248, 255, 0.72);
+    color: rgba(16, 34, 53, 0.72);
     box-shadow: none;
   }
 
@@ -1333,7 +1344,7 @@ const steps = [
   }
 
   .micro-footer strong {
-    color: var(--text);
+    color: var(--ink);
     letter-spacing: -0.02em;
   }
 
@@ -1354,10 +1365,14 @@ const steps = [
     width: 44px;
     height: 44px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    color: var(--green-2);
+    background: rgba(201, 201, 201, 0.86);
+    border: 1px solid rgba(0, 99, 188, 0.18);
+    color: var(--blue);
     font-size: 1.25rem;
+  }
+
+  .micro-footer nav a:hover {
+    border-color: rgba(0, 179, 147, 0.38);
   }
 
   .floating-whatsapp {
@@ -1367,9 +1382,9 @@ const steps = [
     width: 58px;
     height: 58px;
     background: linear-gradient(135deg, var(--green), var(--green-2));
-    color: #042018;
+    color: var(--ink);
     border: 0;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.34);
+    box-shadow: 0 18px 40px rgba(16, 34, 53, 0.26);
     z-index: 20;
   }
 
