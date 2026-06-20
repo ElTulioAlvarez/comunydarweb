@@ -20,6 +20,14 @@ const whatsappUrl = `https://wa.me/525526916373?text=${whatsappText}`;
 
 const quickActions = [
   {
+    label: "Teléfono",
+    detail: phoneDisplay,
+    href: phoneHref,
+    icon: "ph-phone",
+    tone: "phone",
+    external: false,
+  },
+  {
     label: "WhatsApp",
     detail: "Respuesta rápida",
     href: whatsappUrl,
@@ -28,15 +36,7 @@ const quickActions = [
     external: true,
   },
   {
-    label: "Llamar",
-    detail: phoneDisplay,
-    href: phoneHref,
-    icon: "ph-phone-call",
-    tone: "phone",
-    external: false,
-  },
-  {
-    label: "Correo",
+    label: "Email",
     detail: email,
     href: emailHref,
     icon: "ph-envelope-simple",
@@ -44,10 +44,10 @@ const quickActions = [
     external: false,
   },
   {
-    label: "Sitio web",
+    label: "Página Web",
     detail: "comuny-dar.com",
     href: website,
-    icon: "ph-browser",
+    icon: "ph-globe-hemisphere-west",
     tone: "web",
     external: true,
   },
@@ -227,7 +227,7 @@ const steps = [
                   title={`${action.label}: ${action.detail}`}
                 >
                   <span class="action-icon">
-                    <i class={`ph ${action.icon}`} aria-hidden="true"></i>
+                    <i class={`ph ${action.icon}`} aria-hidden="true" />
                   </span>
 
                   <strong>{action.label}</strong>
@@ -278,26 +278,14 @@ const steps = [
         </div>
       </section>
 
-      <section class="section compact" aria-labelledby="que-es">
-        <p class="section-kicker">Qué resuelve</p>
-
-        <h2 id="que-es">Menos ruido. Más orden, participación y confianza.</h2>
-
-        <p>
-          COMUN-Y-DAR convierte una comunidad dispersa en un espacio digital
-          donde los avisos, servicios, necesidades, oportunidades y actividades
-          tienen estructura. No reemplaza la vida comunitaria: la vuelve más
-          fácil de coordinar.
-        </p>
-      </section>
-
-      <section class="section" aria-labelledby="modulos">
-        <div class="section-head">
+      <section
+        class="info-hub"
+        aria-label="Información desplegable de COMUN-Y-DAR"
+      >
+        <div class="info-hub-head">
           <div>
-            <p class="section-kicker">Módulos principales</p>
-            <h2 id="modulos">
-              Todo lo importante de tu comunidad en un solo lugar.
-            </h2>
+            <p class="section-kicker">Información rápida</p>
+            <h2>Conoce COMUN-Y-DAR por secciones.</h2>
           </div>
 
           <a
@@ -311,144 +299,229 @@ const steps = [
           </a>
         </div>
 
-        <div class="modules-grid">
-          {
-            modules.map((module) => (
-              <article class="module-card">
-                <span class="icon-badge">
-                  <i class={`ph ${module.icon}`} aria-hidden="true"></i>
+        <div class="accordion-list" data-accordion-list>
+          <details class="accordion-item" open>
+            <summary>
+              <span class="summary-icon">
+                <i class="ph ph-info" aria-hidden="true"></i>
+              </span>
+
+              <span class="summary-copy">
+                <strong>Qué es COMUN-Y-DAR</strong>
+                <small>Resumen corto de la plataforma</small>
+              </span>
+
+              <i class="ph ph-caret-down summary-caret" aria-hidden="true"></i>
+            </summary>
+
+            <div class="accordion-content">
+              <h3>Menos ruido. Más orden, participación y confianza.</h3>
+
+              <p>
+                COMUN-Y-DAR convierte una comunidad dispersa en un espacio
+                digital donde los avisos, servicios, necesidades, oportunidades
+                y actividades tienen estructura. No reemplaza la vida
+                comunitaria: la vuelve más fácil de coordinar.
+              </p>
+
+              <div class="feature-chips">
+                <span>
+                  <i class="ph ph-megaphone" aria-hidden="true"></i>
+                  Comunicación
                 </span>
+                <span>
+                  <i class="ph ph-users-three" aria-hidden="true"></i>
+                  Vinculación
+                </span>
+                <span>
+                  <i class="ph ph-hand-heart" aria-hidden="true"></i>
+                  Apoyo mutuo
+                </span>
+                <span>
+                  <i class="ph ph-storefront" aria-hidden="true"></i>
+                  Beneficios
+                </span>
+              </div>
+            </div>
+          </details>
 
-                <h3>{module.title}</h3>
-                <p>{module.text}</p>
-              </article>
-            ))
-          }
-        </div>
-      </section>
+          <details class="accordion-item">
+            <summary>
+              <span class="summary-icon">
+                <i class="ph ph-squares-four" aria-hidden="true"></i>
+              </span>
 
-      <section class="section sectors-section" aria-labelledby="sectores">
-        <div class="section-head">
-          <div>
-            <p class="section-kicker">Dónde aplica</p>
-            <h2 id="sectores">
-              Una plataforma adaptable a distintas comunidades.
-            </h2>
-          </div>
+              <span class="summary-copy">
+                <strong>Módulos principales</strong>
+                <small>Funciones que puede usar tu comunidad</small>
+              </span>
 
-          <p class="head-copy">
-            La lógica es simple: donde hay personas, comunicación, servicios y
-            necesidades compartidas, hay oportunidad de vinculación.
-          </p>
-        </div>
+              <i class="ph ph-caret-down summary-caret" aria-hidden="true"></i>
+            </summary>
 
-        <div class="carousel-toolbar" aria-label="Controles del carrusel">
-          <button
-            class="carousel-button"
-            type="button"
-            data-carousel-prev
-            aria-label="Ver sectores anteriores"
-          >
-            <i class="ph ph-arrow-left" aria-hidden="true"></i>
-          </button>
+            <div class="accordion-content">
+              <div class="modules-grid">
+                {
+                  modules.map((module) => (
+                    <article class="module-card">
+                      <span class="icon-badge">
+                        <i class={`ph ${module.icon}`} aria-hidden="true" />
+                      </span>
 
-          <button
-            class="carousel-button"
-            type="button"
-            data-carousel-next
-            aria-label="Ver más sectores"
-          >
-            <i class="ph ph-arrow-right" aria-hidden="true"></i>
-          </button>
-        </div>
+                      <h3>{module.title}</h3>
+                      <p>{module.text}</p>
+                    </article>
+                  ))
+                }
+              </div>
+            </div>
+          </details>
 
-        <div class="sectors-carousel-shell">
-          <div
-            class="sectors-carousel"
-            data-sectors-carousel
-            aria-label="Carrusel de comunidades donde aplica COMUN-Y-DAR"
-          >
-            {
-              sectors.map((sector) => (
-                <article class="sector-card">
-                  <img
-                    src={sector.image}
-                    alt={`COMUN-Y-DAR para ${sector.title}`}
-                    loading="lazy"
-                  />
+          <details class="accordion-item">
+            <summary>
+              <span class="summary-icon">
+                <i class="ph ph-buildings" aria-hidden="true"></i>
+              </span>
 
-                  <div class="sector-overlay"></div>
+              <span class="summary-copy">
+                <strong>Comunidades donde aplica</strong>
+                <small>Condominios, escuelas, clubes y más</small>
+              </span>
 
-                  <div class="sector-content">
-                    <span>{sector.tag}</span>
-                    <h3>{sector.title}</h3>
-                    <p>{sector.text}</p>
-                  </div>
-                </article>
-              ))
-            }
-          </div>
-        </div>
-      </section>
+              <i class="ph ph-caret-down summary-caret" aria-hidden="true"></i>
+            </summary>
 
-      <section class="split-section" aria-labelledby="como-funciona">
-        <div class="split-copy">
-          <p class="section-kicker">Cómo se integra</p>
+            <div class="accordion-content">
+              <div class="carousel-toolbar" aria-label="Controles del carrusel">
+                <button
+                  class="carousel-button"
+                  type="button"
+                  data-carousel-prev
+                  aria-label="Ver sectores anteriores"
+                >
+                  <i class="ph ph-arrow-left" aria-hidden="true"></i>
+                </button>
 
-          <h2 id="como-funciona">
-            Arranque claro, sin complicarle la vida a tu comunidad.
-          </h2>
+                <button
+                  class="carousel-button"
+                  type="button"
+                  data-carousel-next
+                  aria-label="Ver más sectores"
+                >
+                  <i class="ph ph-arrow-right" aria-hidden="true"></i>
+                </button>
+              </div>
 
-          <p>
-            La implementación se plantea de forma gradual: primero se entiende
-            la comunidad, después se configuran los módulos correctos y
-            finalmente se invita a los integrantes con una ruta sencilla de uso.
-          </p>
-        </div>
+              <div class="sectors-carousel-shell">
+                <div
+                  class="sectors-carousel"
+                  data-sectors-carousel
+                  aria-label="Carrusel de comunidades donde aplica COMUN-Y-DAR"
+                >
+                  {
+                    sectors.map((sector) => (
+                      <article class="sector-card">
+                        <img
+                          src={sector.image}
+                          alt={`COMUN-Y-DAR para ${sector.title}`}
+                          loading="lazy"
+                        />
 
-        <ol class="steps-list">
-          {
-            steps.map((step, index) => (
-              <li>
-                <span>{String(index + 1).padStart(2, "0")}</span>
-                <p>{step}</p>
-              </li>
-            ))
-          }
-        </ol>
-      </section>
+                        <div class="sector-overlay" />
 
-      <section class="cta-card" aria-label="Solicitar información">
-        <div>
-          <p class="section-kicker">Integra tu comunidad</p>
+                        <div class="sector-content">
+                          <span>{sector.tag}</span>
+                          <h3>{sector.title}</h3>
+                          <p>{sector.text}</p>
+                        </div>
+                      </article>
+                    ))
+                  }
+                </div>
+              </div>
+            </div>
+          </details>
 
-          <h2>¿Quieres activar COMUN-Y-DAR en tu comunidad?</h2>
+          <details class="accordion-item">
+            <summary>
+              <span class="summary-icon">
+                <i class="ph ph-list-checks" aria-hidden="true"></i>
+              </span>
 
-          <p>
-            Hablemos y definimos qué módulos, roles y beneficios convienen para
-            tu condominio, escuela, colonia, empresa, club u organización.
-          </p>
-        </div>
+              <span class="summary-copy">
+                <strong>Cómo se integra</strong>
+                <small>Proceso simple para activar tu comunidad</small>
+              </span>
 
-        <div class="cta-actions">
-          <a
-            class="cta-primary"
-            href={whatsappUrl}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <i class="ph ph-whatsapp-logo" aria-hidden="true"></i>
-            Solicitar información
-          </a>
+              <i class="ph ph-caret-down summary-caret" aria-hidden="true"></i>
+            </summary>
 
-          <a
-            class="cta-secondary"
-            href={pwaUrl}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Abrir plataforma
-          </a>
+            <div class="accordion-content">
+              <ol class="steps-list">
+                {
+                  steps.map((step, index) => (
+                    <li>
+                      <span>{String(index + 1).padStart(2, "0")}</span>
+                      <p>{step}</p>
+                    </li>
+                  ))
+                }
+              </ol>
+            </div>
+          </details>
+
+          <details class="accordion-item">
+            <summary>
+              <span class="summary-icon">
+                <i class="ph ph-rocket-launch" aria-hidden="true"></i>
+              </span>
+
+              <span class="summary-copy">
+                <strong>Activar mi comunidad</strong>
+                <small>Contacto directo y acceso a la plataforma</small>
+              </span>
+
+              <i class="ph ph-caret-down summary-caret" aria-hidden="true"></i>
+            </summary>
+
+            <div class="accordion-content">
+              <div
+                class="cta-card compact-cta"
+                aria-label="Solicitar información"
+              >
+                <div>
+                  <h3>¿Quieres activar COMUN-Y-DAR en tu comunidad?</h3>
+
+                  <p>
+                    Hablemos y definimos qué módulos, roles y beneficios
+                    convienen para tu condominio, escuela, colonia, empresa,
+                    club u organización.
+                  </p>
+                </div>
+
+                <div class="cta-actions">
+                  <a
+                    class="cta-primary"
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <i class="ph ph-whatsapp-logo" aria-hidden="true"></i>
+                    Solicitar información
+                  </a>
+
+                  <a
+                    class="cta-secondary"
+                    href={pwaUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Abrir plataforma
+                  </a>
+                </div>
+              </div>
+            </div>
+          </details>
         </div>
       </section>
 
@@ -515,7 +588,9 @@ const steps = [
         if (!firstCard) return 320;
 
         const carouselStyles = window.getComputedStyle(carousel);
-        const gap = Number.parseFloat(carouselStyles.columnGap || carouselStyles.gap || "0");
+        const gap = Number.parseFloat(
+          carouselStyles.columnGap || carouselStyles.gap || "0",
+        );
 
         return firstCard.getBoundingClientRect().width + gap;
       };
@@ -533,6 +608,22 @@ const steps = [
           behavior: "smooth",
         });
       });
+
+      const accordionItems = document.querySelectorAll(
+        "[data-accordion-list] details",
+      );
+
+      accordionItems.forEach((item) => {
+        item.addEventListener("toggle", () => {
+          if (!item.open) return;
+
+          accordionItems.forEach((otherItem) => {
+            if (otherItem !== item) {
+              otherItem.removeAttribute("open");
+            }
+          });
+        });
+      });
     </script>
   </body>
 </html>
@@ -546,11 +637,10 @@ const steps = [
     --green-2: #18c4a6;
     --yellow: #f2c230;
 
-    --white: #c9c9c9;
-    --paper: #eef5fb;
-    --paper-2: #e8f0f8;
-    --paper-3: #f6fbff;
-    --glass: rgba(255, 255, 255, 0.72);
+    --paper: #f7fbff;
+    --paper-2: #eef6fc;
+    --paper-3: #e8f1f8;
+    --white-soft: #fafdff;
 
     --ink: #102235;
     --ink-2: #183753;
@@ -558,7 +648,7 @@ const steps = [
 
     --border: rgba(11, 103, 195, 0.16);
     --border-strong: rgba(11, 103, 195, 0.26);
-    --border-yellow: rgba(242, 194, 48, 0.4);
+    --border-yellow: rgba(242, 194, 48, 0.48);
 
     --shadow-xl: 0 30px 80px rgba(13, 49, 84, 0.16);
     --shadow-lg: 0 18px 42px rgba(13, 49, 84, 0.12);
@@ -591,9 +681,17 @@ const steps = [
       "Segoe UI",
       sans-serif;
     background:
-      radial-gradient(circle at 10% 0%, rgb(0, 63, 122), transparent 28rem),
-      radial-gradient(circle at 100% 0%, rgb(0, 90, 74), transparent 28rem),
-      linear-gradient(180deg, #f7fbff 0%, #edf5fb 52%, #e8f0f7 100%);
+      radial-gradient(
+        circle at 10% 0%,
+        rgba(15, 123, 226, 0.1),
+        transparent 28rem
+      ),
+      radial-gradient(
+        circle at 100% 0%,
+        rgba(0, 179, 147, 0.09),
+        transparent 28rem
+      ),
+      linear-gradient(180deg, #fbfdff 0%, #f2f8fd 52%, #eaf3fa 100%);
     color: var(--ink);
     -webkit-font-smoothing: antialiased;
   }
@@ -625,7 +723,7 @@ const steps = [
     height: 300px;
     border-radius: 999px;
     filter: blur(34px);
-    opacity: 0.2;
+    opacity: 0.18;
     pointer-events: none;
     z-index: -1;
   }
@@ -633,30 +731,32 @@ const steps = [
   .ambient-one {
     left: -90px;
     top: 8%;
-    background: rgba(15, 123, 226, 0.5);
+    background: rgba(15, 123, 226, 0.52);
   }
 
   .ambient-two {
     right: -120px;
     top: 14%;
-    background: rgba(0, 179, 147, 0.42);
+    background: rgba(0, 179, 147, 0.44);
   }
 
   .ambient-three {
     left: 42%;
     bottom: -120px;
-    background: rgba(15, 123, 226, 0.18);
+    background: rgba(15, 123, 226, 0.16);
   }
 
   .hero-card,
-  .section,
-  .split-section,
-  .cta-card,
+  .info-hub,
   .micro-footer {
-    border: 1px solid rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.66);
     background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(244, 250, 255, 0.74)),
-      linear-gradient(135deg, rgba(15, 123, 226, 0.05), rgba(0, 179, 147, 0.04));
+      linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.94),
+        rgba(244, 250, 255, 0.82)
+      ),
+      linear-gradient(135deg, rgba(15, 123, 226, 0.04), rgba(0, 179, 147, 0.04));
     box-shadow: var(--shadow-xl);
     backdrop-filter: blur(16px) saturate(145%);
   }
@@ -693,7 +793,11 @@ const steps = [
     inset: 0;
     background:
       linear-gradient(180deg, rgba(0, 56, 117, 0.08), rgba(0, 43, 98, 0.32)),
-      radial-gradient(circle at 50% 26%, rgba(0, 179, 147, 0.18), transparent 45%);
+      radial-gradient(
+        circle at 50% 26%,
+        rgba(0, 179, 147, 0.18),
+        transparent 45%
+      );
   }
 
   .back-link {
@@ -705,8 +809,8 @@ const steps = [
     gap: 0.45rem;
     padding: 0.78rem 1rem;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.86);
-    border: 1px solid rgba(255, 255, 255, 0.62);
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.7);
     color: var(--ink);
     font-size: 0.9rem;
     font-weight: 800;
@@ -720,7 +824,7 @@ const steps = [
 
   .back-link:hover {
     transform: translateY(-2px);
-    background: rgba(255, 255, 255, 0.96);
+    background: rgba(255, 255, 255, 0.98);
     box-shadow: 0 18px 36px rgba(13, 49, 84, 0.14);
   }
 
@@ -731,8 +835,16 @@ const steps = [
     justify-content: center;
     padding: 1rem 1rem 1.2rem;
     background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(243, 249, 255, 0.86)),
-      radial-gradient(circle at 100% 0%, rgba(15, 123, 226, 0.06), transparent 16rem);
+      linear-gradient(
+        180deg,
+        rgba(146, 233, 255, 0.96),
+        rgba(116, 186, 255, 0.9)
+      ),
+      radial-gradient(
+        circle at 100% 0%,
+        rgba(15, 123, 226, 0.06),
+        transparent 16rem
+      );
     border-top: 1px solid rgba(11, 103, 195, 0.08);
   }
 
@@ -742,12 +854,13 @@ const steps = [
     margin: 0 0 1rem;
     color: var(--blue);
     font-size: 0.8rem;
-    font-weight: 950;
-    letter-spacing: 0.14em;
+    font-weight: 900;
+    letter-spacing: 0.13em;
     text-transform: uppercase;
   }
 
-  .quick-actions-title::after {
+  .quick-actions-title::after,
+  .section-kicker::after {
     content: "";
     position: absolute;
     left: 0;
@@ -761,14 +874,15 @@ const steps = [
   .action-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.95rem 0.75rem;
+    align-items: start;
+    gap: 1.15rem 0.8rem;
   }
 
   .action-link {
     display: grid;
     justify-items: center;
     align-content: start;
-    gap: 0.55rem;
+    gap: 0.52rem;
     min-width: 0;
     text-align: center;
     transition:
@@ -785,86 +899,102 @@ const steps = [
     position: relative;
     display: grid;
     place-items: center;
-    width: 62px;
-    height: 62px;
-    border-radius: 20px;
+    width: 68px;
+    height: 68px;
+    border-radius: 999px;
     color: #ffffff;
-    font-size: 1.82rem;
-    box-shadow: 0 14px 30px rgba(13, 49, 84, 0.18);
+    font-size: 2.05rem;
+    box-shadow:
+      0 14px 26px rgba(13, 49, 84, 0.16),
+      inset 0 1px 0 rgba(255, 255, 255, 0.34);
     isolation: isolate;
   }
 
   .action-icon::before {
     content: "";
     position: absolute;
-    inset: 2px;
-    border-radius: 18px;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.02));
+    inset: 5px;
+    border-radius: inherit;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.24),
+      rgba(255, 255, 255, 0.02)
+    );
     z-index: -1;
   }
 
   .action-icon::after {
     content: "";
     position: absolute;
-    inset: -4px;
-    border-radius: 24px;
-    border: 1px solid rgba(255, 255, 255, 0.38);
+    inset: -5px;
+    border-radius: inherit;
+    background: rgba(255, 255, 255, 0.62);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.86);
     z-index: -2;
   }
 
   .action-link strong {
-    max-width: 9ch;
-    overflow: hidden;
-    color: var(--ink);
-    font-size: 0.82rem;
+    display: block;
+    width: 100%;
+    max-width: none;
+    overflow: visible;
+    color: #071827;
+    font-size: clamp(0.78rem, 2.9vw, 0.92rem);
     font-weight: 900;
-    line-height: 1.08;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .action-link.is-whatsapp .action-icon {
-    background: linear-gradient(145deg, #25d366, #00b393);
-    box-shadow:
-      0 16px 30px rgba(0, 179, 147, 0.26),
-      0 0 0 6px rgba(37, 211, 102, 0.08);
-    color: #ffffff;
+    line-height: 1.12;
+    text-align: center;
+    text-overflow: initial;
+    white-space: normal;
+    overflow-wrap: normal;
   }
 
   .action-link.is-phone .action-icon {
-    background: linear-gradient(145deg, #1f95ff, #0063bc);
+    background: linear-gradient(145deg, #5ac7d8 0%, #1178cc 100%);
     box-shadow:
-      0 16px 30px rgba(0, 99, 188, 0.24),
-      0 0 0 6px rgba(31, 149, 255, 0.08);
+      0 15px 28px rgba(0, 140, 255, 0.486),
+      0 0 0 6px rgba(90, 199, 216, 0.13);
+      color: #1178cc;
+  }
+
+  .action-link.is-whatsapp .action-icon {
+    background: linear-gradient(145deg, #40dc74 0%, #0aa862 100%);
+    box-shadow:
+      0 15px 28px rgba(10, 168, 98, 0.486),
+      0 0 0 6px rgba(64, 220, 116, 0.13);
+    color: #0aa862;
   }
 
   .action-link.is-mail .action-icon {
-    background: linear-gradient(145deg, #35a4ff, #0f7be2);
+    background: linear-gradient(145deg, #74b7ff 0%, #3656d8 100%);
     box-shadow:
-      0 16px 30px rgba(15, 123, 226, 0.24),
-      0 0 0 6px rgba(53, 164, 255, 0.08);
+      0 15px 28px rgba(54, 86, 216, 0.486),
+      0 0 0 6px rgba(116, 183, 255, 0.13);
+    color: #3656d8;
   }
 
   .action-link.is-web .action-icon {
-    background: linear-gradient(145deg, #0b67c3, #18c4a6);
+    background: linear-gradient(145deg, #ff9a1f 0%, #f36b11 100%);
     box-shadow:
-      0 16px 30px rgba(11, 103, 195, 0.24),
-      0 0 0 6px rgba(24, 196, 166, 0.08);
+      0 15px 28px rgba(243, 107, 17, 0.486),
+      0 0 0 6px rgba(255, 154, 31, 0.14);
+    color: #f36b11;
   }
 
   .action-link.is-facebook .action-icon {
-    background: linear-gradient(145deg, #1877f2, #0b67c3);
+    background: linear-gradient(145deg, #1f95ff 0%, #0866d9 100%);
     box-shadow:
-      0 16px 30px rgba(24, 119, 242, 0.25),
-      0 0 0 6px rgba(24, 119, 242, 0.08);
+      0 15px 28px rgba(8, 102, 217, 0.486),
+      0 0 0 6px rgba(31, 149, 255, 0.12);
+    color: #0866d9;
   }
 
   .action-link.is-instagram .action-icon {
     background:
       radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 12%, #fd5949 42%, #d6249f 68%, #285aeb 100%);
     box-shadow:
-      0 16px 30px rgba(214, 36, 159, 0.22),
-      0 0 0 6px rgba(214, 36, 159, 0.06);
+      0 15px 28px rgba(214, 36, 159, 0.486),
+      0 0 0 6px rgba(214, 36, 159, 0.1);
+    color: #285aeb;
   }
 
   .hero-content {
@@ -876,15 +1006,23 @@ const steps = [
     min-height: 690px;
     padding: clamp(2rem, 5vw, 4.3rem);
     background:
-      radial-gradient(circle at 0% 0%, rgba(15, 123, 226, 0.08), transparent 18rem),
-      radial-gradient(circle at 100% 100%, rgba(0, 179, 147, 0.08), transparent 18rem);
+      radial-gradient(
+        circle at 0% 0%,
+        rgba(15, 123, 226, 0.08),
+        transparent 18rem
+      ),
+      radial-gradient(
+        circle at 100% 100%,
+        rgba(0, 179, 147, 0.08),
+        transparent 18rem
+      );
   }
 
   .brand-block {
     display: flex;
     align-items: center;
     gap: 1rem;
-    margin-bottom: 2rem;
+    margin-bottom: 1.7rem;
   }
 
   .logo-wrap {
@@ -897,7 +1035,7 @@ const steps = [
     border-radius: 24px;
     background: linear-gradient(145deg, #0d70d2, #11b89d);
     box-shadow:
-      0 18px 38px rgba(11, 103, 195, 0.22),
+      0 18px 38px rgba(11, 103, 195, 0.486),
       inset 0 1px 0 rgba(255, 255, 255, 0.25);
   }
 
@@ -927,19 +1065,9 @@ const steps = [
     margin: 0;
     color: var(--blue);
     font-size: 0.78rem;
-    font-weight: 950;
-    letter-spacing: 0.15em;
+    font-weight: 900;
+    letter-spacing: 0.13em;
     text-transform: uppercase;
-  }
-
-  .section-kicker::after {
-    content: "";
-    display: block;
-    width: 34px;
-    height: 3px;
-    margin-top: 0.35rem;
-    border-radius: 999px;
-    background: var(--yellow);
   }
 
   h1,
@@ -949,31 +1077,39 @@ const steps = [
     margin-top: 0;
   }
 
+  h1,
+  .headline,
+  .info-hub h2,
+  .accordion-content h3,
+  .compact-cta h3 {
+    text-wrap: balance;
+  }
+
   h1 {
     margin-bottom: 0;
     color: var(--ink);
-    font-size: clamp(2.2rem, 5vw, 4.4rem);
-    line-height: 0.95;
-    font-weight: 950;
-    letter-spacing: -0.07em;
+    font-size: clamp(1.75rem, 4.2vw, 3.35rem);
+    line-height: 1;
+    font-weight: 900;
+    letter-spacing: -0.045em;
   }
 
   .headline {
-    max-width: 12ch;
-    margin-bottom: 1.1rem;
+    max-width: 15ch;
+    margin-bottom: 1rem;
     color: var(--ink);
-    font-size: clamp(2.3rem, 4.8vw, 4.8rem);
-    line-height: 0.94;
-    font-weight: 950;
-    letter-spacing: -0.075em;
+    font-size: clamp(2.15rem, 4.2vw, 4rem);
+    line-height: 1.02;
+    font-weight: 900;
+    letter-spacing: -0.055em;
   }
 
   .intro {
     max-width: 58ch;
-    margin-bottom: 1.7rem;
+    margin-bottom: 1.5rem;
     color: var(--muted);
-    font-size: 1.08rem;
-    line-height: 1.76;
+    font-size: clamp(0.98rem, 1.15vw, 1.08rem);
+    line-height: 1.72;
   }
 
   .trust-row {
@@ -1000,65 +1136,41 @@ const steps = [
     color: var(--green);
   }
 
-  .section,
-  .split-section,
-  .cta-card,
+  .info-hub,
   .micro-footer {
     margin-top: 20px;
     border-radius: var(--radius-xl);
-    padding: clamp(1.3rem, 3vw, 2rem);
+    padding: clamp(1.2rem, 3vw, 2rem);
   }
 
-  .section.compact {
-    padding: clamp(1.5rem, 3.2vw, 2.35rem);
-  }
-
-  .section.compact p:last-child {
-    max-width: 84ch;
-    margin-bottom: 0;
-  }
-
-  .section h2,
-  .split-section h2,
-  .cta-card h2 {
-    max-width: 740px;
-    margin: 0.5rem 0 0.85rem;
-    color: var(--ink);
-    font-size: clamp(1.88rem, 3.2vw, 3.15rem);
-    line-height: 1;
-    font-weight: 950;
-    letter-spacing: -0.06em;
-  }
-
-  .section p,
-  .split-section p,
-  .cta-card p {
-    color: var(--muted);
-    line-height: 1.74;
-  }
-
-  .section-head {
+  .info-hub-head {
     display: flex;
     align-items: end;
     justify-content: space-between;
-    gap: 1.4rem;
-    margin-bottom: 1.25rem;
+    gap: 1.25rem;
+    margin-bottom: 1rem;
   }
 
-  .head-copy {
-    max-width: 400px;
-    margin-bottom: 0.5rem;
+  .info-hub h2 {
+    max-width: 720px;
+    margin: 0.65rem 0 0;
+    color: var(--ink);
+    font-size: clamp(1.75rem, 2.7vw, 2.65rem);
+    line-height: 1.06;
+    font-weight: 900;
+    letter-spacing: -0.045em;
   }
 
   .mini-cta {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 0.48rem;
     flex: 0 0 auto;
     padding: 0.82rem 1.05rem;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.86);
-    border: 1px solid rgba(11, 103, 195, 0.14);
+    background: linear-gradient(180deg, #f4faff 0%, #9ad5ff 100%);
+    border: 1px solid rgba(11, 103, 195, 0.658);
     color: var(--blue);
     font-weight: 900;
     box-shadow: var(--shadow-md);
@@ -1072,6 +1184,129 @@ const steps = [
     box-shadow: 0 16px 34px rgba(13, 49, 84, 0.12);
   }
 
+  .accordion-list {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .accordion-item {
+    overflow: hidden;
+    border-radius: 22px;
+    background: linear-gradient(180deg, #f4faff 0%, #9ad5ff 100%);
+    border: 1px solid rgba(0, 100, 188, 0.582);
+    box-shadow: var(--shadow-md);
+  }
+
+  .accordion-item[open] {
+    box-shadow: var(--shadow-lg);
+  }
+
+  .accordion-item summary {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 0.9rem;
+    align-items: center;
+    cursor: pointer;
+    padding: 1rem;
+    list-style: none;
+  }
+
+  .accordion-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .summary-icon {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 16px;
+    background: linear-gradient(
+      145deg,
+      rgba(15, 123, 226, 0.14),
+      rgba(0, 179, 147, 0.14)
+    );
+    border-bottom: 3px solid var(--yellow);
+    color: var(--blue);
+    font-size: 1.35rem;
+  }
+
+  .summary-copy {
+    display: grid;
+    gap: 0.16rem;
+    min-width: 0;
+  }
+
+  .summary-copy strong {
+    color: var(--ink);
+    font-size: 1rem;
+    font-weight: 900;
+    line-height: 1.12;
+  }
+
+  .summary-copy small {
+    overflow: hidden;
+    color: var(--muted);
+    font-size: 0.82rem;
+    line-height: 1.25;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .summary-caret {
+    color: var(--blue);
+    font-size: 1.2rem;
+    transition: transform 180ms ease;
+  }
+
+  .accordion-item[open] .summary-caret {
+    transform: rotate(180deg);
+  }
+
+  .accordion-content {
+    padding: 0 1rem 1rem;
+  }
+
+  .accordion-content h3 {
+    margin: 0.1rem 0 0.5rem;
+    color: var(--ink);
+    font-size: clamp(1.35rem, 2.4vw, 2rem);
+    line-height: 1.08;
+    font-weight: 900;
+    letter-spacing: -0.035em;
+  }
+
+  .accordion-content p {
+    color: var(--muted);
+    font-size: clamp(0.96rem, 1.15vw, 1.05rem);
+    line-height: 1.68;
+  }
+
+  .feature-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-top: 0.8rem;
+  }
+
+  .feature-chips span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    padding: 0.52rem 0.72rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.86);
+    border: 1px solid rgba(11, 103, 195, 0.12);
+    color: var(--ink-2);
+    font-size: 0.82rem;
+    font-weight: 800;
+    box-shadow: 0 8px 18px rgba(13, 49, 84, 0.06);
+  }
+
+  .feature-chips i {
+    color: var(--green);
+  }
+
   .modules-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1079,61 +1314,56 @@ const steps = [
   }
 
   .module-card {
-    min-height: 220px;
-    padding: 1.2rem;
+    min-height: 190px;
+    padding: 1.05rem;
     border-radius: var(--radius-lg);
-    background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(244, 250, 255, 0.82));
-    border: 1px solid rgba(255, 255, 255, 0.7);
-    box-shadow: var(--shadow-lg);
-    transition:
-      transform 160ms ease,
-      box-shadow 160ms ease,
-      border-color 160ms ease;
-  }
-
-  .module-card:hover {
-    transform: translateY(-4px);
-    border-color: rgba(11, 103, 195, 0.18);
-    box-shadow: 0 22px 44px rgba(13, 49, 84, 0.14);
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.92),
+      rgba(244, 250, 255, 0.84)
+    );
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    box-shadow: var(--shadow-md);
   }
 
   .icon-badge {
     display: grid;
     place-items: center;
-    width: 50px;
-    height: 50px;
-    margin-bottom: 1rem;
-    border-radius: 16px;
-    background: linear-gradient(145deg, rgba(15, 123, 226, 0.14), rgba(0, 179, 147, 0.14));
+    width: 46px;
+    height: 46px;
+    margin-bottom: 0.85rem;
+    border-radius: 15px;
+    background: linear-gradient(
+      145deg,
+      rgba(15, 123, 226, 0.14),
+      rgba(0, 179, 147, 0.14)
+    );
     color: var(--blue);
-    font-size: 1.48rem;
+    font-size: 1.35rem;
     border-bottom: 3px solid var(--yellow);
   }
 
   .module-card h3 {
-    margin-bottom: 0.45rem;
+    margin-bottom: 0.4rem;
     color: var(--ink);
-    font-size: 1.04rem;
-    font-weight: 950;
-    letter-spacing: -0.02em;
+    font-size: 1rem;
+    line-height: 1.16;
+    font-weight: 900;
+    letter-spacing: -0.025em;
   }
 
   .module-card p {
     margin-bottom: 0;
     color: rgba(16, 34, 53, 0.72);
-    font-size: 0.92rem;
-  }
-
-  .sectors-section {
-    overflow: hidden;
+    font-size: 0.88rem;
+    line-height: 1.45;
   }
 
   .carousel-toolbar {
     display: flex;
     justify-content: flex-end;
     gap: 0.6rem;
-    margin: -0.25rem 0 1rem;
+    margin: 0 0 0.8rem;
   }
 
   .carousel-button {
@@ -1144,7 +1374,7 @@ const steps = [
     cursor: pointer;
     border: 1px solid rgba(255, 255, 255, 0.76);
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.88);
+    background: rgba(255, 255, 255, 0.9);
     color: var(--blue);
     font-size: 1.2rem;
     box-shadow: var(--shadow-md);
@@ -1156,14 +1386,14 @@ const steps = [
 
   .carousel-button:hover {
     transform: translateY(-2px);
-    background: rgba(255, 255, 255, 0.96);
+    background: rgba(255, 255, 255, 0.98);
     box-shadow: 0 16px 30px rgba(13, 49, 84, 0.12);
   }
 
   .sectors-carousel-shell {
     position: relative;
-    margin-inline: calc(clamp(1.25rem, 3vw, 2rem) * -1);
-    padding-inline: clamp(1.25rem, 3vw, 2rem);
+    margin-inline: -1rem;
+    padding-inline: 1rem;
   }
 
   .sectors-carousel-shell::before,
@@ -1172,7 +1402,7 @@ const steps = [
     position: absolute;
     top: 0;
     bottom: 0;
-    width: 48px;
+    width: 36px;
     pointer-events: none;
     z-index: 2;
   }
@@ -1189,11 +1419,11 @@ const steps = [
 
   .sectors-carousel {
     display: flex;
-    gap: 0.9rem;
+    gap: 0.85rem;
     overflow-x: auto;
     overflow-y: hidden;
     scroll-snap-type: x mandatory;
-    scroll-padding-inline: clamp(1.25rem, 3vw, 2rem);
+    scroll-padding-inline: 1rem;
     padding: 0.15rem 0 0.75rem;
     scrollbar-width: thin;
     scrollbar-color: rgba(0, 99, 188, 0.4) rgba(16, 34, 53, 0.08);
@@ -1216,8 +1446,8 @@ const steps = [
 
   .sector-card {
     position: relative;
-    flex: 0 0 calc((100% - 1.8rem) / 3);
-    min-height: 286px;
+    flex: 0 0 calc((100% - 1.7rem) / 3);
+    min-height: 265px;
     overflow: hidden;
     border-radius: var(--radius-lg);
     border: 1px solid rgba(255, 255, 255, 0.5);
@@ -1247,14 +1477,18 @@ const steps = [
     inset: 0;
     background:
       linear-gradient(180deg, rgba(0, 83, 161, 0.06), rgba(16, 34, 53, 0.72)),
-      radial-gradient(circle at 20% 10%, rgba(0, 179, 147, 0.16), transparent 62%);
+      radial-gradient(
+        circle at 20% 10%,
+        rgba(0, 179, 147, 0.16),
+        transparent 62%
+      );
     z-index: -1;
   }
 
   .sector-content {
     position: absolute;
     inset: auto 0 0;
-    padding: 1.15rem;
+    padding: 1rem;
   }
 
   .sector-content span {
@@ -1275,33 +1509,22 @@ const steps = [
   .sector-content h3 {
     margin-bottom: 0.35rem;
     color: #f7fbff;
-    font-size: 1.28rem;
-    font-weight: 950;
-    letter-spacing: -0.04em;
+    font-size: 1.18rem;
+    line-height: 1.08;
+    font-weight: 900;
+    letter-spacing: -0.035em;
   }
 
   .sector-content p {
     margin-bottom: 0;
     color: rgba(241, 248, 255, 0.92);
-    font-size: 0.9rem;
-    line-height: 1.5;
-  }
-
-  .split-section {
-    display: grid;
-    grid-template-columns: minmax(0, 0.95fr) minmax(320px, 1.05fr);
-    gap: 1.25rem;
-    align-items: center;
-  }
-
-  .split-copy p:last-child {
-    max-width: 64ch;
-    margin-bottom: 0;
+    font-size: 0.86rem;
+    line-height: 1.45;
   }
 
   .steps-list {
     display: grid;
-    gap: 0.8rem;
+    gap: 0.75rem;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -1314,7 +1537,11 @@ const steps = [
     align-items: center;
     padding: 0.95rem;
     border-radius: var(--radius-md);
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(244, 250, 255, 0.82));
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.92),
+      rgba(244, 250, 255, 0.84)
+    );
     border: 1px solid rgba(255, 255, 255, 0.74);
     box-shadow: var(--shadow-md);
   }
@@ -1322,8 +1549,8 @@ const steps = [
   .steps-list span {
     display: grid;
     place-items: center;
-    width: 48px;
-    height: 48px;
+    width: 46px;
+    height: 46px;
     border-radius: 16px;
     background: linear-gradient(145deg, var(--blue), var(--green));
     color: #ffffff;
@@ -1341,22 +1568,46 @@ const steps = [
   .cta-card {
     display: flex;
     justify-content: space-between;
-    gap: 1.5rem;
+    gap: 1.2rem;
     align-items: center;
+    padding: 1rem;
+    border-radius: 22px;
     background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(243, 249, 255, 0.84)),
-      radial-gradient(circle at 100% 0%, rgba(15, 123, 226, 0.08), transparent 18rem);
+      linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.92),
+        rgba(243, 249, 255, 0.86)
+      ),
+      radial-gradient(
+        circle at 100% 0%,
+        rgba(15, 123, 226, 0.08),
+        transparent 18rem
+      );
+    border: 1px solid rgba(255, 255, 255, 0.74);
+    box-shadow: var(--shadow-md);
   }
 
-  .cta-card p {
-    max-width: 72ch;
+  .compact-cta h3 {
+    margin-bottom: 0.4rem;
+    color: var(--ink);
+    font-size: clamp(1.35rem, 2.4vw, 2rem);
+    line-height: 1.08;
+    font-weight: 900;
+    letter-spacing: -0.035em;
+  }
+
+  .compact-cta p {
+    max-width: 68ch;
     margin-bottom: 0;
+    color: var(--muted);
+    font-size: 0.96rem;
+    line-height: 1.6;
   }
 
   .cta-actions {
     display: grid;
     gap: 0.72rem;
-    min-width: 260px;
+    min-width: 240px;
   }
 
   .cta-primary,
@@ -1365,8 +1616,8 @@ const steps = [
     align-items: center;
     justify-content: center;
     gap: 0.55rem;
-    min-height: 54px;
-    padding: 0.95rem 1rem;
+    min-height: 52px;
+    padding: 0.88rem 1rem;
     border-radius: 999px;
     font-weight: 950;
   }
@@ -1379,7 +1630,7 @@ const steps = [
   }
 
   .cta-secondary {
-    background: rgba(255, 255, 255, 0.88);
+    background: rgba(255, 255, 255, 0.9);
     border: 1px solid rgba(11, 103, 195, 0.14);
     color: var(--blue);
     box-shadow: var(--shadow-md);
@@ -1421,7 +1672,7 @@ const steps = [
     width: 44px;
     height: 44px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.88);
+    background: rgba(255, 255, 255, 0.9);
     border: 1px solid rgba(255, 255, 255, 0.76);
     color: var(--blue);
     font-size: 1.25rem;
@@ -1452,7 +1703,7 @@ const steps = [
     }
 
     .sector-card {
-      flex-basis: calc((100% - 0.9rem) / 2);
+      flex-basis: calc((100% - 0.85rem) / 2);
     }
   }
 
@@ -1464,11 +1715,10 @@ const steps = [
 
     .hero-card {
       grid-template-columns: 1fr;
-      grid-template-rows: auto auto auto;
+      grid-template-rows: auto auto;
       grid-template-areas:
         "media"
-        "actions"
-        "content";
+        "actions";
       min-height: auto;
     }
 
@@ -1481,23 +1731,23 @@ const steps = [
     }
 
     .hero-content {
-      min-height: auto;
-      padding: 1.4rem;
+      display: none;
     }
 
-    .headline {
-      max-width: 11ch;
+    .info-hub-head {
+      align-items: stretch;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .mini-cta {
+      width: 100%;
     }
 
     .modules-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .split-section {
-      grid-template-columns: 1fr;
-    }
-
-    .section-head,
     .cta-card {
       align-items: stretch;
       flex-direction: column;
@@ -1516,9 +1766,7 @@ const steps = [
     }
 
     .hero-card,
-    .section,
-    .split-section,
-    .cta-card,
+    .info-hub,
     .micro-footer {
       border-radius: 24px;
     }
@@ -1548,50 +1796,72 @@ const steps = [
       grid-template-columns: repeat(3, minmax(0, 1fr));
       align-content: center;
       flex: 1;
-      gap: clamp(1.1rem, 4svh, 2rem) 0.55rem;
+      gap: clamp(1rem, 4svh, 1.7rem) 0.55rem;
     }
 
     .action-icon {
-      width: clamp(60px, 16vw, 72px);
-      height: clamp(60px, 16vw, 72px);
-      border-radius: 22px;
-      font-size: clamp(1.7rem, 7vw, 2.05rem);
+      width: clamp(62px, 17vw, 78px);
+      height: clamp(62px, 17vw, 78px);
+      font-size: clamp(1.82rem, 7.4vw, 2.26rem);
+    }
+
+    .action-link {
+      gap: 0.58rem;
     }
 
     .action-link strong {
-      max-width: 8ch;
-      font-size: clamp(0.8rem, 3.3vw, 0.96rem);
+      max-width: 100%;
+      font-size: clamp(0.76rem, 3vw, 0.92rem);
+      white-space: normal;
+      line-height: 1.08;
     }
 
-    .brand-block {
-      align-items: flex-start;
-      gap: 0.85rem;
-      margin-bottom: 1.35rem;
+    .info-hub {
+      padding: 1rem;
     }
 
-    .logo-wrap {
-      width: 64px;
-      height: 64px;
+    .info-hub h2 {
+      max-width: 13.5ch;
+      font-size: clamp(1.55rem, 7.4vw, 2.05rem);
+      line-height: 1.08;
+    }
+
+    .accordion-item {
       border-radius: 20px;
     }
 
-    .logo-wrap img {
-      width: 46px;
-      height: 46px;
+    .accordion-item summary {
+      gap: 0.72rem;
+      padding: 0.85rem;
     }
 
-    h1 {
-      font-size: 2rem;
-      letter-spacing: -0.055em;
+    .summary-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      font-size: 1.22rem;
     }
 
-    .headline {
-      max-width: 100%;
-      font-size: clamp(2.2rem, 14vw, 3.35rem);
+    .summary-copy strong {
+      font-size: 0.95rem;
     }
 
-    .intro {
-      font-size: 1rem;
+    .summary-copy small {
+      font-size: 0.76rem;
+    }
+
+    .accordion-content {
+      padding: 0 0.85rem 0.9rem;
+    }
+
+    .accordion-content h3,
+    .compact-cta h3 {
+      font-size: clamp(1.22rem, 6.6vw, 1.72rem);
+    }
+
+    .accordion-content p {
+      font-size: 0.92rem;
+      line-height: 1.62;
     }
 
     .modules-grid {
@@ -1600,75 +1870,60 @@ const steps = [
     }
 
     .module-card {
-      min-height: 190px;
-      padding: 0.9rem;
+      min-height: 174px;
+      padding: 0.8rem;
       border-radius: 18px;
     }
 
     .icon-badge {
-      width: 42px;
-      height: 42px;
-      margin-bottom: 0.75rem;
+      width: 40px;
+      height: 40px;
+      margin-bottom: 0.7rem;
       border-radius: 14px;
-      font-size: 1.26rem;
+      font-size: 1.22rem;
     }
 
     .module-card h3 {
-      font-size: 0.92rem;
-      line-height: 1.15;
+      font-size: 0.84rem;
+      line-height: 1.14;
     }
 
     .module-card p {
-      font-size: 0.78rem;
-      line-height: 1.45;
+      font-size: 0.72rem;
+      line-height: 1.38;
     }
 
     .carousel-toolbar {
       justify-content: flex-start;
-      margin-top: 0.25rem;
-    }
-
-    .sectors-carousel-shell {
-      margin-inline: -1rem;
-      padding-inline: 1rem;
-    }
-
-    .sectors-carousel {
-      gap: 0.75rem;
-      scroll-padding-inline: 1rem;
     }
 
     .sector-card {
       flex-basis: 82%;
-      min-height: 255px;
-    }
-
-    .sector-content {
-      padding: 1rem;
+      min-height: 245px;
     }
 
     .sector-content h3 {
-      font-size: 1.18rem;
+      font-size: 1.08rem;
     }
 
     .sector-content p {
-      font-size: 0.84rem;
-    }
-
-    .section,
-    .split-section,
-    .cta-card {
-      padding: 1rem;
-    }
-
-    .section h2,
-    .split-section h2,
-    .cta-card h2 {
-      font-size: clamp(1.85rem, 11vw, 2.55rem);
+      font-size: 0.8rem;
     }
 
     .steps-list li {
       align-items: flex-start;
+      padding: 0.85rem;
+    }
+
+    .steps-list span {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+    }
+
+    .steps-list p {
+      font-size: 0.9rem;
+      line-height: 1.45;
     }
 
     .micro-footer {
@@ -1692,29 +1947,32 @@ const steps = [
       min-height: calc(100svh - clamp(230px, 35svh, 285px) - 16px);
     }
 
+    .action-grid {
+      gap: 1rem 0.36rem;
+    }
+
     .action-icon {
-      width: 56px;
-      height: 56px;
-      border-radius: 18px;
-      font-size: 1.55rem;
+      width: 58px;
+      height: 58px;
+      font-size: 1.68rem;
     }
 
     .action-link strong {
-      max-width: 7ch;
-      font-size: 0.74rem;
+      font-size: 0.7rem;
+      line-height: 1.05;
     }
 
     .module-card {
-      min-height: 178px;
-      padding: 0.74rem;
+      min-height: 164px;
+      padding: 0.7rem;
     }
 
     .module-card h3 {
-      font-size: 0.84rem;
+      font-size: 0.78rem;
     }
 
     .module-card p {
-      font-size: 0.72rem;
+      font-size: 0.68rem;
     }
 
     .sector-card {
@@ -1730,178 +1988,4 @@ const steps = [
       transition: none !important;
     }
   }
-
-  /* =========================================================
-   AJUSTE PREMIUM DE TIPOGRAFÍA
-   Títulos más limpios, menos gigantes y mejor legibilidad móvil
-   ========================================================= */
-
-h1,
-.headline,
-.section h2,
-.split-section h2,
-.cta-card h2 {
-  text-wrap: balance;
-}
-
-/* Marca principal */
-h1 {
-  font-size: clamp(1.75rem, 4.2vw, 3.35rem);
-  line-height: 1;
-  font-weight: 900;
-  letter-spacing: -0.045em;
-}
-
-/* Título grande del hero */
-.headline {
-  max-width: 15ch;
-  margin-bottom: 1rem;
-  font-size: clamp(2.15rem, 4.2vw, 4rem);
-  line-height: 1.02;
-  font-weight: 900;
-  letter-spacing: -0.055em;
-}
-
-/* Títulos de secciones */
-.section h2,
-.split-section h2,
-.cta-card h2 {
-  max-width: 760px;
-  margin: 0.65rem 0 0.9rem;
-  font-size: clamp(1.85rem, 2.7vw, 2.75rem);
-  line-height: 1.06;
-  font-weight: 900;
-  letter-spacing: -0.045em;
-}
-
-/* Texto descriptivo más respirable */
-.intro,
-.section p,
-.split-section p,
-.cta-card p {
-  font-size: clamp(0.98rem, 1.15vw, 1.08rem);
-  line-height: 1.72;
-}
-
-/* Kicker más fino, menos pesado */
-.eyebrow,
-.section-kicker,
-.quick-actions-title {
-  font-weight: 900;
-  letter-spacing: 0.13em;
-}
-
-/* Títulos dentro de cards */
-.module-card h3 {
-  font-size: 1rem;
-  line-height: 1.16;
-  font-weight: 900;
-  letter-spacing: -0.025em;
-}
-
-.sector-content h3 {
-  font-size: 1.18rem;
-  line-height: 1.08;
-  font-weight: 900;
-  letter-spacing: -0.035em;
-}
-
-/* =========================================================
-   TABLET / MÓVIL
-   ========================================================= */
-
-@media (max-width: 980px) {
-  h1 {
-    font-size: clamp(1.7rem, 5.5vw, 2.45rem);
-    line-height: 1.02;
-    letter-spacing: -0.04em;
-  }
-
-  .headline {
-    max-width: 13.5ch;
-    font-size: clamp(2rem, 7vw, 3rem);
-    line-height: 1.03;
-    letter-spacing: -0.05em;
-  }
-
-  .section h2,
-  .split-section h2,
-  .cta-card h2 {
-    max-width: 13.5ch;
-    font-size: clamp(1.85rem, 6.4vw, 2.55rem);
-    line-height: 1.05;
-    letter-spacing: -0.045em;
-  }
-}
-
-@media (max-width: 640px) {
-  h1 {
-    font-size: clamp(1.45rem, 6vw, 2rem);
-    line-height: 1.02;
-    letter-spacing: -0.035em;
-  }
-
-  .headline {
-    max-width: 12.8ch;
-    font-size: clamp(1.95rem, 10.2vw, 2.75rem);
-    line-height: 1.04;
-    font-weight: 900;
-    letter-spacing: -0.045em;
-  }
-
-  .intro {
-    font-size: 0.98rem;
-    line-height: 1.7;
-  }
-
-  .section h2,
-  .split-section h2,
-  .cta-card h2 {
-    max-width: 13.2ch;
-    font-size: clamp(1.65rem, 8.2vw, 2.22rem);
-    line-height: 1.07;
-    font-weight: 900;
-    letter-spacing: -0.04em;
-  }
-
-  .section.compact h2 {
-    max-width: 12.5ch;
-    font-size: clamp(1.7rem, 8vw, 2.25rem);
-  }
-
-  #modulos {
-    max-width: 13.5ch;
-    font-size: clamp(1.65rem, 7.6vw, 2.15rem);
-  }
-
-  .module-card h3 {
-    font-size: 0.88rem;
-    line-height: 1.15;
-    letter-spacing: -0.015em;
-  }
-
-  .module-card p {
-    font-size: 0.76rem;
-    line-height: 1.42;
-  }
-}
-
-@media (max-width: 380px) {
-  .headline {
-    max-width: 12ch;
-    font-size: clamp(1.78rem, 9.5vw, 2.35rem);
-  }
-
-  .section h2,
-  .split-section h2,
-  .cta-card h2,
-  #modulos {
-    max-width: 12.5ch;
-    font-size: clamp(1.48rem, 7.6vw, 1.95rem);
-  }
-
-  .intro {
-    font-size: 0.92rem;
-  }
-}
 </style>
