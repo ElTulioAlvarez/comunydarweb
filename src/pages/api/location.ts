@@ -1,5 +1,4 @@
 import type { APIRoute } from 'astro';
-import { createHash, timingSafeEqual } from 'node:crypto';
 import { isIP } from 'node:net';
 import { getSupabaseServer } from '../../lib/supabase.server';
 import { parseMeasurement } from '../../lib/location-measurement';
@@ -8,23 +7,17 @@ export const prerender = false;
 const json = (body: object, status = 200) => Response.json(body, {
   status, headers: { 'Cache-Control': 'no-store' }
 });
-const digest = (value: string) => createHash('sha256').update(value).digest();
 
 export const POST: APIRoute = async (context) => {
   const { request } = context;
   const enabled = process.env.LOCATION_TEST_ENABLED ?? import.meta.env.LOCATION_TEST_ENABLED;
-  const code = process.env.ATTENDANCE_TEST_CODE ?? import.meta.env.ATTENDANCE_TEST_CODE;
-  if (enabled !== 'true' || !code || code.length < 20 || code.length > 256) {
-    return json({error: 'Laboratorio deshabilitado o sin código de acceso.'}, 503);
+  if (enabled !== 'true') {
+    return json({error: 'Laboratorio deshabilitado.'}, 503);
   }
   const allowed = ['https://comuny-dar.com', 'https://www.comuny-dar.com'];
   if (import.meta.env.DEV) allowed.push('http://localhost:4321', 'http://127.0.0.1:4321');
   const origin = request.headers.get('origin');
   if (!origin || !allowed.includes(origin)) return json({error: 'Origen no autorizado.'}, 403);
-  const provided = request.headers.get('x-attendance-test-code') ?? '';
-  if (provided.length > 256 || !timingSafeEqual(digest(code), digest(provided))) {
-    return json({error: 'Código de acceso incorrecto.'}, 401);
-  }
   if (request.headers.get('content-type')?.split(';')[0].trim().toLowerCase() !== 'application/json') {
     return json({error: 'Formato inválido.'}, 415);
   }

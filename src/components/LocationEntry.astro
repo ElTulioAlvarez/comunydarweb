@@ -9,8 +9,6 @@ const endpoint = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/api/location`;
       <h2 id="location-entry-title">¿Compartir tu ubicación?</h2>
       <p id="location-entry-description">Si participas en las pruebas de asistencia de RH, puedes compartir una medición de tu dispositivo. Guardaremos tus coordenadas sin redondear, precisión estimada, IP de conexión, tipo de dispositivo y hora del servidor en una base de datos de acceso restringido.</p>
       <p>La prueba es voluntaria, no verifica tu asistencia y no realiza seguimiento continuo. Si eres cliente o prefieres no participar, continúa a la tienda sin compartir datos.</p>
-      <label for="location-entry-code">Código de prueba proporcionado por RH</label>
-      <input id="location-entry-code" type="password" required minlength="20" maxlength="256" autocomplete="off" spellcheck="false" placeholder="Código de acceso" />
       <p class="location-entry-small">Al pulsar «Aceptar y compartir», autorizas el registro de estos datos. El navegador podrá pedirte permiso de ubicación. Si lo concedes, se enviará una sola medición automáticamente.</p>
       <p class="location-entry-status" role="status" aria-live="polite"></p>
       <div class="location-entry-actions">
@@ -25,12 +23,11 @@ const endpoint = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/api/location`;
   const root = document.querySelector<HTMLElement>('.location-entry')!;
   const dialog = root.querySelector<HTMLDialogElement>('dialog')!;
   const form = root.querySelector<HTMLFormElement>('form')!;
-  const code = root.querySelector<HTMLInputElement>('#location-entry-code')!;
   const accept = root.querySelector<HTMLButtonElement>('.location-entry-accept')!;
   const skip = root.querySelector<HTMLButtonElement>('.location-entry-skip')!;
   const trigger = root.querySelector<HTMLButtonElement>('.location-entry-trigger')!;
   const status = root.querySelector<HTMLElement>('.location-entry-status')!;
-  const sessionKey = 'comunydar-location-entry-v1';
+  const sessionKey = 'comunydar-location-entry-v2';
   let generation = 0;
   let phase: 'idle' | 'locating' | 'saving' | 'done' = 'idle';
   const remember = () => { try { sessionStorage.setItem(sessionKey, 'shown'); } catch { /* storage optional */ } };
@@ -45,21 +42,18 @@ const endpoint = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/api/location`;
     phase = value;
     status.textContent = message;
     accept.disabled = value !== 'idle';
-    code.disabled = value !== 'idle';
     skip.disabled = value === 'saving';
     skip.textContent = value === 'locating' ? 'Cancelar medición' : value === 'done' ? 'Continuar a la tienda' : 'Continuar sin compartir';
   }
   function open() {
     if (dialog.open) return;
     setPhase('idle', '');
-    code.value = '';
     dialog.showModal();
   }
   function close() {
     if (phase === 'saving') return;
     generation++;
     remember();
-    code.value = '';
     dialog.close();
   }
   trigger.addEventListener('click', open);
@@ -72,7 +66,6 @@ const endpoint = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/api/location`;
       setPhase('idle', 'La ubicación requiere HTTPS y un navegador compatible.'); return;
     }
     const current = ++generation;
-    const accessCode = code.value;
     setPhase('locating', 'Esperando permiso del navegador y una lectura de ubicación…');
     try {
       navigator.geolocation.getCurrentPosition(async ({coords}) => {
@@ -85,14 +78,13 @@ const endpoint = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/api/location`;
         try {
           const response = await fetch(root.dataset.endpoint!, {
             method: 'POST', cache: 'no-store',
-            headers: {'Content-Type':'application/json','x-attendance-test-code':accessCode},
+            headers: {'Content-Type':'application/json'},
             body: JSON.stringify({latitude,longitude,accuracy,deviceType:deviceType(),consent:true})
           });
           const result = await response.json();
           if (current !== generation) return;
           if (!response.ok || !result.success) throw new Error(result.error || 'No se pudo confirmar el registro.');
           remember();
-          code.value = '';
           setPhase('done', `Medición registrada. Incertidumbre estimada: ±${accuracy.toFixed(2)} m. IP guardada: ${result.ipRecorded ? 'sí' : 'no disponible'}.`);
         } catch (error) {
           if (current === generation) setPhase('idle', error instanceof Error ? error.message : 'No se pudo confirmar el registro.');
@@ -103,7 +95,7 @@ const endpoint = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/api/location`;
       }, {enableHighAccuracy:true,maximumAge:0,timeout:30000});
     } catch { setPhase('idle', 'No fue posible iniciar la medición.'); }
   });
-  window.addEventListener('pagehide', () => { generation++; code.value = ''; });
+  window.addEventListener('pagehide', () => { generation++; });
   window.addEventListener('pageshow', (event) => { if (event.persisted && dialog.open) { setPhase('idle', 'Puedes iniciar una nueva prueba.'); } });
   // El aviso se abre al entrar; la API de ubicación solo tras una acción afirmativa.
   if (!alreadyShown()) { remember(); open(); }
@@ -117,8 +109,6 @@ const endpoint = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/api/location`;
   .location-entry-form h2 { font-size:24px; line-height:1.15; font-weight:750; margin:0; }
   .location-entry-form p { margin:0; font-size:14px; line-height:1.5; }
   .location-entry-form .location-entry-kicker { font-size:11px; letter-spacing:.12em; font-weight:700; color:#245442; }
-  .location-entry-form label { font-size:14px; font-weight:650; }
-  .location-entry-form input { min-width:0; width:100%; padding:11px; border:1px solid #b5c9bc; border-radius:8px; background:#fff; color:#20352d; }
   .location-entry-form .location-entry-small { font-size:13px; }
   .location-entry-status:empty { display:none; }
   .location-entry-status:not(:empty) { padding:10px; border-radius:8px; background:#eef3eb; }

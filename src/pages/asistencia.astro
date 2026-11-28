@@ -25,8 +25,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <section class="panel" aria-labelledby="test-title">
         <h2 id="test-title">Nueva medición</h2>
         <form id="location-form" data-endpoint={`${base}/api/location`}>
-          <label for="access-code">Código de acceso a la prueba</label>
-          <input id="access-code" type="password" minlength="20" maxlength="256" required autocomplete="off" spellcheck="false" placeholder="Código proporcionado por RH" />
           <div class="notice"><strong>Datos que se guardarán</strong><p>Latitud, longitud, precisión estimada, IP de conexión, tipo de dispositivo y hora del servidor. Los datos son para evaluar la precisión del futuro sistema de asistencia, no para calificar tu entrada. Comparte únicamente desde el dispositivo que deseas probar. No se realiza seguimiento continuo.</p><p>La prueba es voluntaria; puedes cancelarla antes del envío o continuar en la tienda sin compartir tu ubicación. Los datos de prueba deben eliminarse al terminar la evaluación.</p></div>
           <label class="check"><input id="consent" type="checkbox" required /> <span>Acepto compartir mi ubicación e IP y guardar esta medición para las pruebas de RH.</span></label>
           <button id="measure" type="submit">Medir y registrar ubicación</button>
@@ -55,7 +53,6 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 <script>
   import { bestReading, type DeviceType } from '../lib/location-measurement';
   const form = document.querySelector<HTMLFormElement>('#location-form')!;
-  const code = document.querySelector<HTMLInputElement>('#access-code')!;
   const consent = document.querySelector<HTMLInputElement>('#consent')!;
   const measure = document.querySelector<HTMLButtonElement>('#measure')!;
   const cancel = document.querySelector<HTMLButtonElement>('#cancel')!;
@@ -76,7 +73,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     window.clearInterval(ticker);
   }
   function finish(message: string) {
-    clearCapture(); active = false; measure.disabled = false; code.disabled = false;
+    clearCapture(); active = false; measure.disabled = false;
     consent.disabled = false; cancel.hidden = true; progress.hidden = true;
     status.textContent = message;
   }
@@ -103,7 +100,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     let best: Reading | null = null;
     let count = 0;
     let lastError = '';
-    measure.disabled = true; consent.disabled = true; code.disabled = true;
+    measure.disabled = true; consent.disabled = true;
     cancel.hidden = false; progress.hidden = false; progress.value = 0;
     for (const id of ['latitude','longitude','accuracy','samples','registered','ip','reference']) set(id,'—');
     status.textContent = 'Esperando permiso y lecturas de ubicación…';
@@ -115,7 +112,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       status.textContent = 'Guardando la mejor medición…';
       try {
         const response = await fetch(form.dataset.endpoint!, {
-          method: 'POST', headers: { 'Content-Type': 'application/json', 'x-attendance-test-code': code.value },
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ ...best, deviceType: deviceType(), consent: true }), cache: 'no-store'
         });
         const result = await response.json();
