@@ -1,204 +1,119 @@
-
 ---
-const endpoint = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/api/location`;
+const endpoint = ${import.meta.env.BASE_URL.replace(/\/$/, '')}/api/location;
 ---
-
 <div class="location-entry" data-endpoint={endpoint}>
-  <p class="location-notice">
-    Prueba voluntaria de RH. Al participar se registrarán
-    tu ubicación, precisión, IP, tipo de dispositivo
-    y hora del servidor.
-  </p>
-
-  <button class="location-trigger" type="button">
-    Compartir ubicación
-  </button>
-
-  <p class="location-status" role="status" aria-live="polite"></p>
+  <button class="location-entry-trigger" type="button">Prueba de ubicación · RH</button>
+  <dialog class="location-entry-dialog" aria-labelledby="location-entry-title" aria-describedby="location-entry-description">
+    <form class="location-entry-form">
+      <p class="location-entry-kicker">COMUNYDAR · PRUEBAS DE RH</p>
+      <h2 id="location-entry-title">¿Compartir tu ubicación?</h2>
+      <p id="location-entry-description">Si participas en las pruebas de asistencia de RH, puedes compartir una medición de tu dispositivo. Guardaremos tus coordenadas sin redondear, precisión estimada, IP de conexión, tipo de dispositivo y hora del servidor en una base de datos de acceso restringido.</p>
+      <p>La prueba es voluntaria, no verifica tu asistencia y no realiza seguimiento continuo. Si eres cliente o prefieres no participar, continúa a la tienda sin compartir datos.</p>
+      <p class="location-entry-small">Al pulsar «Aceptar y compartir», autorizas el registro de estos datos. El navegador podrá pedirte permiso de ubicación. Si lo concedes, se enviará una sola medición automáticamente.</p>
+      <p class="location-entry-status" role="status" aria-live="polite"></p>
+      <div class="location-entry-actions">
+        <button class="location-entry-skip" type="button">Continuar sin compartir</button>
+        <button class="location-entry-accept" type="submit">Aceptar y compartir</button>
+      </div>
+    </form>
+  </dialog>
 </div>
-
 <script>
-  import type { DeviceType } from '../lib/location-measurement';
-
+  import { type DeviceType } from '../lib/location-measurement';
   const root = document.querySelector<HTMLElement>('.location-entry')!;
-  const trigger = root.querySelector<HTMLButtonElement>('.location-trigger')!;
-  const status = root.querySelector<HTMLElement>('.location-status')!;
-
-  const endpoint = root.dataset.endpoint!;
-  const sessionKey = 'comunydar-location-registered-v3';
-
-  let processing = false;
-
+  const dialog = root.querySelector<HTMLDialogElement>('dialog')!;
+  const form = root.querySelector<HTMLFormElement>('form')!;
+  const accept = root.querySelector<HTMLButtonElement>('.location-entry-accept')!;
+  const skip = root.querySelector<HTMLButtonElement>('.location-entry-skip')!;
+  const trigger = root.querySelector<HTMLButtonElement>('.location-entry-trigger')!;
+  const status = root.querySelector<HTMLElement>('.location-entry-status')!;
+  const sessionKey = 'comunydar-location-entry-v2';
+  let generation = 0;
+  let phase: 'idle' | 'locating' | 'saving' | 'done' = 'idle';
+  const remember = () => { try { sessionStorage.setItem(sessionKey, 'shown'); } catch { /* storage optional */ } };
+  const alreadyShown = () => { try { return sessionStorage.getItem(sessionKey) === 'shown'; } catch { return false; } };
   function deviceType(): DeviceType {
     const ua = navigator.userAgent;
-
-    if (
-      /iPad|Tablet/i.test(ua) ||
-      (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1) ||
-      (/Android/i.test(ua) && !/Mobile/i.test(ua))
-    ) {
-      return 'tablet';
-    }
-
-    if (/Mobi|Android|iPhone/i.test(ua)) {
-      return 'mobile';
-    }
-
+    if (/iPad|Tablet/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1) || (/Android/i.test(ua) && !/Mobile/i.test(ua))) return 'tablet';
+    if (/Mobi|Android|iPhone/i.test(ua)) return 'mobile';
     return ua ? 'desktop' : 'unknown';
   }
-
-  function alreadyRegistered(): boolean {
-    try {
-      return sessionStorage.getItem(sessionKey) === 'true';
-    } catch {
-      return false;
-    }
-  }
-
-  function setRegistered(): void {
-    try {
-      sessionStorage.setItem(sessionKey, 'true');
-    } catch {
-      // El almacenamiento de sesión es opcional.
-    }
-  }
-
-  function finish(message: string): void {
-    processing = false;
-    trigger.disabled = false;
+  function setPhase(value: typeof phase, message: string) {
+    phase = value;
     status.textContent = message;
+    accept.disabled = value !== 'idle';
+    skip.disabled = value === 'saving';
+    skip.textContent = value === 'locating' ? 'Cancelar medición' : value === 'done' ? 'Continuar a la tienda' : 'Continuar sin compartir';
   }
-
-  function requestLocation(): void {
-    if (processing || alreadyRegistered()) return;
-
+  function open() {
+    if (dialog.open) return;
+    setPhase('idle', '');
+    dialog.showModal();
+  }
+  function close() {
+    if (phase === 'saving') return;
+    generation++;
+    remember();
+    dialog.close();
+  }
+  trigger.addEventListener('click', open);
+  skip.addEventListener('click', close);
+  dialog.addEventListener('cancel', (event) => { event.preventDefault(); close(); });
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (phase !== 'idle' || !form.reportValidity()) return;
     if (!window.isSecureContext || !navigator.geolocation) {
-      finish('La ubicación requiere HTTPS y un navegador compatible.');
-      return;
+      setPhase('idle', 'La ubicación requiere HTTPS y un navegador compatible.'); return;
     }
-
-    processing = true;
-    trigger.disabled = true;
-    status.textContent = 'Obteniendo ubicación...';
-
-    navigator.geolocation.getCurrentPosition(
-      async ({ coords }) => {
-        const { latitude, longitude, accuracy } = coords;
-
-        if (
-          ![latitude, longitude, accuracy].every(Number.isFinite) ||
-          Math.abs(latitude) > 90 ||
-          Math.abs(longitude) > 180 ||
-          accuracy < 0
-        ) {
-          finish('La medición obtenida no es válida.');
-          return;
+    const current = ++generation;
+    setPhase('locating', 'Esperando permiso del navegador y una lectura de ubicación…');
+    try {
+      navigator.geolocation.getCurrentPosition(async ({coords}) => {
+        if (current !== generation || phase !== 'locating' || !dialog.open) return;
+        const {latitude, longitude, accuracy} = coords;
+        if (![latitude,longitude,accuracy].every(Number.isFinite) || accuracy < 0 || Math.abs(latitude) > 90 || Math.abs(longitude) > 180) {
+          setPhase('idle', 'El navegador devolvió una medición inválida.'); return;
         }
-
+        setPhase('saving', 'Guardando la medición autorizada…');
         try {
-          status.textContent = 'Registrando ubicación...';
-
-          const response = await fetch(endpoint, {
-            method: 'POST',
-            cache: 'no-store',
-            headers: {
-              'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-              latitude,
-              longitude,
-              accuracy,
-              deviceType: deviceType(),
-              consent: true
-            })
+          const response = await fetch(root.dataset.endpoint!, {
+            method: 'POST', cache: 'no-store',
+            headers: {'Content-Type':'application/json'},
+            body: JSON.stringify({latitude,longitude,accuracy,deviceType:deviceType(),consent:true})
           });
-
           const result = await response.json();
-
-          if (!response.ok || !result.success) {
-            throw new Error(
-              result.error || 'No se pudo registrar la ubicación.'
-            );
-          }
-
-          setRegistered();
-
-          finish(`Ubicación registrada. Precisión: ±${accuracy.toFixed(2)} m`);
-
-          trigger.hidden = true;
-
-          console.info('[COMUNYDAR] Medición registrada:', {
-            accuracy,
-            ipRecorded: result.ipRecorded
-          });
-
+          if (current !== generation) return;
+          if (!response.ok || !result.success) throw new Error(result.error || 'No se pudo confirmar el registro.');
+          remember();
+          setPhase('done', Medición registrada. Incertidumbre estimada: ±${accuracy.toFixed(2)} m. IP guardada: ${result.ipRecorded ? 'sí' : 'no disponible'}.);
         } catch (error) {
-          console.error('[COMUNYDAR] Error de registro:', error);
-
-          finish(
-            error instanceof Error
-              ? error.message
-              : 'Error al registrar la ubicación.'
-          );
+          if (current === generation) setPhase('idle', error instanceof Error ? error.message : 'No se pudo confirmar el registro.');
         }
-      },
-
-      (error) => {
-        const messages: Record<number, string> = {
-          1: 'Permiso de ubicación denegado.',
-          2: 'Ubicación no disponible.',
-          3: 'Tiempo de espera agotado.'
-        };
-
-        finish(messages[error.code] || 'Error de geolocalización.');
-
-        console.warn('[COMUNYDAR] Geolocation:', error.message);
-      },
-
-      {
-        enableHighAccuracy: true,
-        maximumAge: 0,
-        timeout: 30000
-      }
-    );
-  }
-
-  trigger.addEventListener('click', requestLocation);
-
-  if (alreadyRegistered()) {
-    trigger.hidden = true;
-    status.textContent = 'Ubicación registrada durante esta sesión.';
-  }
+      }, (error) => {
+        if (current !== generation || phase !== 'locating') return;
+        setPhase('idle', error.code === 1 ? 'Permiso denegado. No se enviaron datos.' : error.code === 2 ? 'Ubicación no disponible. No se enviaron datos.' : 'Tiempo de espera agotado. No se enviaron datos.');
+      }, {enableHighAccuracy:true,maximumAge:0,timeout:30000});
+    } catch { setPhase('idle', 'No fue posible iniciar la medición.'); }
+  });
+  window.addEventListener('pagehide', () => { generation++; });
+  window.addEventListener('pageshow', (event) => { if (event.persisted && dialog.open) { setPhase('idle', 'Puedes iniciar una nueva prueba.'); } });
+  // El aviso se abre al entrar; la API de ubicación solo tras una acción afirmativa.
+  if (!alreadyShown()) { remember(); open(); }
 </script>
-
 <style>
-  .location-entry {
-    padding: 12px;
-    text-align: center;
-  }
-
-  .location-notice,
-  .location-status {
-    font-size: 13px;
-    color: #245442;
-    margin: 8px 0;
-  }
-
-  .location-trigger {
-    padding: 10px 16px;
-    border: 1px solid #245442;
-    border-radius: 8px;
-    background: #245442;
-    color: white;
-    cursor: pointer;
-  }
-
-  .location-trigger:disabled {
-    opacity: 0.6;
-    cursor: wait;
-  }
-
-  .location-status:empty {
-    display: none;
-  }
+  .location-entry { padding: 12px 20px 24px; text-align:center; background:#f8f7f2; }
+  .location-entry-trigger { border:1px solid #b5c9bc; border-radius:8px; padding:9px 14px; color:#245442; background:white; font-size:14px; }
+  .location-entry-dialog { position:fixed; inset:0; margin:auto; width:min(490px,calc(100% - 28px)); max-height:calc(100dvh - 28px); overflow:auto; border:1px solid #dce2d9; border-radius:18px; background:#fff; color:#20352d; box-shadow:0 20px 70px #142b2466; padding:0; text-align:left; }
+  .location-entry-dialog::backdrop { background:#142b2480; }
+  .location-entry-form { display:grid; gap:12px; padding:24px; }
+  .location-entry-form h2 { font-size:24px; line-height:1.15; font-weight:750; margin:0; }
+  .location-entry-form p { margin:0; font-size:14px; line-height:1.5; }
+  .location-entry-form .location-entry-kicker { font-size:11px; letter-spacing:.12em; font-weight:700; color:#245442; }
+  .location-entry-form .location-entry-small { font-size:13px; }
+  .location-entry-status:empty { display:none; }
+  .location-entry-status:not(:empty) { padding:10px; border-radius:8px; background:#eef3eb; }
+  .location-entry-actions { display:flex; flex-wrap:wrap; gap:8px; }
+  .location-entry-actions button { flex:1 1 180px; padding:11px 12px; border-radius:8px; font-weight:650; font-size:14px; }
+  .location-entry-skip { color:#245442; background:white; border:1px solid #b5c9bc; }
+  .location-entry-accept { color:white; background:#245442; border:1px solid #245442; }
 </style>
