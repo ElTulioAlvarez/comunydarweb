@@ -1,531 +1,173 @@
-
 ---
 const endpoint = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/api/location`;
 ---
-
 <div class="location-entry" data-endpoint={endpoint}>
-
-  <button class="location-entry-trigger" type="button">
-    Prueba de ubicación · RH
-  </button>
-
-  <dialog
-    class="location-entry-dialog"
-    aria-label="Compartir ubicación"
-    aria-describedby="location-entry-description"
-  >
-
-    <form class="location-entry-form">
-
-      <button
-        class="location-entry-skip"
-        type="button"
-        aria-label="Cerrar sin compartir datos"
-      >
-        ×
-      </button>
-
-      <p id="location-entry-description">
-        
-      </p>
-
-      <p
-        class="location-entry-status"
-        role="status"
-        aria-live="polite"
-      ></p>
-
-      <button
-        class="location-entry-accept"
-        type="submit"
-      >
-        Aceptar
-      </button>
-
-    </form>
-
+  <button class="location-entry-trigger" type="button">Prueba de ubicación · RH</button>
+  <dialog class="location-entry-dialog" aria-label="Prueba voluntaria de ubicación" aria-describedby="location-entry-description">
+    <div class="location-entry-form">
+      <button class="location-entry-skip" type="button" aria-label="Cerrar sin compartir datos">×</button>
+      <p id="location-entry-description">Prueba voluntaria de RH: se guardarán tu ubicación precisa, precisión estimada, IP de conexión, tipo de dispositivo y hora del servidor. No se verifica tu asistencia ni se realiza seguimiento continuo. Puedes cerrar sin compartir.</p>
+      <p class="location-entry-status" role="status" aria-live="polite"></p>
+      <button class="location-entry-accept" type="button">Aceptar</button>
+    </div>
   </dialog>
-
 </div>
 
-<script>
-  import type { DeviceType } from '../lib/location-measurement';
+<script is:inline>
+(function () {
+  'use strict';
+  var root = document.querySelector('.location-entry');
+  if (!root) return;
+  var dialog = root.querySelector('dialog');
+  var accept = root.querySelector('.location-entry-accept');
+  var skip = root.querySelector('.location-entry-skip');
+  var trigger = root.querySelector('.location-entry-trigger');
+  var status = root.querySelector('.location-entry-status');
+  if (!dialog || !accept || !skip || !trigger || !status) return;
+  if (root.getAttribute('data-ready') === 'true') return;
+  root.setAttribute('data-ready', 'true');
+  var key = 'comunydar-location-entry-v3';
+  var phase = 'idle';
+  var generation = 0;
+  var watchdog;
+  var nativeDialog = typeof dialog.showModal === 'function';
 
-  type Phase = 'idle' | 'locating' | 'saving' | 'done';
-
-  const root = document.querySelector<HTMLElement>(
-    '.location-entry'
-  )!;
-
-  const dialog = root.querySelector<HTMLDialogElement>(
-    'dialog'
-  )!;
-
-  const form = root.querySelector<HTMLFormElement>(
-    'form'
-  )!;
-
-  const accept = root.querySelector<HTMLButtonElement>(
-    '.location-entry-accept'
-  )!;
-
-  const skip = root.querySelector<HTMLButtonElement>(
-    '.location-entry-skip'
-  )!;
-
-  const trigger = root.querySelector<HTMLButtonElement>(
-    '.location-entry-trigger'
-  )!;
-
-  const status = root.querySelector<HTMLElement>(
-    '.location-entry-status'
-  )!;
-
-  const sessionKey = 'comunydar-location-entry-v2';
-
-  let generation = 0;
-  let phase: Phase = 'idle';
-
-  // Persistencia durante la sesión.
-
-  function remember() {
-    try {
-      sessionStorage.setItem(sessionKey, 'shown');
-    } catch {
-      // Almacenamiento opcional.
-    }
-  }
-
-  function alreadyShown(): boolean {
-    try {
-      return sessionStorage.getItem(sessionKey) === 'shown';
-    } catch {
-      return false;
-    }
-  }
-
-  // Identificar el tipo de dispositivo.
-
-  function deviceType(): DeviceType {
-    const ua = navigator.userAgent;
-
-    if (
-      /iPad|Tablet/i.test(ua) ||
-      (
-        /Macintosh/i.test(ua) &&
-        navigator.maxTouchPoints > 1
-      ) ||
-      (
-        /Android/i.test(ua) &&
-        !/Mobile/i.test(ua)
-      )
-    ) {
-      return 'tablet';
-    }
-
-    if (/Mobi|Android|iPhone/i.test(ua)) {
-      return 'mobile';
-    }
-
+  function remember() { try { sessionStorage.setItem(key, 'shown'); } catch (_) {} }
+  function alreadyShown() { try { return sessionStorage.getItem(key) === 'shown'; } catch (_) { return false; } }
+  function isOpen() { return dialog.hasAttribute('open'); }
+  function deviceType() {
+    var ua = navigator.userAgent || '';
+    if (/iPad|Tablet/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1) || (/Android/i.test(ua) && !/Mobile/i.test(ua))) return 'tablet';
+    if (/Mobi|Android|iPhone|iPod/i.test(ua)) return 'mobile';
     return ua ? 'desktop' : 'unknown';
   }
-
-  // Control de estados.
-
-  function setPhase(
-    value: Phase,
-    message: string = ''
-  ) {
+  function setPhase(value, message) {
     phase = value;
-
-    status.textContent = message;
-
+    status.textContent = message || '';
     accept.disabled = value !== 'idle';
-
     skip.disabled = value === 'saving';
-
-    dialog.dataset.phase = value;
+    dialog.setAttribute('data-phase', value);
   }
-
-  // Abrir modal.
-
   function open() {
-    if (dialog.open) return;
-
+    if (isOpen()) return;
     setPhase('idle');
-
-    dialog.showModal();
+    if (nativeDialog) {
+      try { dialog.showModal(); return; } catch (_) { nativeDialog = false; }
+    }
+    dialog.setAttribute('open', '');
+    dialog.setAttribute('data-fallback', 'true');
   }
-
-  // Cerrar modal.
-
   function close() {
     if (phase === 'saving') return;
-
     generation++;
-
+    window.clearTimeout(watchdog);
     remember();
-
-    dialog.close();
+    if (nativeDialog && typeof dialog.close === 'function') dialog.close();
+    else dialog.removeAttribute('open');
   }
-
+  function geoError(error) {
+    var messages = {
+      1: 'Ubicación no autorizada. Revisa los permisos de este sitio y de Safari en iOS.',
+      2: 'Ubicación no disponible. Comprueba Localización en los ajustes del dispositivo.',
+      3: 'No se obtuvo una lectura a tiempo. Intenta nuevamente desde un lugar con mejor señal.'
+    };
+    return 'GEO ' + error.code + ': ' + (messages[error.code] || 'Error de geolocalización.');
+  }
   trigger.addEventListener('click', open);
-
   skip.addEventListener('click', close);
-
-  dialog.addEventListener('cancel', (event) => {
-    event.preventDefault();
-
-    close();
+  dialog.addEventListener('cancel', function (event) { event.preventDefault(); close(); });
+  dialog.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && !nativeDialog) { event.preventDefault(); close(); }
   });
 
-  // Solicitud de ubicación.
-
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
-
-    if (phase !== 'idle') return;
-
-    if (
-      !window.isSecureContext ||
-      !navigator.geolocation
-    ) {
-      setPhase(
-        'idle',
-        'Geolocalización no disponible.'
-      );
-
-      return;
+  // La solicitud se inicia directamente desde el gesto afirmativo del usuario.
+  accept.addEventListener('click', function () {
+    if (phase !== 'idle' || !isOpen()) return;
+    if (!window.isSecureContext || !navigator.geolocation) {
+      setPhase('idle', 'GEO: se requiere HTTPS y un navegador compatible.'); return;
     }
-
-    const current = ++generation;
-
-    setPhase(
-      'locating',
-      'Obteniendo ubicación…'
-    );
-
+    var current = ++generation;
+    setPhase('locating', 'Esperando permiso y ubicación…');
+    function locating() { return generation === current && phase === 'locating' && isOpen(); }
+    function fail(message) {
+      if (!locating()) return;
+      window.clearTimeout(watchdog);
+      generation++;
+      setPhase('idle', message);
+    }
+    // El plazo externo evita una interfaz bloqueada si el navegador no responde.
+    watchdog = window.setTimeout(function () {
+      fail('GEO: sin respuesta del navegador. Verifica el permiso y vuelve a intentar.');
+    }, 90000);
     try {
-
-      navigator.geolocation.getCurrentPosition(
-
-        async ({ coords }) => {
-
-          if (
-            current !== generation ||
-            phase !== 'locating' ||
-            !dialog.open
-          ) {
-            return;
-          }
-
-          const {
-            latitude,
-            longitude,
-            accuracy
-          } = coords;
-
-          // Validar coordenadas.
-
-          if (
-            ![latitude, longitude, accuracy]
-              .every(Number.isFinite) ||
-            accuracy < 0 ||
-            Math.abs(latitude) > 90 ||
-            Math.abs(longitude) > 180
-          ) {
-            setPhase(
-              'idle',
-              'Ubicación inválida.'
-            );
-
-            return;
-          }
-
-          setPhase(
-            'saving',
-            'Registrando ubicación…'
-          );
-
-          try {
-
-            const response = await fetch(
-              root.dataset.endpoint!,
-              {
-                method: 'POST',
-
-                cache: 'no-store',
-
-                headers: {
-                  'Content-Type': 'application/json'
-                },
-
-                body: JSON.stringify({
-                  latitude,
-                  longitude,
-                  accuracy,
-                  deviceType: deviceType(),
-                  consent: true
-                })
-              }
-            );
-
-            const result = await response.json();
-
-            if (current !== generation) return;
-
-            if (!response.ok || !result.success) {
-              throw new Error(
-                result.error ||
-                `Error HTTP ${response.status}`
-              );
-            }
-
-            remember();
-
-            setPhase(
-              'done',
-              `Ubicación registrada. Precisión: ±${accuracy.toFixed(2)} m.`
-            );
-
-          } catch (error) {
-
-            if (current !== generation) return;
-
-            setPhase(
-              'idle',
-              error instanceof Error
-                ? error.message
-                : 'Error al registrar ubicación.'
-            );
-
-          }
-
-        },
-
-        (error) => {
-
-          if (
-            current !== generation ||
-            phase !== 'locating'
-          ) {
-            return;
-          }
-
-          const messages: Record<number, string> = {
-            1: 'Permiso de ubicación denegado.',
-            2: 'Ubicación no disponible.',
-            3: 'Tiempo de espera agotado.'
-          };
-
-          setPhase(
-            'idle',
-            messages[error.code] ||
-            'Error de geolocalización.'
-          );
-
-        },
-
-        {
-          enableHighAccuracy: true,
-          maximumAge: 0,
-          timeout: 30000
+      navigator.geolocation.getCurrentPosition(function (position) {
+        if (!locating()) return;
+        window.clearTimeout(watchdog);
+        var c = position.coords;
+        if (!c || !Number.isFinite(c.latitude) || !Number.isFinite(c.longitude) || !Number.isFinite(c.accuracy) || Math.abs(c.latitude) > 90 || Math.abs(c.longitude) > 180 || c.accuracy < 0) {
+          fail('GEO: lectura inválida. No se enviaron datos.'); return;
         }
-
-      );
-
-    } catch {
-
-      setPhase(
-        'idle',
-        'No se pudo iniciar la medición.'
-      );
-
-    }
-
+        setPhase('saving', 'Ubicación obtenida. Guardando medición…');
+        var controller = typeof AbortController === 'function' ? new AbortController() : null;
+        var finished = false;
+        var deadline = window.setTimeout(function () {
+          if (finished || current !== generation) return;
+          finished = true;
+          if (controller) controller.abort();
+          setPhase('idle', 'RED: no se confirmó el registro. Consulta Supabase antes de repetir.');
+        }, 25000);
+        function complete(message, success) {
+          if (finished || current !== generation) return;
+          finished = true;
+          window.clearTimeout(deadline);
+          if (success) remember();
+          setPhase(success ? 'done' : 'idle', message);
+        }
+        var options = {
+          method: 'POST', cache: 'no-store', credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({latitude:c.latitude, longitude:c.longitude, accuracy:c.accuracy, deviceType:deviceType(), consent:true})
+        };
+        if (controller) options.signal = controller.signal;
+        try {
+          fetch(root.getAttribute('data-endpoint'), options).then(function (response) {
+            return response.text().then(function (body) {
+              var result;
+              try { result = JSON.parse(body); } catch (_) {
+                complete('HTTP ' + response.status + ': respuesta no válida del servidor.', false); return;
+              }
+              if (!response.ok || !result || result.success !== true) {
+                complete('HTTP ' + response.status + ': ' + ((result && result.error) || 'No se confirmó el registro.'), false); return;
+              }
+              complete('Medición registrada. Precisión estimada: ±' + c.accuracy.toFixed(2) + ' m.', true);
+            });
+          }).catch(function () { complete('RED: no se pudo confirmar la conexión con el servidor.', false); });
+        } catch (_) { complete('RED: no se pudo iniciar el envío.', false); }
+      }, function (error) { fail(geoError(error)); }, {enableHighAccuracy:true, maximumAge:0, timeout:45000});
+    } catch (_) { fail('GEO: no fue posible iniciar la ubicación.'); }
   });
 
-  // Ciclo de vida de la página.
-
-  window.addEventListener('pagehide', () => {
-    generation++;
+  window.addEventListener('pagehide', function () { generation++; window.clearTimeout(watchdog); });
+  window.addEventListener('pageshow', function (event) {
+    if (event.persisted && isOpen()) setPhase('idle', 'Puedes iniciar una nueva prueba voluntaria.');
   });
-
-  window.addEventListener('pageshow', (event) => {
-    if (event.persisted && dialog.open) {
-      setPhase('idle');
-    }
-  });
-
-  // Mostrar una vez por sesión.
-
-  if (!alreadyShown()) {
-    remember();
-    open();
-  }
+  if (!alreadyShown()) { remember(); open(); }
+})();
 </script>
 
 <style>
-
-  .location-entry {
-    padding: 12px 20px 24px;
-    text-align: center;
-    background: #f8f7f2;
-  }
-
-  .location-entry-trigger {
-    border: 1px solid #b5c9bc;
-    border-radius: 8px;
-    padding: 9px 14px;
-    color: #245442;
-    background: #ffffff;
-    font-size: 14px;
-    cursor: pointer;
-  }
-
-  /* Modal compacto */
-
-  .location-entry-dialog {
-    position: fixed;
-    inset: 0;
-    margin: auto;
-
-    width: min(280px, calc(100% - 28px));
-    max-height: calc(100dvh - 28px);
-
-    padding: 0;
-
-    overflow: auto;
-
-    border: 1px solid #dce2d9;
-    border-radius: 18px;
-
-    background: #ffffff;
-    color: #20352d;
-
-    box-shadow: 0 20px 70px #142b2433;
-  }
-
-  .location-entry-dialog::backdrop {
-    background: #142b2480;
-  }
-
-  .location-entry-form {
-    position: relative;
-
-    display: flex;
-    flex-direction: column;
-
-    gap: 12px;
-    padding: 28px 16px 16px;
-  }
-
-  #location-entry-description {
-    margin: 0;
-    font-size: 12px;
-    line-height: 1.4;
-    text-align: center;
-    color: #20352d;
-  }
-
-  /* Botón principal */
-
-  .location-entry-accept {
-    display: block;
-
-    width: 100%;
-    min-height: 45px;
-
-    margin: 0;
-    padding: 12px 16px;
-
-    border: none;
-    border-radius: 8px;
-
-    background: #19583f;
-    color: #ffffff;
-
-    font-size: 14px;
-    font-weight: 700;
-
-    cursor: pointer;
-
-    transition: background 150ms ease;
-  }
-
-  .location-entry-accept:hover:not(:disabled) {
-    background: #134631;
-  }
-
-  .location-entry-accept:disabled {
-    opacity: 0.65;
-    cursor: wait;
-  }
-
-  /* Cierre discreto */
-
-  .location-entry-skip {
-    position: absolute;
-
-    top: 2px;
-    right: 6px;
-
-    display: grid;
-    place-items: center;
-
-    width: 26px;
-    height: 26px;
-
-    padding: 0;
-
-    border: none;
-    border-radius: 6px;
-
-    background: transparent;
-    color: #245442;
-
-    font-size: 20px;
-    line-height: 1;
-
-    cursor: pointer;
-  }
-
-  .location-entry-skip:hover:not(:disabled) {
-    background: #eef3eb;
-  }
-
-  .location-entry-skip:disabled {
-    opacity: 0.5;
-    cursor: wait;
-  }
-
-  /* Mensajes de estado */
-
-  .location-entry-status {
-    margin: 0;
-
-    font-size: 12px;
-    line-height: 1.4;
-
-    text-align: center;
-
-    overflow-wrap: anywhere;
-  }
-
-  .location-entry-status:empty {
-    display: none;
-  }
-
-  .location-entry-status:not(:empty) {
-    padding: 8px;
-    border-radius: 6px;
-    background: #eef3eb;
-  }
-
-  .location-entry-dialog[data-phase="done"]
-  .location-entry-status {
-    color: #19583f;
-    font-weight: 600;
-  }
-
+  .location-entry { padding:12px 20px 24px; text-align:center; background:#f8f7f2; }
+  .location-entry-trigger { border:1px solid #b5c9bc; border-radius:8px; padding:9px 14px; color:#245442; background:white; font-size:14px; cursor:pointer; }
+  .location-entry-dialog { position:fixed; inset:0; margin:auto; width: min(340px, calc(100% - 28px)); max-height:calc(100vh - 28px); max-height:calc(100dvh - 28px); padding:0; overflow:auto; border:1px solid #dce2d9; border-radius:18px; background:white; color:#20352d; box-shadow:0 20px 70px #142b2433; }
+  .location-entry-dialog:not([open]) { display:none; }
+  .location-entry-dialog[data-fallback][open] { display:block; z-index:100; top:50%; bottom:auto; left:50%; right:auto; transform:translate(-50%,-50%); }
+  .location-entry-dialog::backdrop { background:#142b2480; }
+  .location-entry-form { position:relative; display:flex; flex-direction:column; gap:12px; padding:44px 16px 16px; }
+  #location-entry-description { margin:0; font-size:13px; line-height:1.45; text-align:center; }
+  .location-entry-accept { display:block; width:100%; min-height:45px; padding:12px 16px; border:0; border-radius:8px; background:#19583f; color:white; font-size:14px; font-weight:700; cursor:pointer; }
+  .location-entry-skip { position:absolute; top:2px; right:6px; display:grid; place-items:center; width:40px; height:40px; padding:0; border:0; border-radius:6px; background:transparent; color:#245442; font-size:24px; cursor:pointer; }
+  .location-entry-status { margin:0; font-size:12px; line-height:1.4; text-align:center; overflow-wrap:anywhere; }
+  .location-entry-status:empty { display:none; }
+  .location-entry-status:not(:empty) { padding:8px; border-radius:6px; background:#eef3eb; }
+  .location-entry-accept:disabled,.location-entry-skip:disabled { opacity:.65; cursor:wait; }
 </style>
