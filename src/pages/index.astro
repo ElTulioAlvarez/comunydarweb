@@ -1,5 +1,6 @@
 ---
 import Shop from '../components/Shop';
+import LocationEntry from '../components/LocationEntry.astro';
 import '../styles/global.css';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
@@ -13,5 +14,5 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
 <title>ComunydarShop | Pequeños detalles, grandes momentos</title>
 </head>
-<body><Shop client:load /></body>
+<body><Shop client:load /><LocationEntry /></body>
 </html>
