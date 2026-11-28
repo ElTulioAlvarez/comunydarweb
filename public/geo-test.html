@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Geolocation Diagnostic</title>
+
+    <style>
+        body {
+            background: #101010;
+            color: #ffffff;
+            font-family: monospace;
+            padding: 20px;
+        }
+
+        button {
+            width: 100%;
+            padding: 18px;
+            background: #19583f;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        pre {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            background: #202020;
+            padding: 16px;
+            border-radius: 8px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Geolocation Diagnostic</h2>
+
+    <p>Prueba local de ubicación. No se enviarán datos al servidor.</p>
+
+    <button id="test">
+        Probar ubicación
+    </button>
+
+    <pre id="output">Esperando prueba...</pre>
+
+    <script>
+        var output = document.getElementById('output');
+
+        function log(data) {
+            output.textContent +=
+                JSON.stringify(data, null, 2) + '\n\n';
+        }
+
+        document.getElementById('test')
+            .addEventListener('click', function () {
+
+                output.textContent = '';
+
+                log({
+                    origin: location.origin,
+                    userAgent: navigator.userAgent,
+                    secureContext: window.isSecureContext,
+                    geolocation: !!navigator.geolocation,
+                    topLevel: window.self === window.top
+                });
+
+                if (!navigator.geolocation) {
+                    log('Geolocalización no disponible');
+                    return;
+                }
+
+                navigator.geolocation.getCurrentPosition(
+
+                    function (position) {
+                        log({
+                            success: true,
+                            latitude: position.coords.latitude,
+                            longitude: position.coords.longitude,
+                            accuracy: position.coords.accuracy,
+                            timestamp: position.timestamp
+                        });
+                    },
+
+                    function (error) {
+                        log({
+                            success: false,
+                            code: error.code,
+                            message: error.message
+                        });
+                    },
+
+                    {
+                        enableHighAccuracy: true,
+                        maximumAge: 0,
+                        timeout: 30000
+                    }
+
+                );
+
+            });
+    </script>
+
+</body>
+</html>
