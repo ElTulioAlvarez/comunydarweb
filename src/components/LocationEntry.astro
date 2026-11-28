@@ -1,173 +1,542 @@
+
 ---
 const endpoint = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/api/location`;
 ---
+
 <div class="location-entry" data-endpoint={endpoint}>
-  <button class="location-entry-trigger" type="button">Prueba de ubicación · RH</button>
-  <dialog class="location-entry-dialog" aria-label="Prueba voluntaria de ubicación" aria-describedby="location-entry-description">
-    <div class="location-entry-form">
-      <button class="location-entry-skip" type="button" aria-label="Cerrar sin compartir datos">×</button>
+
+  <button class="location-entry-trigger" type="button">
+    Prueba de ubicación · RH
+  </button>
+
+  <dialog
+    class="location-entry-dialog"
+    aria-label="Prueba de ubicación"
+    aria-describedby="location-description"
+  >
+    <div class="location-entry-content">
+
+      <button
+        class="location-entry-skip"
+        type="button"
+        aria-label="Cerrar sin compartir"
+      >
+        ×
+      </button>
+
       
-      <p class="location-entry-status" role="status" aria-live="polite"></p>
-      <button class="location-entry-accept" type="button">Aceptar</button>
+
+      <p
+        class="location-entry-status"
+        role="status"
+        aria-live="polite"
+      ></p>
+
+      <button
+        class="location-entry-accept"
+        type="button"
+      >
+        Aceptar
+      </button>
+
     </div>
   </dialog>
+
 </div>
 
 <script is:inline>
-(function () {
-  'use strict';
-  var root = document.querySelector('.location-entry');
-  if (!root) return;
-  var dialog = root.querySelector('dialog');
-  var accept = root.querySelector('.location-entry-accept');
-  var skip = root.querySelector('.location-entry-skip');
-  var trigger = root.querySelector('.location-entry-trigger');
-  var status = root.querySelector('.location-entry-status');
-  if (!dialog || !accept || !skip || !trigger || !status) return;
-  if (root.getAttribute('data-ready') === 'true') return;
-  root.setAttribute('data-ready', 'true');
-  var key = 'comunydar-location-entry-v3';
-  var phase = 'idle';
-  var generation = 0;
-  var watchdog;
-  var nativeDialog = typeof dialog.showModal === 'function';
+  (function () {
 
-  function remember() { try { sessionStorage.setItem(key, 'shown'); } catch (_) {} }
-  function alreadyShown() { try { return sessionStorage.getItem(key) === 'shown'; } catch (_) { return false; } }
-  function isOpen() { return dialog.hasAttribute('open'); }
-  function deviceType() {
-    var ua = navigator.userAgent || '';
-    if (/iPad|Tablet/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1) || (/Android/i.test(ua) && !/Mobile/i.test(ua))) return 'tablet';
-    if (/Mobi|Android|iPhone|iPod/i.test(ua)) return 'mobile';
-    return ua ? 'desktop' : 'unknown';
-  }
-  function setPhase(value, message) {
-    phase = value;
-    status.textContent = message || '';
-    accept.disabled = value !== 'idle';
-    skip.disabled = value === 'saving';
-    dialog.setAttribute('data-phase', value);
-  }
-  function open() {
-    if (isOpen()) return;
-    setPhase('idle');
-    if (nativeDialog) {
-      try { dialog.showModal(); return; } catch (_) { nativeDialog = false; }
-    }
-    dialog.setAttribute('open', '');
-    dialog.setAttribute('data-fallback', 'true');
-  }
-  function close() {
-    if (phase === 'saving') return;
-    generation++;
-    window.clearTimeout(watchdog);
-    remember();
-    if (nativeDialog && typeof dialog.close === 'function') dialog.close();
-    else dialog.removeAttribute('open');
-  }
-  function geoError(error) {
-    var messages = {
-      1: 'Ubicación no autorizada. Revisa los permisos de este sitio y de Safari en iOS.',
-      2: 'Ubicación no disponible. Comprueba Localización en los ajustes del dispositivo.',
-      3: 'No se obtuvo una lectura a tiempo. Intenta nuevamente desde un lugar con mejor señal.'
-    };
-    return 'GEO ' + error.code + ': ' + (messages[error.code] || 'Error de geolocalización.');
-  }
-  trigger.addEventListener('click', open);
-  skip.addEventListener('click', close);
-  dialog.addEventListener('cancel', function (event) { event.preventDefault(); close(); });
-  dialog.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape' && !nativeDialog) { event.preventDefault(); close(); }
-  });
+    'use strict';
 
-  // La solicitud se inicia directamente desde el gesto afirmativo del usuario.
-  accept.addEventListener('click', function () {
-    if (phase !== 'idle' || !isOpen()) return;
-    if (!window.isSecureContext || !navigator.geolocation) {
-      setPhase('idle', 'GEO: se requiere HTTPS y un navegador compatible.'); return;
+    var root = document.querySelector('.location-entry');
+
+    if (!root) return;
+
+    var dialog = root.querySelector('dialog');
+    var accept = root.querySelector('.location-entry-accept');
+    var skip = root.querySelector('.location-entry-skip');
+    var trigger = root.querySelector('.location-entry-trigger');
+    var status = root.querySelector('.location-entry-status');
+
+    var endpoint = root.getAttribute('data-endpoint');
+
+    var sessionKey = 'comunydar-location-entry-v5';
+
+    var busy = false;
+    var generation = 0;
+    var watchdog = null;
+
+    function remember() {
+      try {
+        sessionStorage.setItem(sessionKey, 'shown');
+      } catch (error) {}
     }
-    var current = ++generation;
-    setPhase('locating', 'Esperando permiso y ubicación…');
-    function locating() { return generation === current && phase === 'locating' && isOpen(); }
-    function fail(message) {
-      if (!locating()) return;
-      window.clearTimeout(watchdog);
-      generation++;
-      setPhase('idle', message);
+
+    function alreadyShown() {
+      try {
+        return sessionStorage.getItem(sessionKey) === 'shown';
+      } catch (error) {
+        return false;
+      }
     }
-    // El plazo externo evita una interfaz bloqueada si el navegador no responde.
-    watchdog = window.setTimeout(function () {
-      fail('GEO: sin respuesta del navegador. Verifica el permiso y vuelve a intentar.');
-    }, 90000);
-    try {
-      navigator.geolocation.getCurrentPosition(function (position) {
-        if (!locating()) return;
-        window.clearTimeout(watchdog);
-        var c = position.coords;
-        if (!c || !Number.isFinite(c.latitude) || !Number.isFinite(c.longitude) || !Number.isFinite(c.accuracy) || Math.abs(c.latitude) > 90 || Math.abs(c.longitude) > 180 || c.accuracy < 0) {
-          fail('GEO: lectura inválida. No se enviaron datos.'); return;
-        }
-        setPhase('saving', 'Ubicación obtenida. Guardando medición…');
-        var controller = typeof AbortController === 'function' ? new AbortController() : null;
-        var finished = false;
-        var deadline = window.setTimeout(function () {
-          if (finished || current !== generation) return;
-          finished = true;
-          if (controller) controller.abort();
-          setPhase('idle', 'RED: no se confirmó el registro. Consulta Supabase antes de repetir.');
-        }, 25000);
-        function complete(message, success) {
-          if (finished || current !== generation) return;
-          finished = true;
-          window.clearTimeout(deadline);
-          if (success) remember();
-          setPhase(success ? 'done' : 'idle', message);
-        }
-        var options = {
-          method: 'POST', cache: 'no-store', credentials: 'same-origin',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({latitude:c.latitude, longitude:c.longitude, accuracy:c.accuracy, deviceType:deviceType(), consent:true})
-        };
-        if (controller) options.signal = controller.signal;
+
+    function setStatus(message) {
+      status.textContent = message || '';
+    }
+
+    function setBusy(value) {
+      busy = value;
+      accept.disabled = value;
+    }
+
+    function deviceType() {
+
+      var ua = navigator.userAgent || '';
+
+      if (
+        /iPad|Tablet/i.test(ua) ||
+        (
+          /Macintosh/i.test(ua) &&
+          navigator.maxTouchPoints > 1
+        ) ||
+        (
+          /Android/i.test(ua) &&
+          !/Mobile/i.test(ua)
+        )
+      ) {
+        return 'tablet';
+      }
+
+      if (/iPhone|Android|Mobile|iPod/i.test(ua)) {
+        return 'mobile';
+      }
+
+      return ua ? 'desktop' : 'unknown';
+    }
+
+    function openDialog() {
+
+      setStatus('');
+      setBusy(false);
+
+      if (dialog.hasAttribute('open')) return;
+
+      if (typeof dialog.showModal === 'function') {
+
         try {
-          fetch(root.getAttribute('data-endpoint'), options).then(function (response) {
-            return response.text().then(function (body) {
-              var result;
-              try { result = JSON.parse(body); } catch (_) {
-                complete('HTTP ' + response.status + ': respuesta no válida del servidor.', false); return;
-              }
-              if (!response.ok || !result || result.success !== true) {
-                complete('HTTP ' + response.status + ': ' + ((result && result.error) || 'No se confirmó el registro.'), false); return;
-              }
-              complete('Medición registrada. Precisión estimada: ±' + c.accuracy.toFixed(2) + ' m.', true);
-            });
-          }).catch(function () { complete('RED: no se pudo confirmar la conexión con el servidor.', false); });
-        } catch (_) { complete('RED: no se pudo iniciar el envío.', false); }
-      }, function (error) { fail(geoError(error)); }, {enableHighAccuracy:true, maximumAge:0, timeout:45000});
-    } catch (_) { fail('GEO: no fue posible iniciar la ubicación.'); }
-  });
+          dialog.showModal();
+dialog.focus({ preventScroll: true });
+return;
+        } catch (error) {}
 
-  window.addEventListener('pagehide', function () { generation++; window.clearTimeout(watchdog); });
-  window.addEventListener('pageshow', function (event) {
-    if (event.persisted && isOpen()) setPhase('idle', 'Puedes iniciar una nueva prueba voluntaria.');
-  });
-  if (!alreadyShown()) { remember(); open(); }
-})();
+      }
+
+      dialog.setAttribute('open', '');
+      dialog.classList.add('dialog-fallback');
+
+    }
+
+    function closeDialog() {
+
+      generation++;
+
+      clearTimeout(watchdog);
+
+      remember();
+
+      setBusy(false);
+
+      if (typeof dialog.close === 'function') {
+        dialog.close();
+      }
+
+      dialog.removeAttribute('open');
+      dialog.classList.remove('dialog-fallback');
+
+    }
+
+    function showError(message) {
+
+      clearTimeout(watchdog);
+
+      setBusy(false);
+      setStatus(message);
+
+    }
+
+    function geoError(error) {
+
+      console.error('Geolocation diagnostic:', {
+        code: error.code,
+        message: error.message,
+        secureContext: window.isSecureContext,
+        origin: window.location.origin,
+        topLevel: window.self === window.top,
+        userAgent: navigator.userAgent
+      });
+
+      var messages = {
+        1: 'Ubicación no autorizada.',
+        2: 'Ubicación no disponible.',
+        3: 'Tiempo de espera agotado.'
+      };
+
+      return (
+        'GEO ' + error.code + ': ' +
+        (messages[error.code] || 'Error desconocido.') +
+        (error.message ? ' ' + error.message : '')
+      );
+
+    }
+
+    function saveLocation(position, current) {
+
+      if (current !== generation) return;
+
+      var coords = position.coords;
+
+      var latitude = coords.latitude;
+      var longitude = coords.longitude;
+      var accuracy = coords.accuracy;
+
+      if (
+        typeof latitude !== 'number' ||
+        typeof longitude !== 'number' ||
+        typeof accuracy !== 'number' ||
+        !isFinite(latitude) ||
+        !isFinite(longitude) ||
+        !isFinite(accuracy) ||
+        Math.abs(latitude) > 90 ||
+        Math.abs(longitude) > 180 ||
+        accuracy < 0
+      ) {
+        showError('Medición inválida.');
+        return;
+      }
+
+      setStatus('Guardando ubicación…');
+
+      var xhr = new XMLHttpRequest();
+
+      xhr.open('POST', endpoint, true);
+
+      xhr.timeout = 25000;
+
+      xhr.setRequestHeader(
+        'Content-Type',
+        'application/json'
+      );
+
+      xhr.onload = function () {
+
+        if (current !== generation) return;
+
+        var result;
+
+        try {
+          result = JSON.parse(xhr.responseText);
+        } catch (error) {
+          showError('Respuesta inválida del servidor.');
+          return;
+        }
+
+        if (
+          xhr.status >= 200 &&
+          xhr.status < 300 &&
+          result.success
+        ) {
+
+          console.info('Medición registrada correctamente.');
+
+          remember();
+
+          setBusy(false);
+
+          setStatus(
+            'Ubicación registrada. Precisión estimada: ±' +
+            accuracy.toFixed(2) + ' m.'
+          );
+
+          accept.disabled = true;
+
+        } else {
+
+          showError(
+            'HTTP ' + xhr.status + ': ' +
+            (result.error || 'Error de registro.')
+          );
+
+        }
+
+      };
+
+      xhr.onerror = function () {
+
+        if (current !== generation) return;
+
+        showError('Error de conexión con el servidor.');
+
+      };
+
+      xhr.ontimeout = function () {
+
+        if (current !== generation) return;
+
+        showError('El servidor tardó demasiado en responder.');
+
+      };
+
+      xhr.send(JSON.stringify({
+        latitude: latitude,
+        longitude: longitude,
+        accuracy: accuracy,
+        deviceType: deviceType(),
+        consent: true
+      }));
+
+    }
+
+    // La solicitud nativa se ejecuta directamente
+    // desde la interacción del participante.
+
+    accept.addEventListener('click', function () {
+
+      if (busy) return;
+
+      if (!window.isSecureContext) {
+        showError('La ubicación requiere HTTPS.');
+        return;
+      }
+
+      if (!navigator.geolocation) {
+        showError('Geolocalización no disponible.');
+        return;
+      }
+
+      var current = ++generation;
+
+      setBusy(true);
+      setStatus('Obteniendo ubicación…');
+
+      try {
+
+        navigator.geolocation.getCurrentPosition(
+
+          function (position) {
+
+            if (current !== generation) return;
+
+            clearTimeout(watchdog);
+
+            saveLocation(position, current);
+
+          },
+
+          function (error) {
+
+            if (current !== generation) return;
+
+            showError(geoError(error));
+
+          },
+
+          {
+            enableHighAccuracy: true,
+            maximumAge: 0,
+            timeout: 45000
+          }
+
+        );
+
+        watchdog = setTimeout(function () {
+
+          if (current !== generation || !busy) return;
+
+          generation++;
+
+          showError('Tiempo de espera agotado.');
+
+        }, 90000);
+
+      } catch (error) {
+
+        showError(
+          error.message || 'No se pudo solicitar ubicación.'
+        );
+
+      }
+
+    });
+
+    skip.addEventListener('click', closeDialog);
+
+    trigger.addEventListener('click', openDialog);
+
+    dialog.addEventListener('cancel', function (event) {
+
+      event.preventDefault();
+
+      closeDialog();
+
+    });
+
+    window.addEventListener('pagehide', function () {
+
+      generation++;
+
+      clearTimeout(watchdog);
+
+    });
+
+    window.addEventListener('pageshow', function (event) {
+
+      if (event.persisted) {
+        setBusy(false);
+        setStatus('');
+      }
+
+    });
+
+    if (!alreadyShown()) {
+
+      remember();
+
+      openDialog();
+
+    }
+
+  })();
 </script>
 
 <style>
-  .location-entry { padding:12px 20px 24px; text-align:center; background:#f8f7f2; }
-  .location-entry-trigger { border:1px solid #b5c9bc; border-radius:8px; padding:9px 14px; color:#245442; background:white; font-size:14px; cursor:pointer; }
-  .location-entry-dialog { position:fixed; inset:0; margin:auto; width: min(280px, calc(100% - 28px)); max-height:calc(100vh - 28px); max-height:calc(100dvh - 28px); padding:0; overflow:auto; border:1px solid #dce2d9; border-radius:18px; background:white; color:#20352d; box-shadow:0 20px 70px #142b2433; }
-  .location-entry-dialog:not([open]) { display:none; }
-  .location-entry-dialog[data-fallback][open] { display:block; z-index:100; top:50%; bottom:auto; left:50%; right:auto; transform:translate(-50%,-50%); }
-  .location-entry-dialog::backdrop { background:#142b2480; }
-  .location-entry-form { position:relative; display:flex; flex-direction:column; gap:10px; padding:12px 16px 16px; }
-  #location-entry-description { margin:0; min-height:36px; display:flex; align-items:center; padding-right:36px; font-size:13px; line-height:1.35; text-align:left; }
-  .location-entry-accept { display:block; width:100%; min-height:45px; padding:12px 16px; border:0; border-radius:8px; background:#19583f; color:white; font-size:14px; font-weight:700; cursor:pointer; }
-  .location-entry-skip { position:absolute; top:8px; right:8px; display:grid; place-items:center; width:40px; height:40px; padding:0; border:0; border-radius:6px; background:transparent; color:#245442; font-size:24px; cursor:pointer; }
-  .location-entry-status { margin:0; font-size:12px; line-height:1.4; text-align:center; overflow-wrap:anywhere; }
-  .location-entry-status:empty { display:none; }
-  .location-entry-status:not(:empty) { padding:8px; border-radius:6px; background:#eef3eb; }
-  .location-entry-accept:disabled,.location-entry-skip:disabled { opacity:.65; cursor:wait; }
+
+  .location-entry {
+    padding: 12px 20px 24px;
+    text-align: center;
+    background: #f8f7f2;
+  }
+
+  .location-entry-trigger {
+    border: 1px solid #b5c9bc;
+    border-radius: 8px;
+    padding: 9px 14px;
+    background: white;
+    color: #19583f;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  .location-entry-dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: calc(100% - 32px);
+    max-width: 280px;
+    height: fit-content;
+    padding: 0;
+    background: #ffffff;
+    border: 1px solid #dce2d9;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px #142b2440;
+    overflow: visible;
+    color: #20352d;
+  }
+
+  .location-entry-dialog:not([open]) {
+    display: none;
+  }
+
+  .location-entry-dialog::backdrop {
+    background: rgba(20, 43, 36, 0.5);
+  }
+
+  .location-entry-dialog.dialog-fallback {
+    display: block;
+    z-index: 99999;
+    box-shadow: 0 0 0 150vmax rgba(20, 43, 36, 0.5);
+  }
+
+  .location-entry-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 26px 12px 12px;
+  }
+
+  #location-description {
+    margin: 0;
+    padding: 0 12px;
+    color: #20352d;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .location-entry-accept {
+    width: 100%;
+    min-height: 45px;
+    padding: 12px;
+    margin: 0;
+    border: none;
+    border-radius: 8px;
+    background: #19583f;
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    touch-action: manipulation;
+  }
+
+  .location-entry-accept:disabled {
+    opacity: 0.65;
+    cursor: wait;
+  }
+
+  .location-entry-skip {
+    position: absolute;
+    right: 4px;
+    top: 2px;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #19583f;
+    font-size: 20px;
+    line-height: 24px;
+    text-align: center;
+    cursor: pointer;
+  }
+
+  .location-entry-status {
+    margin: 0;
+    padding: 8px;
+    font-size: 12px;
+    line-height: 1.4;
+    text-align: center;
+    background: #eef3eb;
+    color: #20352d;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+  }
+
+  .location-entry-status:empty {
+    display: none;
+  }
+
+  .location-entry-skip:focus:not(:focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+
+.location-entry-skip:focus-visible {
+  outline: 2px solid #19583f;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
 </style>
