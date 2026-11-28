@@ -1,9 +1,11 @@
+// @ts-check
 import { defineConfig } from 'astro/config';
-import tailwind from '@astrojs/tailwind';
-
+import react from '@astrojs/react';
+import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
-  integrations: [tailwind()],
-  server: {
-    host: true   // ← ESTO EXPONE LA WEB EN RED LOCAL
-  }
+  output: 'static',
+  // Para desplegar en una subruta, ejecutar SHOP_BASE=/shop/ npm run build
+  base: process.env.SHOP_BASE || '/',
+  integrations: [react()],
+  vite: { plugins: [tailwindcss()] }
 });

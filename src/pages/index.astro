@@ -1,18 +1,17 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import Navbar from "../components/Navbar.astro";
-import Hero from "../components/Hero.astro";
-import AboutSection from "../components/AboutSection.astro";
-import PromoSections from "../components/PromoSections.astro";
-import Footer from "../components/footer.astro";
-
-const title = "COMUNYDAR";
+import Shop from '../components/Shop';
+import '../styles/global.css';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
-
-<BaseLayout title={title}>
-  <Navbar />
-  <Hero />
-  <PromoSections />
-  <AboutSection />
-  <Footer />
-</BaseLayout>
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="description" content="ComunydarShop: descubre una tienda en línea demostrativa de artículos para el hogar, accesorios, papelería y bienestar." />
+<meta name="theme-color" content="#f8f7f2" />
+<link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+<title>ComunydarShop | Pequeños detalles, grandes momentos</title>
+</head>
+<body><Shop client:load /></body>
+</html>
