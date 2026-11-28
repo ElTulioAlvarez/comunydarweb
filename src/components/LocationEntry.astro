@@ -1,5 +1,5 @@
 ---
-const endpoint = ${import.meta.env.BASE_URL.replace(/\/$/, '')}/api/location;
+const endpoint = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/api/location`;
 ---
 <div class="location-entry" data-endpoint={endpoint}>
   <button class="location-entry-trigger" type="button">Prueba de ubicación · RH</button>
@@ -85,7 +85,7 @@ const endpoint = ${import.meta.env.BASE_URL.replace(/\/$/, '')}/api/location;
           if (current !== generation) return;
           if (!response.ok || !result.success) throw new Error(result.error || 'No se pudo confirmar el registro.');
           remember();
-          setPhase('done', Medición registrada. Incertidumbre estimada: ±${accuracy.toFixed(2)} m. IP guardada: ${result.ipRecorded ? 'sí' : 'no disponible'}.);
+          setPhase('done', `Medición registrada. Incertidumbre estimada: ±${accuracy.toFixed(2)} m. IP guardada: ${result.ipRecorded ? 'sí' : 'no disponible'}.`);
         } catch (error) {
           if (current === generation) setPhase('idle', error instanceof Error ? error.message : 'No se pudo confirmar el registro.');
         }
