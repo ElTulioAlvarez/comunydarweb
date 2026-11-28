@@ -6,7 +6,7 @@ const endpoint = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/api/location`;
   <dialog class="location-entry-dialog" aria-label="Prueba voluntaria de ubicación" aria-describedby="location-entry-description">
     <div class="location-entry-form">
       <button class="location-entry-skip" type="button" aria-label="Cerrar sin compartir datos">×</button>
-      <p id="location-entry-description">Prueba voluntaria de RH: se guardarán tu ubicación precisa, precisión estimada, IP de conexión, tipo de dispositivo y hora del servidor. No se verifica tu asistencia ni se realiza seguimiento continuo. Puedes cerrar sin compartir.</p>
+      <p id="location-entry-description">Compartir ubicación e IP con RH.</p>
       <p class="location-entry-status" role="status" aria-live="polite"></p>
       <button class="location-entry-accept" type="button">Aceptar</button>
     </div>
@@ -158,14 +158,14 @@ const endpoint = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/api/location`;
 <style>
   .location-entry { padding:12px 20px 24px; text-align:center; background:#f8f7f2; }
   .location-entry-trigger { border:1px solid #b5c9bc; border-radius:8px; padding:9px 14px; color:#245442; background:white; font-size:14px; cursor:pointer; }
-  .location-entry-dialog { position:fixed; inset:0; margin:auto; width: min(340px, calc(100% - 28px)); max-height:calc(100vh - 28px); max-height:calc(100dvh - 28px); padding:0; overflow:auto; border:1px solid #dce2d9; border-radius:18px; background:white; color:#20352d; box-shadow:0 20px 70px #142b2433; }
+  .location-entry-dialog { position:fixed; inset:0; margin:auto; width: min(280px, calc(100% - 28px)); max-height:calc(100vh - 28px); max-height:calc(100dvh - 28px); padding:0; overflow:auto; border:1px solid #dce2d9; border-radius:18px; background:white; color:#20352d; box-shadow:0 20px 70px #142b2433; }
   .location-entry-dialog:not([open]) { display:none; }
   .location-entry-dialog[data-fallback][open] { display:block; z-index:100; top:50%; bottom:auto; left:50%; right:auto; transform:translate(-50%,-50%); }
   .location-entry-dialog::backdrop { background:#142b2480; }
-  .location-entry-form { position:relative; display:flex; flex-direction:column; gap:12px; padding:44px 16px 16px; }
-  #location-entry-description { margin:0; font-size:13px; line-height:1.45; text-align:center; }
+  .location-entry-form { position:relative; display:flex; flex-direction:column; gap:10px; padding:12px 16px 16px; }
+  #location-entry-description { margin:0; min-height:36px; display:flex; align-items:center; padding-right:36px; font-size:13px; line-height:1.35; text-align:left; }
   .location-entry-accept { display:block; width:100%; min-height:45px; padding:12px 16px; border:0; border-radius:8px; background:#19583f; color:white; font-size:14px; font-weight:700; cursor:pointer; }
-  .location-entry-skip { position:absolute; top:2px; right:6px; display:grid; place-items:center; width:40px; height:40px; padding:0; border:0; border-radius:6px; background:transparent; color:#245442; font-size:24px; cursor:pointer; }
+  .location-entry-skip { position:absolute; top:8px; right:8px; display:grid; place-items:center; width:40px; height:40px; padding:0; border:0; border-radius:6px; background:transparent; color:#245442; font-size:24px; cursor:pointer; }
   .location-entry-status { margin:0; font-size:12px; line-height:1.4; text-align:center; overflow-wrap:anywhere; }
   .location-entry-status:empty { display:none; }
   .location-entry-status:not(:empty) { padding:8px; border-radius:6px; background:#eef3eb; }
