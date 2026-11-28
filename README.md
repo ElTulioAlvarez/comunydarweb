@@ -15,7 +15,7 @@ Abre http://localhost:4321/. Para acceder desde otro equipo de tu red: `npm run 
 npm run build
 npm run preview
 ```
-Publica el contenido de `dist/` en tu hosting estático. Para una subruta, por ejemplo `/shop/`, usa `SHOP_BASE=/shop/ npm run build`. Para un dominio raíz o subdominio, usa el build normal. No requiere servidor Node en producción.
+La tienda se genera estáticamente, pero `/api/location` necesita el adaptador Vercel y su función de servidor. Despliega el repositorio completo en Vercel, no solo `dist/`. Usa la raíz del dominio `comuny-dar.com` para esta prueba.
 
 ## Personalización
 - `src/data/products.ts`: catálogo, categorías, precios en MXN y descripciones.
@@ -25,7 +25,7 @@ Publica el contenido de `dist/` en tu hosting estático. Para una subruta, por e
 - `src/pages/index.astro`: título y metadatos.
 
 ## Alcance
-Las fotografías son referenciales; los precios y envíos son ficticios. El carrito persiste en localStorage. El formulario de checkout no envía datos, no guarda datos personales y no realiza cobros. La referencia de pedido solo se muestra durante la sesión de interfaz; no hay backend ni base de datos. Usa datos ficticios.
+Las fotografías son referenciales; los precios y envíos son ficticios. El carrito persiste en localStorage. El formulario de checkout no envía datos, no guarda datos personales y no realiza cobros. La referencia de pedido solo se muestra durante la sesión de interfaz; el checkout no tiene backend ni base de datos. Usa datos ficticios. El laboratorio separado `/asistencia` sí guarda datos en Supabase con autorización explícita.
 
 ## Pruebas manuales
 1. Buscar un producto, cambiar categoría y ordenar precios.
@@ -46,3 +46,36 @@ Fotografías de referencia de Pexels mediante su CDN; requieren Internet. No se 
 - Canasta organizadora: https://www.pexels.com/photo/wicker-basket-for-home-storage-in-modern-interior-34667258/
 - Planta con maceta: https://www.pexels.com/photo/green-plant-in-pot-on-table-16903700/
 - Portada: https://www.pexels.com/photo/ceramic-vases-and-a-candle-8217492/
+
+
+## Laboratorio de ubicación (sin geocerca)
+
+1. En AntimatterMX, ejecutar `supabase/002_location_measurements.sql` en SQL Editor. Es independiente de cualquier migración anterior; no necesita `001_attendance_lab.sql` ni modifica registros anteriores.
+2. Conservar el `.env` local que ya funciona. Añadir `ATTENDANCE_TEST_CODE` con un código generado mediante `openssl rand -hex 24`. Mantener `LOCATION_TEST_ENABLED=true`. `.env.example` contiene solo marcadores.
+3. En Vercel → Settings → Environment Variables, configurar para Production `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `LOCATION_TEST_ENABLED` y `ATTENDANCE_TEST_CODE`. Activar Automatically expose System Environment Variables para que `VERCEL=1` permita identificar el proxy de confianza. No compartir la clave secreta ni el código en GitHub. La URL debe llevar un solo `https://`.
+4. `npm ci`, `npm run build` y `npm run dev`. Abrir `http://localhost:4321/asistencia` y probar con el código. Desde un móvil usar el dominio HTTPS de producción; HTTP sobre una IP de la LAN no es un contexto seguro para geolocalización.
+5. Al desplegar, compartir `https://comuny-dar.com/asistencia` y el código solo con participantes informados. El formulario no solicita ubicación automáticamente ni la registra al visitar la tienda. El participante autoriza y pulsa Medir y registrar ubicación; se toman lecturas hasta 20 segundos, se selecciona la de menor incertidumbre y se guarda una sola. Puede cancelar antes del envío. No hay radio ni umbral de precisión. Si deniega el permiso o no hay lectura, no se inserta ningún registro.
+
+La tabla registra latitud y longitud sin redondear, incertidumbre reportada, IP pública de conexión (o dirección local al probar en localhost), tipo aproximado de dispositivo, versión de consentimiento, UUID y fecha/hora del servidor. Si la IP no está disponible se registra NULL, nunca se inventa. La IP no identifica de manera única un dispositivo: NAT, redes móviles, VPN y proxies pueden compartirla o modificarla. Las coordenadas de la API se pueden falsificar; este laboratorio no acredita presencia física ni identidad individual. El código compartido no reemplaza autenticación de empleados. No usar para decisiones laborales ni habilitar seguimiento continuo. Restringir el acceso a RH y administradores autorizados, informar a los participantes y eliminar los datos de prueba al terminar. La RPC restringida aplica un límite global de 30 registros por minuto.
+
+Consultar registros en SQL Editor:
+
+```sql
+SELECT id, created_at AT TIME ZONE 'America/Mexico_City' AS hora_local,
+       latitude, longitude, accuracy_m, request_ip, device_type
+FROM public.comunydar_location_measurements
+ORDER BY created_at DESC;
+```
+
+Limpieza manual al terminar el laboratorio (o después de siete días):
+
+```sql
+DELETE FROM public.comunydar_location_measurements
+WHERE created_at < now() - interval '7 days';
+```
+
+Deshabilitar el laboratorio cambiando `LOCATION_TEST_ENABLED=false` y redesplegando. Revocar/rotar el código si se comparte fuera del grupo autorizado. La tienda y el checkout no recopilan ubicación.
+
+### Pruebas
+
+`node --experimental-strip-types --test tests/location-measurement.test.mjs` verifica precisión sin umbral, preservación de coordenadas, validación de consentimiento y selección de lectura. Probar también aceptación, cancelación, denegación y registro de IP desde el dominio desplegado. Verificar en Supabase que no se insertan filas al cancelar. No se realizó la compilación integral en el entorno de generación (Node inferior al requisito y dependencias no instaladas).
