@@ -182,11 +182,7 @@ return;
         3: 'Tiempo de espera agotado.'
       };
 
-      return (
-        'GEO ' + error.code + ': ' +
-        (messages[error.code] || 'Error desconocido.') +
-        (error.message ? ' ' + error.message : '')
-      );
+      
 
     }
 
@@ -211,11 +207,11 @@ return;
         Math.abs(longitude) > 180 ||
         accuracy < 0
       ) {
-        showError('Medición inválida.');
+        showError('');
         return;
       }
 
-      setStatus('Guardando ubicación…');
+      setStatus('');
 
       var xhr = new XMLHttpRequest();
 
@@ -247,15 +243,15 @@ return;
           result.success
         ) {
 
-          console.info('Medición registrada correctamente.');
+          console.info('');
 
           remember();
 
           setBusy(false);
 
           setStatus(
-            'Ubicación registrada. Precisión estimada: ±' +
-            accuracy.toFixed(2) + ' m.'
+            '' +
+            accuracy.toFixed(2) + ' '
           );
 
           accept.disabled = true;
@@ -317,7 +313,7 @@ return;
       var current = ++generation;
 
       setBusy(true);
-      setStatus('Obteniendo ubicación…');
+      setStatus('');
 
       try {
 
